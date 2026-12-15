@@ -1,0 +1,216 @@
+{
+  "model": "MiniFASNet v3",
+  "note": "Chỉ số trên VAL SPLIT sau mỗi epoch, đọc từ val_stats lưu trong checkpoint. Các file epoch_*.pth đã xoá ngày 22/9/2026 nên đây là bản ghi duy nhất còn lại.",
+  "split": {
+    "train": 419120,
+    "val": 72974,
+    "test": 66990,
+    "live_ratio_train": 0.33,
+    "live_ratio_val": 0.326,
+    "live_ratio_test": 0.297
+  },
+  "chosen_checkpoint": 17,
+  "chosen_reason": "Val vẫn giảm tới epoch 25 nhưng test xấu đi từ epoch 18. Xem stress_v3_epoch_trend.json.",
+  "epochs": [
+    {
+      "epoch": 1,
+      "val_acer": 5.274,
+      "val_apcer": 2.181,
+      "val_bpcer": 8.367,
+      "val_accuracy": 95.803,
+      "val_loss": 0.2789
+    },
+    {
+      "epoch": 2,
+      "val_acer": 4.558,
+      "val_apcer": 6.686,
+      "val_bpcer": 2.43,
+      "val_accuracy": 94.701,
+      "val_loss": 0.2872
+    },
+    {
+      "epoch": 3,
+      "val_acer": 3.113,
+      "val_apcer": 1.525,
+      "val_bpcer": 4.701,
+      "val_accuracy": 97.44,
+      "val_loss": 0.2439
+    },
+    {
+      "epoch": 4,
+      "val_acer": 2.612,
+      "val_apcer": 1.325,
+      "val_bpcer": 3.898,
+      "val_accuracy": 97.836,
+      "val_loss": 0.2366
+    },
+    {
+      "epoch": 5,
+      "val_acer": 2.097,
+      "val_apcer": 1.116,
+      "val_bpcer": 3.078,
+      "val_accuracy": 98.245,
+      "val_loss": 0.2288
+    },
+    {
+      "epoch": 6,
+      "val_acer": 1.779,
+      "val_apcer": 1.267,
+      "val_bpcer": 2.291,
+      "val_accuracy": 98.399,
+      "val_loss": 0.2259
+    },
+    {
+      "epoch": 7,
+      "val_acer": 2.08,
+      "val_apcer": 0.738,
+      "val_bpcer": 3.422,
+      "val_accuracy": 98.387,
+      "val_loss": 0.2271
+    },
+    {
+      "epoch": 8,
+      "val_acer": 1.5,
+      "val_apcer": 1.285,
+      "val_bpcer": 1.715,
+      "val_accuracy": 98.575,
+      "val_loss": 0.2228
+    },
+    {
+      "epoch": 9,
+      "val_acer": 1.135,
+      "val_apcer": 0.98,
+      "val_bpcer": 1.291,
+      "val_accuracy": 98.919,
+      "val_loss": 0.2188
+    },
+    {
+      "epoch": 10,
+      "val_acer": 1.268,
+      "val_apcer": 0.783,
+      "val_bpcer": 1.753,
+      "val_accuracy": 98.901,
+      "val_loss": 0.2179
+    },
+    {
+      "epoch": 11,
+      "val_acer": 1.434,
+      "val_apcer": 0.636,
+      "val_bpcer": 2.233,
+      "val_accuracy": 98.843,
+      "val_loss": 0.2183
+    },
+    {
+      "epoch": 12,
+      "val_acer": 1.863,
+      "val_apcer": 0.484,
+      "val_bpcer": 3.242,
+      "val_accuracy": 98.617,
+      "val_loss": 0.2224
+    },
+    {
+      "epoch": 13,
+      "val_acer": 1.219,
+      "val_apcer": 0.504,
+      "val_bpcer": 1.934,
+      "val_accuracy": 99.03,
+      "val_loss": 0.2156
+    },
+    {
+      "epoch": 14,
+      "val_acer": 1.004,
+      "val_apcer": 0.89,
+      "val_bpcer": 1.118,
+      "val_accuracy": 99.035,
+      "val_loss": 0.2153
+    },
+    {
+      "epoch": 15,
+      "val_acer": 0.974,
+      "val_apcer": 0.976,
+      "val_bpcer": 0.971,
+      "val_accuracy": 99.026,
+      "val_loss": 0.2155
+    },
+    {
+      "epoch": 16,
+      "val_acer": 0.941,
+      "val_apcer": 0.777,
+      "val_bpcer": 1.106,
+      "val_accuracy": 99.116,
+      "val_loss": 0.2137
+    },
+    {
+      "epoch": 17,
+      "val_acer": 0.862,
+      "val_apcer": 0.437,
+      "val_bpcer": 1.287,
+      "val_accuracy": 99.286,
+      "val_loss": 0.2114
+    },
+    {
+      "epoch": 18,
+      "val_acer": 0.849,
+      "val_apcer": 0.496,
+      "val_bpcer": 1.202,
+      "val_accuracy": 99.274,
+      "val_loss": 0.211
+    },
+    {
+      "epoch": 19,
+      "val_acer": 0.761,
+      "val_apcer": 0.433,
+      "val_bpcer": 1.089,
+      "val_accuracy": 99.353,
+      "val_loss": 0.21
+    },
+    {
+      "epoch": 20,
+      "val_acer": 0.756,
+      "val_apcer": 0.773,
+      "val_bpcer": 0.74,
+      "val_accuracy": 99.238,
+      "val_loss": 0.2115
+    },
+    {
+      "epoch": 21,
+      "val_acer": 0.8,
+      "val_apcer": 0.646,
+      "val_bpcer": 0.954,
+      "val_accuracy": 99.253,
+      "val_loss": 0.2107
+    },
+    {
+      "epoch": 22,
+      "val_acer": 0.724,
+      "val_apcer": 0.813,
+      "val_bpcer": 0.635,
+      "val_accuracy": 99.245,
+      "val_loss": 0.2117
+    },
+    {
+      "epoch": 23,
+      "val_acer": 0.687,
+      "val_apcer": 0.533,
+      "val_bpcer": 0.841,
+      "val_accuracy": 99.367,
+      "val_loss": 0.2092
+    },
+    {
+      "epoch": 24,
+      "val_acer": 0.667,
+      "val_apcer": 0.553,
+      "val_bpcer": 0.782,
+      "val_accuracy": 99.372,
+      "val_loss": 0.209
+    },
+    {
+      "epoch": 25,
+      "val_acer": 0.652,
+      "val_apcer": 0.636,
+      "val_bpcer": 0.669,
+      "val_accuracy": 99.353,
+      "val_loss": 0.2102
+    }
+  ]
+}

@@ -1,0 +1,1177 @@
+{
+ "note": "M4 @ conf 0,5, obb_800_B, S05 bỏ nhóm R và 2 ảnh nền; vật tìm thấy khi vùng báo phủ >= 30% hộp nhãn; duoi_hop_yolo = hộp YOLO phủ >= 50% vật (YOLO gán vật lạ thành món mẫu)",
+ "total": {
+  "tim_thay": 82,
+  "lo_ra_ma_khong_bat": 23,
+  "duoi_hop_yolo": 30,
+  "nen_lech": 9
+ },
+ "by_kind": {
+  "vat_la_cung_loai": {
+   "tim_thay": 51,
+   "lo_ra_ma_khong_bat": 16,
+   "duoi_hop_yolo": 29,
+   "nen_lech": 7
+  },
+  "vat_la_khac_loai": {
+   "lo_ra_ma_khong_bat": 7,
+   "tim_thay": 31,
+   "nen_lech": 2,
+   "duoi_hop_yolo": 1
+  }
+ },
+ "objects": [
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 24759,
+   "cover": 0.586,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 22723,
+   "cover": 0.847,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 27564,
+   "cover": 0.275,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17810,
+   "cover": 0.545,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 19127,
+   "cover": 0.469,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17578,
+   "cover": 0.927,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 14164,
+   "cover": 0.763,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 13918,
+   "cover": 0.605,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 19163,
+   "cover": 0.744,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15322,
+   "cover": 0.502,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 25943,
+   "cover": 0.46,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 29496,
+   "cover": 0.538,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18588,
+   "cover": 0.618,
+   "under_yolo": 0.104,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 19876,
+   "cover": 0.817,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15991,
+   "cover": 0.548,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 12405,
+   "cover": 0.008,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17338,
+   "cover": 0.909,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18446,
+   "cover": 0.947,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15770,
+   "cover": 0.962,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 20009,
+   "cover": 0.541,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00031.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17180,
+   "cover": 0.0,
+   "under_yolo": 0.113,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00031.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23911,
+   "cover": 0.301,
+   "under_yolo": 0.088,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 75878,
+   "cover": 0.277,
+   "under_yolo": 0.612,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18680,
+   "cover": 0.0,
+   "under_yolo": 0.982,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 29024,
+   "cover": 0.721,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 121207,
+   "cover": 0.194,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 23132,
+   "cover": 0.888,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 86204,
+   "cover": 0.465,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15524,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 323420,
+   "cover": 0.0,
+   "under_yolo": 0.995,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 26786,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 25824,
+   "cover": 0.633,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23337,
+   "cover": 0.242,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23053,
+   "cover": 0.0,
+   "under_yolo": 0.84,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 159336,
+   "cover": 0.903,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 56852,
+   "cover": 0.376,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 17438,
+   "cover": 0.753,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 83540,
+   "cover": 0.504,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 67705,
+   "cover": 0.367,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 142088,
+   "cover": 0.91,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 70724,
+   "cover": 0.682,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 144299,
+   "cover": 0.983,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 11069,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00058.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 68759,
+   "cover": 0.968,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00058.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 194982,
+   "cover": 0.986,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00059.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 68830,
+   "cover": 0.944,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00060.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 161025,
+   "cover": 0.923,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00060.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 68652,
+   "cover": 0.919,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 69066,
+   "cover": 0.933,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 24465,
+   "cover": 0.923,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 78776,
+   "cover": 0.506,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00062.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 12768,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00062.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 67811,
+   "cover": 0.898,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00063.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 27341,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00063.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15688,
+   "cover": 0.0,
+   "under_yolo": 0.991,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23197,
+   "cover": 0.0,
+   "under_yolo": 0.689,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 28662,
+   "cover": 0.214,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 21521,
+   "cover": 0.796,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00065.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 132839,
+   "cover": 0.953,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00065.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 150322,
+   "cover": 0.934,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00066.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23312,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00066.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 25344,
+   "cover": 0.876,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00067.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 68792,
+   "cover": 0.92,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00067.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 17203,
+   "cover": 0.91,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00068.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 161218,
+   "cover": 0.922,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00068.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 23590,
+   "cover": 0.886,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00069.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 155450,
+   "cover": 0.0,
+   "under_yolo": 0.017,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00069.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 88061,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00070.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 132866,
+   "cover": 0.907,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00071.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 172599,
+   "cover": 0.93,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00072.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 126670,
+   "cover": 0.149,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00073.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 25258,
+   "cover": 0.888,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00074.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 170261,
+   "cover": 0.454,
+   "under_yolo": 0.419,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00075.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 73655,
+   "cover": 0.198,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00075.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 134860,
+   "cover": 0.765,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 16384,
+   "cover": 0.875,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 12633,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 5409,
+   "cover": 0.0,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00077.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 162103,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00078.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 52878,
+   "cover": 0.63,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00078.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18054,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00079.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 70450,
+   "cover": 0.282,
+   "under_yolo": 0.635,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00080.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 26322,
+   "cover": 0.787,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00081.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 147938,
+   "cover": 0.913,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00082.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 179362,
+   "cover": 0.0,
+   "under_yolo": 0.961,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00083.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 49005,
+   "cover": 0.292,
+   "under_yolo": 0.021,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00084.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 20958,
+   "cover": 0.655,
+   "under_yolo": 0.001,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00084.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 25684,
+   "cover": 0.0,
+   "under_yolo": 0.598,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00085.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 154571,
+   "cover": 0.894,
+   "under_yolo": 0.001,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00086.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 64217,
+   "cover": 0.744,
+   "under_yolo": 0.042,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00087.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18309,
+   "cover": 0.0,
+   "under_yolo": 0.992,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00088.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 24780,
+   "cover": 0.529,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00089.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 196921,
+   "cover": 0.919,
+   "under_yolo": 0.044,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00090.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 310208,
+   "cover": 0.0,
+   "under_yolo": 0.953,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00091.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 25407,
+   "cover": 0.0,
+   "under_yolo": 0.918,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00092.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 26619,
+   "cover": 0.0,
+   "under_yolo": 0.358,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00093.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 23623,
+   "cover": 0.277,
+   "under_yolo": 0.316,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00094.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 174034,
+   "cover": 0.338,
+   "under_yolo": 0.507,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00095.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 63545,
+   "cover": 0.0,
+   "under_yolo": 0.024,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00095.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17824,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00096.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 21407,
+   "cover": 0.714,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00097.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 72643,
+   "cover": 0.905,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00098.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 26895,
+   "cover": 0.711,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00099.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 73745,
+   "cover": 0.3,
+   "under_yolo": 0.605,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00100.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17666,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00101.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 20787,
+   "cover": 0.0,
+   "under_yolo": 0.848,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00102.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 387649,
+   "cover": 0.0,
+   "under_yolo": 0.97,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00103.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 22839,
+   "cover": 0.655,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00103.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 20412,
+   "cover": 0.0,
+   "under_yolo": 0.876,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00104.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17544,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00104.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 75171,
+   "cover": 0.287,
+   "under_yolo": 0.616,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00105.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 27316,
+   "cover": 0.785,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00105.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 76283,
+   "cover": 0.907,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00106.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 20727,
+   "cover": 0.832,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00106.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 28024,
+   "cover": 0.199,
+   "under_yolo": 0.0,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00107.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 74106,
+   "cover": 0.288,
+   "under_yolo": 0.613,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00108.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18813,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00109.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 17313,
+   "cover": 0.0,
+   "under_yolo": 0.962,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00110.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 72498,
+   "cover": 0.929,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00134.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 120883,
+   "cover": 0.143,
+   "under_yolo": 0.148,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00135.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 66900,
+   "cover": 0.0,
+   "under_yolo": 0.592,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00146.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 105455,
+   "cover": 0.323,
+   "under_yolo": 0.094,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00146.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 49825,
+   "cover": 0.219,
+   "under_yolo": 0.237,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00148.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 29185,
+   "cover": 0.0,
+   "under_yolo": 0.75,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00148.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 34066,
+   "cover": 0.0,
+   "under_yolo": 1.0,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00150.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 381483,
+   "cover": 0.0,
+   "under_yolo": 0.712,
+   "cause": "nen_lech"
+  },
+  {
+   "image": "S05_00151.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 27675,
+   "cover": 0.162,
+   "under_yolo": 0.072,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00151.jpg",
+   "kind": "vat_la_khac_loai",
+   "area": 111726,
+   "cover": 0.187,
+   "under_yolo": 0.078,
+   "cause": "lo_ra_ma_khong_bat"
+  },
+  {
+   "image": "S05_00153.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 13965,
+   "cover": 0.0,
+   "under_yolo": 0.814,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00159.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 80751,
+   "cover": 0.28,
+   "under_yolo": 0.6,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00160.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 80465,
+   "cover": 0.285,
+   "under_yolo": 0.605,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00161.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 78831,
+   "cover": 0.284,
+   "under_yolo": 0.616,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00162.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 78831,
+   "cover": 0.278,
+   "under_yolo": 0.62,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00163.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 79002,
+   "cover": 0.279,
+   "under_yolo": 0.616,
+   "cause": "duoi_hop_yolo"
+  },
+  {
+   "image": "S05_00169.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 16040,
+   "cover": 0.731,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00169.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18637,
+   "cover": 0.654,
+   "under_yolo": 0.003,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00170.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18478,
+   "cover": 0.651,
+   "under_yolo": 0.002,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00170.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15954,
+   "cover": 0.716,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00171.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18478,
+   "cover": 0.655,
+   "under_yolo": 0.002,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00171.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15954,
+   "cover": 0.72,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00172.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18478,
+   "cover": 0.668,
+   "under_yolo": 0.004,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00172.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15954,
+   "cover": 0.724,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00173.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 18478,
+   "cover": 0.65,
+   "under_yolo": 0.002,
+   "cause": "tim_thay"
+  },
+  {
+   "image": "S05_00173.jpg",
+   "kind": "vat_la_cung_loai",
+   "area": 15954,
+   "cover": 0.733,
+   "under_yolo": 0.0,
+   "cause": "tim_thay"
+  }
+ ]
+}

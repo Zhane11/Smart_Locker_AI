@@ -1,0 +1,179 @@
+{
+ "keep": 0.97,
+ "anh_ghep": {
+  "hop": 1539,
+  "khac_hang": 339,
+  "mau": 1200,
+  "khac_hang_theo_lop": {
+   "but_bi": 42,
+   "so_tay": 24,
+   "bang_keo": 0,
+   "kep_giay": 70,
+   "hop_ghim": 203
+  }
+ },
+ "cheo_bo_cuc_khong_ghep": {
+  "but_bi": {
+   "mau": 61,
+   "mau_giu": 58,
+   "khac_hang": 12,
+   "khac_hang_loai": 11
+  },
+  "so_tay": {
+   "mau": 47,
+   "mau_giu": 45,
+   "khac_hang": 5,
+   "khac_hang_loai": 4
+  },
+  "bang_keo": {
+   "mau": 56,
+   "mau_giu": 54,
+   "khac_hang": 0,
+   "khac_hang_loai": 0
+  },
+  "kep_giay": {
+   "mau": 77,
+   "mau_giu": 74,
+   "khac_hang": 10,
+   "khac_hang_loai": 10
+  },
+  "hop_ghim": {
+   "mau": 62,
+   "mau_giu": 60,
+   "khac_hang": 7,
+   "khac_hang_loai": 7
+  },
+  "tong": {
+   "mau": 303,
+   "mau_giu": 291,
+   "khac_hang": 34,
+   "khac_hang_loai": 32
+  }
+ },
+ "chua_thay_khong_ghep": {
+  "hop_kep_khac": {
+   "anh": 10,
+   "khac_hang": 10,
+   "khac_hang_loai": 10,
+   "mau": 6,
+   "mau_giu": 6
+  },
+  "hop_ghim_khac": {
+   "anh": 7,
+   "khac_hang": 7,
+   "khac_hang_loai": 4,
+   "mau": 2,
+   "mau_giu": 2
+  },
+  "so_cam_moi": {
+   "anh": 6,
+   "khac_hang": 5,
+   "khac_hang_loai": 0,
+   "mau": 2,
+   "mau_giu": 2
+  },
+  "but_khac": {
+   "anh": 25,
+   "khac_hang": 12,
+   "khac_hang_loai": 9,
+   "mau": 14,
+   "mau_giu": 13
+  }
+ },
+ "cheo_bo_cuc_co_ghep": {
+  "but_bi": {
+   "mau": 61,
+   "mau_giu": 58,
+   "khac_hang": 12,
+   "khac_hang_loai": 12
+  },
+  "so_tay": {
+   "mau": 47,
+   "mau_giu": 45,
+   "khac_hang": 5,
+   "khac_hang_loai": 4
+  },
+  "bang_keo": {
+   "mau": 56,
+   "mau_giu": 54,
+   "khac_hang": 0,
+   "khac_hang_loai": 0
+  },
+  "kep_giay": {
+   "mau": 77,
+   "mau_giu": 74,
+   "khac_hang": 10,
+   "khac_hang_loai": 10
+  },
+  "hop_ghim": {
+   "mau": 62,
+   "mau_giu": 60,
+   "khac_hang": 7,
+   "khac_hang_loai": 7
+  },
+  "tong": {
+   "mau": 303,
+   "mau_giu": 291,
+   "khac_hang": 34,
+   "khac_hang_loai": 33
+  }
+ },
+ "chua_thay_co_ghep": {
+  "hop_kep_khac": {
+   "anh": 10,
+   "khac_hang": 10,
+   "khac_hang_loai": 10,
+   "mau": 6,
+   "mau_giu": 6
+  },
+  "hop_ghim_khac": {
+   "anh": 7,
+   "khac_hang": 7,
+   "khac_hang_loai": 4,
+   "mau": 2,
+   "mau_giu": 2
+  },
+  "so_cam_moi": {
+   "anh": 6,
+   "khac_hang": 5,
+   "khac_hang_loai": 0,
+   "mau": 2,
+   "mau_giu": 2
+  },
+  "but_khac": {
+   "anh": 25,
+   "khac_hang": 12,
+   "khac_hang_loai": 5,
+   "mau": 14,
+   "mau_giu": 13
+  }
+ },
+ "ban_cuoi_gall": {
+  "but_bi": {
+   "thr_score": 0.5,
+   "thr_cos": 0.8723,
+   "n_bank": 670
+  },
+  "so_tay": {
+   "thr_score": 0.5,
+   "thr_cos": 0.6247,
+   "n_bank": 237
+  },
+  "bang_keo": {
+   "thr_score": 0.5,
+   "thr_cos": 0.8013,
+   "n_bank": 472
+  },
+  "kep_giay": {
+   "thr_score": 0.5,
+   "thr_cos": 0.8374,
+   "n_bank": 531
+  },
+  "hop_ghim": {
+   "thr_score": 0.5,
+   "thr_cos": 0.7747,
+   "n_bank": 624
+  }
+ },
+ "ghi_chu": "S05 đã vào train nên không còn tập chấm độc lập. 'cheo_bo_cuc' = món khác hãng đã thấy lúc train; 'chua_thay' = sản phẩm bị bỏ khỏi train (cả ảnh thật lẫn ảnh ghép). Bút: S06 còn ảnh bút lạ nên 'but_khac' không hoàn toàn là chưa thấy. Ảnh ghép KH05 cắt món khác hãng từ S05 (synth_khac_hang.py)."
+}

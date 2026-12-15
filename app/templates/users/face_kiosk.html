@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block live %}{% endblock %}
+
+{% block title %}Đăng ký khuôn mặt ở kiosk - {{ state.user_name }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+        <h2 class="mb-1">Đăng ký khuôn mặt — {{ state.user_name }}</h2>
+        <span id="kiosk-state" class="badge bg-secondary">Đang kết nối...</span>
+    </div>
+    <a href="{{ url_for('user.face_list') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Về danh sách</a>
+</div>
+
+<p class="text-muted small mt-2 mb-0">Người dùng đứng trước màn kiosk, làm theo hướng dẫn trên màn. Trang này hiện
+    cùng tiến trình với kiosk; bấm Chụp ở đây hay trên kiosk đều được. Ảnh chụp bằng camera của tủ.</p>
+
+<div id="remoteFace" data-id="{{ state.id }}" data-side="web"
+     data-status="{{ url_for('user.face_kiosk_status') }}"
+     data-action="{{ url_for('user.face_kiosk_action', action='__ACTION__') }}"
+     data-home="{{ url_for('user.face_list') }}"></div>
+
+<div class="row mt-3">
+    <div class="col-md-8">
+        <div id="camera-wrapper">
+            <img id="camera-img" src="{{ url_for('user.pi_camera_stream') }}" alt="Camera của tủ"
+                 style="width:100%; display:block;">
+            <div id="oval"></div>
+            <div id="direction-arrow" style="display:none;"></div>
+            <div id="step-badge">1/5</div>
+            <div id="countdown-overlay"></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div id="status" class="alert alert-secondary">Đang kết nối...</div>
+
+        <div id="control-section">
+            <div class="step-instruction-card">
+                <div id="step-number" class="step-number">Bước 1 / 5</div>
+                <div id="step-text" class="step-text">Nhìn thẳng vào camera</div>
+            </div>
+            <div class="progress-dots">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div>
+            </div>
+            <button id="capture-btn" class="btn btn-primary btn-lg w-100 mt-2" disabled>Chụp</button>
+            <button id="skip-btn" class="btn btn-outline-secondary w-100 mt-2" style="display:none;">
+                Bỏ qua bước này</button>
+            <button class="btn btn-outline-danger w-100 mt-2" data-remote-action="finish"
+                    data-confirm="Huỷ phiên đăng ký? Ảnh đã chụp vẫn được giữ.">Huỷ phiên</button>
+        </div>
+
+        <div id="complete-section" style="display:none;">
+            <div class="complete-card">
+                <div style="font-size:48px;">&#10003;</div>
+                <h4 class="mt-2" style="color:#00cc44;">Hoàn tất!</h4>
+                <button class="btn btn-outline-primary w-100 mb-2" data-remote-action="again">
+                    <i class="bi bi-plus-circle"></i> Chụp thêm 5 góc</button>
+                <button class="btn btn-primary w-100" data-remote-action="finish">
+                    Xong, đóng màn kiosk</button>
+            </div>
+        </div>
+
+        <div id="ended-section" style="display:none;">
+            <p class="text-muted small mb-2">Đang về danh sách…</p>
+            <a href="{{ url_for('user.face_list') }}" class="btn btn-primary w-100">Về danh sách</a>
+        </div>
+
+        <div class="mt-3 p-2 bg-light rounded">
+            <strong>Đã đăng ký:</strong>
+            <span id="face-count" class="badge bg-info">{{ state.face_count }}</span> ảnh
+            <a class="small ms-2" href="{{ url_for('user.register_face', user_id=state.user_id) }}">Xem / xoá ảnh</a>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/face_register.css') }}">
+<script src="{{ url_for('static', filename='js/face_remote.js') }}"></script>
+
+{% endblock %}

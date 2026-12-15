@@ -1,0 +1,15 @@
+{
+ "note": "S05 bỏ nhóm R và ảnh nền; phần hộp YOLO nằm ngoài nhãn món mẫu chia cho diện tích món mẫu (trung bình ảnh có món mẫu); số vật lạ (nhãn user) bị hộp YOLO phủ >= 50%",
+ "obb_800_B": {
+  "conf": 0.5,
+  "nen_bi_che_them_tren_dien_tich_mon_mau": 0.128,
+  "vat_la_duoi_hop_yolo_50pct": 36,
+  "vat_la": 144
+ },
+ "hbb_800_B": {
+  "conf": 0.3,
+  "nen_bi_che_them_tren_dien_tich_mon_mau": 0.731,
+  "vat_la_duoi_hop_yolo_50pct": 44,
+  "vat_la": 144
+ }
+}

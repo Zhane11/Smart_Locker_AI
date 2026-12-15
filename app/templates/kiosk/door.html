@@ -1,0 +1,188 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Ngăn {{ ticket.slot_number }}{% endblock %}
+{% block card_size %} kiosk-card--result{% endblock %}
+{# Trang này tự quyết định lúc nào về trang chủ theo trạng thái cửa #}
+{% block idle %}0{% endblock %}
+
+{% block content %}
+
+<div id="doorIcon" class="status-icon is-wait">
+    <span data-icon="lock">{{ icon("lock", 42) }}</span>
+    <span data-icon="open" hidden>{{ icon("lock-open", 42) }}</span>
+    <span data-icon="check" hidden>{{ icon("check", 44) }}</span>
+    <span data-icon="x" hidden>{{ icon("x", 44) }}</span>
+</div>
+
+<h2 id="doorTitle" class="kiosk-title">Đang mở khoá ngăn {{ ticket.slot_number }}</h2>
+
+{# Tên người mở giữ nguyên qua mọi bước (doorText bên dưới đổi theo trạng thái) #}
+<p id="doorUser" class="kiosk-subtitle door-user">
+    Người mở: <strong>{{ ticket.user_name or "Không rõ" }}</strong>
+</p>
+
+<p id="doorText" class="kiosk-subtitle">Vui lòng chờ trong giây lát.</p>
+
+<div id="doorTimer" class="door-timer" hidden>00:00</div>
+
+<div id="doorWarn" class="kiosk-flash is-danger" hidden>
+    Cửa đã mở quá lâu. Vui lòng đóng cửa ngăn {{ ticket.slot_number }} lại.
+</div>
+
+<div id="doorOffline" class="kiosk-flash is-warning" hidden>
+    Mất kết nối bộ điều khiển khoá. Vui lòng báo quản trị viên.
+</div>
+
+<div class="kiosk-actions">
+    <a id="homeBtn" href="{{ url_for('kiosk.home') }}"
+       class="btn-kiosk btn-kiosk-secondary" hidden>
+        {{ icon("home", 20) }} Về màn hình chính
+    </a>
+    <button id="reopenBtn" type="button" class="btn-kiosk btn-kiosk-warm" hidden>
+        {{ icon("rotate-ccw", 20) }} Mở khoá lại
+    </button>
+</div>
+
+<p id="doorNote" class="kiosk-note kiosk-note--center"></p>
+
+<script>
+(function () {
+    const SLOT = {{ ticket.slot_number }};
+    const SHARED = {{ "true" if ticket.shared else "false" }};
+    const STATUS_URL = "{{ url_for('kiosk.api_door') }}";
+    const REOPEN_URL = "{{ url_for('kiosk.door_reopen') }}";
+    const HOME_URL = "{{ url_for('kiosk.home') }}";
+
+    const icon = document.getElementById("doorIcon");
+    const title = document.getElementById("doorTitle");
+    const text = document.getElementById("doorText");
+    const timer = document.getElementById("doorTimer");
+    const warn = document.getElementById("doorWarn");
+    const offline = document.getElementById("doorOffline");
+    const reopenBtn = document.getElementById("reopenBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const note = document.getElementById("doorNote");
+
+    let lastPhase = null;
+    let phaseSince = Date.now();
+    let leaving = false;
+
+    function showIcon(name, tone) {
+        icon.querySelectorAll("[data-icon]").forEach(function (el) {
+            el.hidden = el.dataset.icon !== name;
+        });
+        icon.className = "status-icon" + (tone ? " is-" + tone : "");
+    }
+
+    function mmss(total) {
+        const m = Math.floor(total / 60), s = total % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function leave(url, delayMs) {
+        if (leaving) return;
+        leaving = true;
+        setTimeout(function () { location.href = url; }, delayMs || 0);
+    }
+
+    function render(st) {
+        if (st.phase !== lastPhase) {
+            lastPhase = st.phase;
+            phaseSince = Date.now();
+        }
+        const inPhase = (Date.now() - phaseSince) / 1000;
+
+        offline.hidden = st.online !== false || st.phase === "closed";
+        timer.hidden = st.phase !== "open";
+        warn.hidden = !(st.phase === "open" && st.overdue);
+        reopenBtn.hidden = true;
+        homeBtn.hidden = true;
+        note.textContent = "";
+
+        if (st.phase === "sending") {
+            showIcon("lock", "wait");
+            title.textContent = "Đang mở khoá ngăn " + SLOT;
+            text.textContent = "Vui lòng chờ trong giây lát.";
+        } else if (st.phase === "unlocked") {
+            showIcon("open", "warm");
+            title.textContent = "Khoá ngăn " + SLOT + " đã mở";
+            text.textContent = "Hãy kéo cửa ngăn " + SLOT + " ra.";
+            // Khoá giữ thụt khoảng 5 giây. Hết 5 giây chưa kéo thì cho mở lại.
+            reopenBtn.hidden = !(st.can_reopen && inPhase >= 6);
+            homeBtn.hidden = inPhase < 6;
+        } else if (st.phase === "open") {
+            showIcon("open", st.overdue ? "danger" : "");
+            title.textContent = "Cửa ngăn " + SLOT + " đang mở";
+            text.textContent = SHARED
+                ? "Lấy hoặc bỏ đồ xong, hãy đóng cửa lại rồi khai báo trên màn hình này."
+                : "Lấy hoặc cất đồ xong, hãy đóng cửa ngăn lại.";
+            timer.textContent = mmss(st.open_seconds || 0);
+            // Người sau có thể dùng màn hình trong lúc cửa này còn mở (phiên
+            // song song). Cửa vẫn được theo dõi; ngăn chung thì quay lại khai
+            // báo bằng mục "Chờ khai báo" ở màn hình chính.
+            homeBtn.hidden = false;
+            note.textContent = SHARED
+                ? "Nếu rời màn hình: đóng cửa xong, chạm \"Chờ khai báo\" ở màn hình chính để khai báo."
+                : "Có thể về màn hình chính cho người sau dùng, cửa vẫn được theo dõi.";
+            // Bỏ đi không đóng cửa: sau gấp đôi ngưỡng thì trả kiosk cho người khác
+            if (st.open_seconds >= 2 * (st.warn_seconds || 60)) {
+                leave(HOME_URL);
+            }
+        } else if (st.phase === "closed") {
+            showIcon("check", "");
+            title.textContent = "Đã đóng cửa ngăn " + SLOT;
+            text.textContent = SHARED ? "Đang chuyển sang bước khai báo." : "Cảm ơn bạn.";
+            leave(st.next || HOME_URL, 700);
+        } else if (st.phase === "not_opened") {
+            showIcon("lock", "wait");
+            title.textContent = "Cửa chưa được mở";
+            text.textContent = "Khoá ngăn " + SLOT + " đã tự đóng lại.";
+            reopenBtn.hidden = !st.can_reopen;
+            homeBtn.hidden = false;
+            note.textContent = "Tự quay về màn hình chính sau "
+                + Math.max(0, Math.ceil(20 - inPhase)) + " giây";
+            if (inPhase >= 20) leave(HOME_URL);
+        } else if (st.phase === "failed") {
+            showIcon("x", "danger");
+            title.textContent = "Không mở được khoá";
+            text.textContent = (st.error || "Bộ điều khiển khoá không phản hồi")
+                + ". Vui lòng thử lại hoặc báo quản trị viên.";
+            reopenBtn.hidden = !(st.can_reopen && st.online !== false);
+            homeBtn.hidden = false;
+            note.textContent = "Tự quay về màn hình chính sau "
+                + Math.max(0, Math.ceil(20 - inPhase)) + " giây";
+            if (inPhase >= 20) leave(HOME_URL);
+        } else {
+            leave(st.next || HOME_URL);
+        }
+    }
+
+    async function poll() {
+        if (leaving) return;
+        try {
+            const res = await fetch(STATUS_URL, { cache: "no-store" });
+            render(await res.json());
+        } catch (e) {
+            offline.hidden = false;
+            homeBtn.hidden = false;
+        }
+    }
+
+    reopenBtn.addEventListener("click", async function () {
+        reopenBtn.disabled = true;
+        try {
+            const res = await fetch(REOPEN_URL, { method: "POST" });
+            const data = await res.json();
+            if (!data.ok) note.textContent = data.message || "";
+        } catch (e) { /* lần poll sau sẽ hiện trạng thái */ }
+        reopenBtn.disabled = false;
+        poll();
+    });
+
+    poll();
+    setInterval(poll, 400);
+})();
+</script>
+
+{% endblock %}

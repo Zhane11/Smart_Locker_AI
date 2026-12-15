@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Cảnh báo - Smart Locker AI{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Cảnh báo hệ thống</h2>
+    <form method="POST" action="{{ url_for('alert.mark_all_read') }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-check-all"></i> Đánh dấu tất cả đã đọc
+        </button>
+    </form>
+</div>
+
+{% if not alerts %}
+<div class="alert alert-success">Không có cảnh báo nào.</div>
+{% else %}
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Mức độ</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in alerts %}
+        <tr class="{{ 'table-light' if a.status else 'fw-bold' }}">
+            <td>{{ a.created_at.strftime("%d/%m/%Y %H:%M:%S") }}</td>
+            <td>
+                {% if a.level.value == "ERROR" %}
+                    <span class="badge bg-danger">ERROR</span>
+                {% elif a.level.value == "WARNING" %}
+                    <span class="badge bg-warning text-dark">WARNING</span>
+                {% else %}
+                    <span class="badge bg-info text-dark">INFO</span>
+                {% endif %}
+            </td>
+            <td>{{ a.title }}</td>
+            <td>{{ a.message or "-" }}</td>
+            <td>
+                {% if a.status %}
+                    <span class="text-muted">Đã đọc</span>
+                {% else %}
+                    <span class="text-primary">Chưa đọc</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not a.status %}
+                <form method="POST" action="{{ url_for('alert.mark_read', alert_id=a.id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-success me-1" title="Đánh dấu đã đọc">
+                        <i class="bi bi-check"></i>
+                    </button>
+                </form>
+                {% endif %}
+                <form method="POST" action="{{ url_for('alert.delete', alert_id=a.id) }}" class="d-inline"
+                      onsubmit="return confirm('Xóa cảnh báo này?')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}

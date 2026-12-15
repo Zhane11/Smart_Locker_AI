@@ -1,0 +1,18 @@
+{# Thanh tiến trình 3 bước của luồng đăng ký. current: 1, 2 hoặc 3. #}
+{% macro reg_steps(current) -%}
+{% set labels = ["Thông tin", "Khuôn mặt", "Chọn ngăn"] %}
+<ol class="kiosk-steps">
+    {% for label in labels %}
+    {% set n = loop.index %}
+    <li class="kiosk-step {{ 'is-done' if n < current else ('is-active' if n == current else '') }}">
+        <span class="kiosk-step-dot">
+            {%- if n < current -%}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            {%- else -%}{{ n }}{%- endif -%}
+        </span>
+        <span class="kiosk-step-label">{{ label }}</span>
+    </li>
+    {% endfor %}
+</ol>
+{%- endmacro %}

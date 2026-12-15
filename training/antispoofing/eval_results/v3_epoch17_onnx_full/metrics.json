@@ -1,0 +1,5 @@
+{"model":"app/static/models/antispoof.onnx (v3 epoch 17, md5 23475f4f5c4f5998fbfadf11e2b010e2)","dataset":"data/celeba_cropped_test","n":66990,"n_live":19875,"n_spoof":47115,
+"threshold_0.5":{"accuracy":86.29,"apcer":18.756,"bpcer":1.751,"acer":10.254},
+"threshold_0.870":{"accuracy":92.23,"apcer":8.876,"bpcer":5.162,"acer":7.019,"tp":18849,"fn":1026,"fp":4182,"tn":42933},
+"auc":0.97079,"eer":7.066,"median_plive_live":0.9534,"median_plive_spoof":0.0605,
+"note":"Do lai tren chinh file ONNX dang deploy (4/10/2026) de lay so lieu nguong 0,5, AUC, EER cho Hinh 4.4 bao cao. Lech 1 anh moi o FP/FN so voi eval_results/v3_epoch17 (checkpoint PyTorch)."}

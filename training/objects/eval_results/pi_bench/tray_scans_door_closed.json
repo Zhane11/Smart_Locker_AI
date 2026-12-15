@@ -1,0 +1,26 @@
+{
+ "note": "tray_scans của Pi, lượt chụp sau khi cửa ngăn 1 đóng yên 1,5 s, status counted, từ khi deploy obb_800_B (3/12/2026 15:55). elapsed_ms = bật đèn + chờ 0,8 s + chụp CAP qua USB + giải mã + YOLO + trừ nền (+ nhận tạm vật đăng ký nếu bật).",
+ "n": 99,
+ "first": "2026-12-03 16:36:01",
+ "last": "2026-12-14 17:26:11",
+ "elapsed_ms": {
+  "median": 1824.2,
+  "mean": 2145.9,
+  "p90": 2946.2,
+  "min": 1420.2,
+  "max": 6859.4
+ },
+ "door_settle_s": 1.5,
+ "foreign_status": {
+  "ok": 94,
+  "reference_mismatch": 5
+ },
+ "env": {
+  "onnxruntime": "1.29.0",
+  "opencv": "5.0.0",
+  "numpy": "2.2.4",
+  "python": "3.13.5",
+  "machine": "aarch64"
+ },
+ "device": "Raspberry Pi 5 Model B Rev 1.1, 8 GB"
+}

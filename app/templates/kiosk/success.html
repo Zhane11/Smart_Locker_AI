@@ -1,0 +1,59 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Hoàn tất{% endblock %}
+{% block card_size %} kiosk-card--result{% endblock %}
+{% block idle %}0{% endblock %}
+
+{% block content %}
+
+{% set tracked = ticket.token %}
+
+<div class="status-icon">{{ icon("check" if tracked else "lock-open", 42) }}</div>
+
+{% if not tracked %}
+
+<h2 class="kiosk-title">Ngăn {{ ticket.slot_number }} đã mở</h2>
+<p class="kiosk-subtitle">
+    Xin chào <strong>{{ ticket.user_name }}</strong>.
+    Lấy hoặc cất đồ xong nhớ đóng cửa ngăn lại.
+</p>
+
+{% elif ticket.shared and ticket.declared %}
+
+<h2 class="kiosk-title">Đã ghi nhận</h2>
+<p class="kiosk-subtitle">
+    Cảm ơn <strong>{{ ticket.user_name }}</strong>.
+    {% if ticket.summary %}
+    Bạn đã {{ ticket.summary | join(", ") }}.
+    {% else %}
+    Bạn không lấy và không bỏ vào món nào.
+    {% endif %}
+</p>
+
+{% else %}
+
+<h2 class="kiosk-title">Đã đóng cửa ngăn {{ ticket.slot_number }}</h2>
+<p class="kiosk-subtitle">Cảm ơn <strong>{{ ticket.user_name }}</strong>.</p>
+
+{% endif %}
+
+<a href="{{ url_for('kiosk.home') }}" class="btn-kiosk btn-kiosk-primary">
+    {{ icon("home", 20) }} Về màn hình chính
+</a>
+
+<p class="kiosk-note kiosk-note--center">Tự quay về sau <span id="backIn">5</span> giây</p>
+
+<script>
+(function () {
+    let n = 5;
+    const el = document.getElementById("backIn");
+    const t = setInterval(function () {
+        n -= 1;
+        el.textContent = n;
+        if (n <= 0) { clearInterval(t); location.href = "{{ url_for('kiosk.home') }}"; }
+    }, 1000);
+})();
+</script>
+
+{% endblock %}

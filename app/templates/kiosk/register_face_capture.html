@@ -1,0 +1,117 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+{% from "kiosk/_steps.html" import reg_steps %}
+
+{% block title %}Đăng ký: khuôn mặt{% endblock %}
+{% block card_size %} kiosk-card--split{% endblock %}
+{% block idle %}60{% endblock %}
+
+{% block before_flash %}
+<div class="kiosk-head">
+    <div>
+        <div class="kiosk-eyebrow">Đăng ký người dùng</div>
+        <h2 class="kiosk-title kiosk-title--sm">Quét khuôn mặt · {{ user.full_name }}</h2>
+    </div>
+    {{ reg_steps(2) }}
+</div>
+{% endblock %}
+
+{% block content %}
+
+{# face_register.js đọc các input ẩn này. Endpoint gắn với phiên đăng ký
+   trong session, không mang user_id trên URL. #}
+<input type="hidden" id="user-id" value="{{ user.id }}">
+<input type="hidden" id="face-post-url" value="{{ url_for('kiosk.kiosk_save_face') }}">
+<input type="hidden" id="face-done-url" value="{{ url_for('kiosk.register_slots') }}">
+<input type="hidden" id="pi-status-url" value="{{ url_for('kiosk.camera_status') }}">
+<input type="hidden" id="pi-stream-url" value="{{ url_for('kiosk.camera_stream') }}">
+<input type="hidden" id="pi-capture-url" value="{{ url_for('kiosk.kiosk_capture_face_pi') }}">
+
+<div class="kiosk-split">
+
+    <div class="kiosk-media">
+        <div id="camera-wrapper">
+            <video id="camera" autoplay playsinline></video>
+            <div id="oval"></div>
+            <div id="direction-arrow" style="display:none;"></div>
+            <div id="step-badge">1/5</div>
+            <div id="countdown-overlay"></div>
+        </div>
+    </div>
+
+    <div class="kiosk-side">
+
+        <div id="status" class="alert alert-secondary">
+            Đang khởi động camera...
+        </div>
+
+        <div id="control-section">
+            <div class="step-instruction-card">
+                <div id="step-number" class="step-number">Bước 1 / 5</div>
+                <div id="step-text" class="step-text">Nhìn thẳng vào camera</div>
+            </div>
+
+            <div class="progress-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <button id="capture-btn" class="btn-kiosk btn-kiosk-primary" disabled>
+                {{ icon("camera", 22) }} <span class="btn-label">Chụp</span>
+            </button>
+            <button id="skip-btn" class="btn-kiosk btn-kiosk-ghost btn-kiosk-sm"
+                    style="display:none;" onclick="skipStep()">
+                Bỏ qua góc này
+            </button>
+        </div>
+
+        <div id="complete-section" style="display:none;">
+            <div class="complete-card">
+                <span class="complete-icon">{{ icon("check", 30) }}</span>
+                <p>Đã lưu khuôn mặt. Đang chuyển sang bước chọn ngăn…</p>
+            </div>
+        </div>
+
+        <div class="kiosk-side-foot">
+            <span class="kiosk-note">Đã lưu <strong id="face-count">{{ face_count }}</strong> ảnh</span>
+
+            {# Nhập sai thông tin: huỷ tài khoản vừa tạo, về form trống.
+               Chạm 2 lần để tránh lỡ tay xoá mất. #}
+            <form method="POST" action="{{ url_for('kiosk.register_cancel') }}" id="cancelForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn-kiosk btn-kiosk-ghost btn-kiosk-sm" id="cancelBtn">
+                    {{ icon("rotate-ccw", 18) }} <span>Nhập lại thông tin</span>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/face_register.css') }}">
+<script src="{{ url_for('static', filename='js/face_register.js') }}"></script>
+<script>
+(function () {
+    const form = document.getElementById("cancelForm");
+    const label = document.querySelector("#cancelBtn span");
+    let armed = false, timer = null;
+    form.addEventListener("submit", function (e) {
+        if (armed) return;               // chạm lần 2: gửi form
+        e.preventDefault();
+        armed = true;
+        form.classList.add("is-armed");
+        label.textContent = "Chạm lần nữa để xoá";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            armed = false;
+            form.classList.remove("is-armed");
+            label.textContent = "Nhập lại thông tin";
+        }, 4000);
+    });
+})();
+</script>
+
+{% endblock %}

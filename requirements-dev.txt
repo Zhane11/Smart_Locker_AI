@@ -1,0 +1,5 @@
+# Chạy test trên PC (ESP32 và camera khay giả lập nằm trong tests/):
+#   pip install -r requirements-dev.txt
+#   python -m pytest tests -q
+-r requirements.txt
+pytest>=8.0

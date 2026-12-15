@@ -1,0 +1,261 @@
+{
+ "conf": 0.3,
+ "keep": 0.97,
+ "n_train_pos": 1031,
+ "n_train_neg": 154,
+ "variants": {
+  "phan_loai": {
+   "but_bi": {
+    "thr_score": 0.5,
+    "thr_cos": -1.0,
+    "s04_pos": 39,
+    "s04_pos_kept": 39,
+    "s04_extra_boxes": 2,
+    "s04_extra_rejected": 0,
+    "s05_mau": 61,
+    "s05_mau_kept": 60,
+    "s05_la_cung_loai": 12,
+    "s05_la_rejected": 7
+   },
+   "so_tay": {
+    "thr_score": 0.5,
+    "thr_cos": -1.0,
+    "s04_pos": 26,
+    "s04_pos_kept": 25,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 47,
+    "s05_mau_kept": 45,
+    "s05_la_cung_loai": 5,
+    "s05_la_rejected": 1
+   },
+   "bang_keo": {
+    "thr_score": 0.5,
+    "thr_cos": -1.0,
+    "s04_pos": 29,
+    "s04_pos_kept": 29,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 56,
+    "s05_mau_kept": 56,
+    "s05_la_cung_loai": 0,
+    "s05_la_rejected": 0
+   },
+   "kep_giay": {
+    "thr_score": 0.5,
+    "thr_cos": -1.0,
+    "s04_pos": 37,
+    "s04_pos_kept": 37,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 77,
+    "s05_mau_kept": 77,
+    "s05_la_cung_loai": 10,
+    "s05_la_rejected": 0
+   },
+   "hop_ghim": {
+    "thr_score": 0.5,
+    "thr_cos": -1.0,
+    "s04_pos": 48,
+    "s04_pos_kept": 48,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 62,
+    "s05_mau_kept": 60,
+    "s05_la_cung_loai": 7,
+    "s05_la_rejected": 0
+   }
+  },
+  "giong_mau": {
+   "but_bi": {
+    "thr_score": -1.0,
+    "thr_cos": 0.846,
+    "s04_pos": 39,
+    "s04_pos_kept": 37,
+    "s04_extra_boxes": 2,
+    "s04_extra_rejected": 1,
+    "s05_mau": 61,
+    "s05_mau_kept": 56,
+    "s05_la_cung_loai": 12,
+    "s05_la_rejected": 5
+   },
+   "so_tay": {
+    "thr_score": -1.0,
+    "thr_cos": 0.5648,
+    "s04_pos": 26,
+    "s04_pos_kept": 25,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 47,
+    "s05_mau_kept": 45,
+    "s05_la_cung_loai": 5,
+    "s05_la_rejected": 0
+   },
+   "bang_keo": {
+    "thr_score": -1.0,
+    "thr_cos": 0.7565,
+    "s04_pos": 29,
+    "s04_pos_kept": 28,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 56,
+    "s05_mau_kept": 53,
+    "s05_la_cung_loai": 0,
+    "s05_la_rejected": 0
+   },
+   "kep_giay": {
+    "thr_score": -1.0,
+    "thr_cos": 0.6849,
+    "s04_pos": 37,
+    "s04_pos_kept": 35,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 77,
+    "s05_mau_kept": 76,
+    "s05_la_cung_loai": 10,
+    "s05_la_rejected": 10
+   },
+   "hop_ghim": {
+    "thr_score": -1.0,
+    "thr_cos": 0.7306,
+    "s04_pos": 48,
+    "s04_pos_kept": 46,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 62,
+    "s05_mau_kept": 58,
+    "s05_la_cung_loai": 7,
+    "s05_la_rejected": 5
+   }
+  },
+  "ket_hop": {
+   "but_bi": {
+    "thr_score": 0.5,
+    "thr_cos": 0.8402,
+    "s04_pos": 39,
+    "s04_pos_kept": 38,
+    "s04_extra_boxes": 2,
+    "s04_extra_rejected": 1,
+    "s05_mau": 61,
+    "s05_mau_kept": 56,
+    "s05_la_cung_loai": 12,
+    "s05_la_rejected": 9
+   },
+   "so_tay": {
+    "thr_score": 0.5,
+    "thr_cos": 0.5346,
+    "s04_pos": 26,
+    "s04_pos_kept": 25,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 47,
+    "s05_mau_kept": 44,
+    "s05_la_cung_loai": 5,
+    "s05_la_rejected": 1
+   },
+   "bang_keo": {
+    "thr_score": 0.5,
+    "thr_cos": 0.7519,
+    "s04_pos": 29,
+    "s04_pos_kept": 28,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 56,
+    "s05_mau_kept": 54,
+    "s05_la_cung_loai": 0,
+    "s05_la_rejected": 0
+   },
+   "kep_giay": {
+    "thr_score": 0.5,
+    "thr_cos": 0.6831,
+    "s04_pos": 37,
+    "s04_pos_kept": 36,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 77,
+    "s05_mau_kept": 76,
+    "s05_la_cung_loai": 10,
+    "s05_la_rejected": 10
+   },
+   "hop_ghim": {
+    "thr_score": 0.5,
+    "thr_cos": 0.7105,
+    "s04_pos": 48,
+    "s04_pos_kept": 47,
+    "s04_extra_boxes": 0,
+    "s04_extra_rejected": 0,
+    "s05_mau": 62,
+    "s05_mau_kept": 60,
+    "s05_la_cung_loai": 7,
+    "s05_la_rejected": 4
+   }
+  }
+ },
+ "baseline_cos074_inl15": {
+  "khong_che": {
+   "but_bi": {
+    "s05_mau": 61,
+    "s05_mau_kept": 61,
+    "s05_la_cung_loai": 12,
+    "s05_la_rejected": 2
+   },
+   "so_tay": {
+    "s05_mau": 47,
+    "s05_mau_kept": 25,
+    "s05_la_cung_loai": 5,
+    "s05_la_rejected": 3
+   },
+   "bang_keo": {
+    "s05_mau": 56,
+    "s05_mau_kept": 50,
+    "s05_la_cung_loai": 0,
+    "s05_la_rejected": 0
+   },
+   "kep_giay": {
+    "s05_mau": 77,
+    "s05_mau_kept": 72,
+    "s05_la_cung_loai": 10,
+    "s05_la_rejected": 10
+   },
+   "hop_ghim": {
+    "s05_mau": 62,
+    "s05_mau_kept": 59,
+    "s05_la_cung_loai": 7,
+    "s05_la_rejected": 6
+   }
+  },
+  "che": {
+   "but_bi": {
+    "s05_mau": 61,
+    "s05_mau_kept": 60,
+    "s05_la_cung_loai": 12,
+    "s05_la_rejected": 3
+   },
+   "so_tay": {
+    "s05_mau": 47,
+    "s05_mau_kept": 42,
+    "s05_la_cung_loai": 5,
+    "s05_la_rejected": 3
+   },
+   "bang_keo": {
+    "s05_mau": 56,
+    "s05_mau_kept": 54,
+    "s05_la_cung_loai": 0,
+    "s05_la_rejected": 0
+   },
+   "kep_giay": {
+    "s05_mau": 77,
+    "s05_mau_kept": 72,
+    "s05_la_cung_loai": 10,
+    "s05_la_rejected": 10
+   },
+   "hop_ghim": {
+    "s05_mau": 62,
+    "s05_mau_kept": 58,
+    "s05_la_cung_loai": 7,
+    "s05_la_rejected": 6
+   }
+  }
+ },
+ "seconds_features": 1293
+}

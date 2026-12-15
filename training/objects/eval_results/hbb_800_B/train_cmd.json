@@ -1,0 +1,15 @@
+{
+  "data": "dataset/yolo_B_hbb/data.yaml",
+  "model": "yolo26n.pt",
+  "imgsz": 800,
+  "epochs": 150,
+  "batch": 4,
+  "device": "0",
+  "patience": 50,
+  "workers": 2,
+  "name": "hbb_800_B",
+  "resume": false,
+  "project": "D:/DoAn/Smart_Locker_AI/training/objects/runs/detect",
+  "hsv_h": 0.015,
+  "copy_paste": 0.0
+}

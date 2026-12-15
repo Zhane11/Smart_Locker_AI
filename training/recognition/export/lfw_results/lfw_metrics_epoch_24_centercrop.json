@@ -1,0 +1,41 @@
+{
+  "lfw_dir": "recognition/data/lfw",
+  "aligned": false,
+  "center_crop": true,
+  "n_pairs": 6000,
+  "n_pairs_skipped": 0,
+  "lfw_accuracy_mean": 0.9028333333333333,
+  "lfw_accuracy_std": 0.010853826770109957,
+  "fold_accuracies": [
+    0.9166666666666666,
+    0.8916666666666667,
+    0.9066666666666666,
+    0.8783333333333333,
+    0.9066666666666666,
+    0.9016666666666666,
+    0.9083333333333333,
+    0.8966666666666666,
+    0.915,
+    0.9066666666666666
+  ],
+  "threshold": 0.3403000000000012,
+  "tar_at_far_1pct": 0.754,
+  "threshold_far_1pct": 0.44627898931503296,
+  "tar_at_far_01pct": 0.6126666666666667,
+  "threshold_far_01pct": 0.5213325619697571,
+  "sim_same_mean": 0.5523062348365784,
+  "sim_diff_mean": 0.1587200164794922,
+  "sim_gap": 0.3935862183570862,
+  "confusion_matrix": {
+    "tp": 2668,
+    "fp": 239,
+    "tn": 2761,
+    "fn": 332
+  },
+  "precision": 0.9177846577227382,
+  "recall": 0.8893333333333333,
+  "f1": 0.9033350262400541,
+  "tag": "epoch_24_centercrop",
+  "epoch": 24,
+  "checkpoint": "recognition/checkpoints/mobilefacenet_best.pth"
+}

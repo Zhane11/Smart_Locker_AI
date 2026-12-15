@@ -1,0 +1,27 @@
+{# Bàn phím số dùng chung cho 2 trang nhập mật khẩu. warm=True: màu cam (ngăn chung).
+   with_code=True: hai bước, gõ mã người dùng trước rồi mới gõ mật khẩu (ngăn chung).
+   prefill_code: mã vừa gõ khi nhập sai; có thì mở thẳng bước 2. #}
+{% from "kiosk/_icons.html" import icon %}
+{% macro keypad(warm=False, with_code=False, prefill_code=None) -%}
+{% if with_code %}<input type="text" id="user_code" name="user_code" value="{{ prefill_code or '' }}" hidden>{% endif %}
+<input type="password" id="password" name="password" hidden>
+<div class="keypad{{ ' is-warm' if warm else '' }}">
+    {% if with_code %}
+    <div id="keypadStep" class="keypad-step">Bước 1/2 · Mã người dùng</div>
+    <button type="button" id="backToCode" class="keypad-back" hidden>
+        {{ icon("arrow-left", 16) }} Nhập lại mã người dùng
+    </button>
+    {% endif %}
+    <div id="display" class="keypad-display is-empty"
+         data-placeholder="{{ 'Nhập mã người dùng' if with_code else 'Nhập mật khẩu' }}"></div>
+    <div class="keypad-grid">
+        {% for i in range(1, 10) %}
+        <button type="button" class="keypad-key" data-value="{{ i }}">{{ i }}</button>
+        {% endfor %}
+        <button type="button" class="keypad-key is-muted" id="clear" aria-label="Xoá">{{ icon("backspace", 24) }}</button>
+        <button type="button" class="keypad-key" data-value="0">0</button>
+        <button type="submit" class="keypad-key is-submit"
+                aria-label="{{ 'Tiếp tục' if with_code else 'Mở tủ' }}">{{ icon("check", 26) }}</button>
+    </div>
+</div>
+{%- endmacro %}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Smart Locker AI{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+
+    .dashboard-card{
+
+        transition: all .25s ease;
+
+        cursor: pointer;
+
+    }
+
+    .dashboard-card:hover{
+
+        transform: translateY(-6px);
+
+        box-shadow: 0 12px 24px rgba(0,0,0,.18);
+
+    }
+
+</style>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+    {% if current_user.is_authenticated %}
+    <script src="{{ url_for('static', filename='js/live_update.js') }}"
+            data-version-url="{{ url_for('main.live_version') }}"></script>
+    {% endif %}
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="{{ url_for('main.home') if current_user.is_authenticated and current_user.role.role_name == 'ADMIN' else url_for('account.index') if current_user.is_authenticated else url_for('auth.login') }}">
+            Smart Locker AI
+        </a>
+
+        {% if current_user.is_authenticated %}
+
+        <div class="d-flex align-items-center">
+
+            <span class="text-white me-4">
+
+                Xin chào
+                <strong>{{ current_user.full_name }}</strong>
+
+            </span>
+
+            {% if current_user.role.role_name == "ADMIN" %}
+
+            <a
+                href="{{ url_for('locker.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Locker
+
+            </a>
+
+            <a
+                href="{{ url_for('user.index') }}"
+                class="btn btn-outline-light me-2">
+
+                User
+
+            </a>
+
+            <a
+                href="{{ url_for('inventory.shared') }}"
+                class="btn btn-outline-light me-2">
+
+                Ngăn chung
+
+            </a>
+
+            <a
+                href="{{ url_for('access_log.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Logs
+
+            </a>
+
+            <a
+                href="{{ url_for('alert.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Cảnh báo
+
+            </a>
+
+            <a
+                href="{{ url_for('system_config.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Cấu hình
+
+            </a>
+
+            <a
+                href="{{ url_for('system_status.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Trạng thái
+
+            </a>
+
+            <a
+                href="{{ url_for('item_registration.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Đăng ký vật
+
+            </a>
+
+            {% else %}
+
+            <a
+                href="{{ url_for('account.index') }}"
+                class="btn btn-outline-light me-2">
+
+                Tài khoản của tôi
+
+            </a>
+
+            <a
+                href="{{ url_for('account.logs') }}"
+                class="btn btn-outline-light me-2">
+
+                Nhật ký của tôi
+
+            </a>
+
+            <a
+                href="{{ url_for('account.face') }}"
+                class="btn btn-outline-light me-2">
+
+                Khuôn mặt
+
+            </a>
+
+            <a
+                href="{{ url_for('account.password') }}"
+                class="btn btn-outline-light me-2">
+
+                Đổi mật khẩu
+
+            </a>
+
+            {% endif %}
+
+            <a
+                href="{{ url_for('auth.logout') }}"
+                class="btn btn-danger">
+
+                Đăng xuất
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+
+    {# Lần tải nền của live_update.js không được "ăn" mất thông báo flash #}
+    {% if not request.headers.get('X-Live-Update') %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category if category in ('success', 'danger', 'warning') else 'info' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+    {% endif %}
+
+    {# data-live: nội dung tự thay khi dữ liệu đổi (static/js/live_update.js).
+       Trang có form nhập liệu hoặc tự vẽ bằng JS thì để trống block live. #}
+    <div id="liveContent" {% block live %}data-live{% endblock %}>
+    {% block content %}
+    {% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

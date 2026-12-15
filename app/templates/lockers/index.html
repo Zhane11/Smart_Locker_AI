@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard Locker
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h3>{{ total }}</h3>
+                <p>Tổng ngăn</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h3>{{ occupied }}</h3>
+                <p>Đang sử dụng</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h3>{{ empty }}</h3>
+                <p>Còn trống</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow">
+            <div class="card-body">
+                <h3>{{ offline }}</h3>
+                <p>Offline</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h2 class="mb-4">
+    Dashboard Smart Locker
+</h2>
+
+<div class="row">
+
+{% for slot in slots %}
+
+<div class="col-md-4">
+
+<div class="card mb-4 shadow">
+
+<div class="card-header">
+
+        <strong>
+
+        Ngăn {{ slot.slot_number }}
+
+        {% if slot.mode == "ADMIN" %}
+
+        <span class="badge bg-danger">
+
+        CHUNG
+
+        </span>
+
+        {% endif %}
+
+        </strong>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+Mode :
+
+<b>
+
+{{ slot.mode.value }}
+
+</b>
+
+</p>
+
+<p>
+
+Trạng thái :
+
+{% if slot.slot_status.value == "EMPTY" %}
+
+<span class="badge bg-success">
+
+EMPTY
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark">
+
+OCCUPIED
+
+</span>
+
+{% endif %}
+
+</p>
+
+<p>
+
+Kết nối :
+
+{% if slot.physical_status.value == "ONLINE" %}
+
+<span class="badge bg-success">
+
+ONLINE
+
+</span>
+
+{% elif slot.physical_status == "OFFLINE" %}
+
+<span class="badge bg-danger">
+
+OFFLINE
+
+</span>
+
+{% else %}
+
+<span class="badge bg-dark">
+
+ERROR
+
+</span>
+
+{% endif %}
+
+</p>
+
+<p>
+
+Chủ sở hữu :
+
+<b>
+
+{% if slot.owner %}
+
+{{ slot.owner.full_name }}
+
+{% else %}
+
+Chưa có
+
+{% endif %}
+
+</b>
+
+</p>
+
+<div class="d-grid gap-2">
+
+<a
+href="{{ url_for('locker.detail', slot_id=slot.id) }}"
+class="btn btn-primary">
+
+Chi tiết
+
+</a>
+
+<form method="POST" action="{{ url_for('locker.open', slot_id=slot.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" class="btn btn-success w-100">Mở tủ</button>
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

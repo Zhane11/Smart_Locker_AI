@@ -1,0 +1,306 @@
+{
+ "_ghi_chu": "Danh mục vật lạ dùng trong thẻ vatla=<tên1+tên2> khi quay. Tủ chỉ nhận đúng 5 món mẫu, nên mọi thứ ở đây đều là vật lạ. loai: cung_loai = cùng loại với một lớp nhưng khác mẫu (bút khác, sổ khác, băng keo khác); khac_loai = không thuộc lớp nào. giong: lớp mà vật trông giống (để thống kê vật dễ nhầm), rỗng nếu không giống lớp nào. nho: vật nhỏ hơn ngưỡng diện tích (khoảng 5.000 px ở ảnh 800x600), dùng để chứng minh giới hạn. Tên mới chưa có ở đây thì thêm vào trước khi quay; tên lạ trong thẻ sẽ bị script chấm báo là chua_phan_loai. moi: true = món mua/gom mới cho S05, chưa từng xuất hiện ở phiên quay nào (đo khả năng nhận ra món lạ thật sự, model chưa thấy khi train).",
+ "items": {
+  "but_cam": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút bi cam"
+  },
+  "but_den": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút đen"
+  },
+  "but_do": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút đỏ"
+  },
+  "but_pastel": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút màu pastel"
+  },
+  "but_trang": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút thân trắng"
+  },
+  "but_trong": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút thân trong"
+  },
+  "but_xanh": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút xanh"
+  },
+  "but_xanh_nhat": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút xanh nhạt"
+  },
+  "but_xanh_trong": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút xanh trong"
+  },
+  "but_chi_xanh": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút chì xanh"
+  },
+  "12_but_la": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bó 12 bút khác mẫu"
+  },
+  "so_kuka_nho": {
+   "loai": "cung_loai",
+   "giong": "so_tay",
+   "mo_ta": "sổ KUKA cỡ nhỏ, góc kim loại"
+  },
+  "so_tim_ho": {
+   "loai": "cung_loai",
+   "giong": "so_tay",
+   "mo_ta": "sổ tím"
+  },
+  "bk_dien_den": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo điện đen"
+  },
+  "bk_nau_to": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo nâu cuộn to"
+  },
+  "bk_xanh_la": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo xanh lá"
+  },
+  "bk_xop_trang": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo xốp trắng"
+  },
+  "kep_buom_roi": {
+   "loai": "cung_loai",
+   "giong": "kep_giay",
+   "mo_ta": "kẹp bướm rời, không có hộp"
+  },
+  "dap_ghim": {
+   "loai": "khac_loai",
+   "giong": "hop_ghim",
+   "mo_ta": "dập ghim"
+  },
+  "thiec_han_do": {
+   "loai": "khac_loai",
+   "giong": "bang_keo",
+   "mo_ta": "cuộn thiếc hàn đỏ"
+  },
+  "thiec_han_xanh": {
+   "loai": "khac_loai",
+   "giong": "bang_keo",
+   "mo_ta": "cuộn thiếc hàn xanh"
+  },
+  "cuon_chi_vang": {
+   "loai": "khac_loai",
+   "giong": "bang_keo",
+   "mo_ta": "cuộn chỉ vàng"
+  },
+  "hop_but_tl095": {
+   "loai": "khac_loai",
+   "giong": "kep_giay",
+   "mo_ta": "hộp bút TL-095"
+  },
+  "hop_tai_nghe_den": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "hộp tai nghe đen"
+  },
+  "bat_lua": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "bật lửa"
+  },
+  "bat_lua_trang": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "bật lửa trắng"
+  },
+  "dao_roc_giay": {
+   "loai": "khac_loai",
+   "giong": "but_bi",
+   "mo_ta": "dao rọc giấy"
+  },
+  "keo_xanh": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "kéo cán xanh"
+  },
+  "ban_tay": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "bàn tay người (chỉ có khi cửa mở, không quay cho S05)"
+  },
+  "dien_thoai": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "điện thoại",
+   "moi": true
+  },
+  "chia_khoa": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "chùm chìa khoá",
+   "moi": true
+  },
+  "sac_du_phong": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "sạc dự phòng",
+   "moi": true
+  },
+  "vi": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "ví",
+   "moi": true
+  },
+  "usb": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "USB",
+   "nho": true,
+   "moi": true
+  },
+  "hop_giay_trang": {
+   "loai": "khac_loai",
+   "giong": "kep_giay",
+   "mo_ta": "hộp giấy trắng",
+   "moi": true
+  },
+  "to_giay": {
+   "loai": "khac_loai",
+   "giong": "so_tay",
+   "mo_ta": "tờ giấy in",
+   "moi": true
+  },
+  "sach": {
+   "loai": "khac_loai",
+   "giong": "so_tay",
+   "mo_ta": "sách",
+   "moi": true
+  },
+  "dong_xu": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "đồng xu",
+   "nho": true,
+   "moi": true
+  },
+  "kep_giay_roi": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "kẹp giấy kim loại rời",
+   "nho": true,
+   "moi": true
+  },
+  "vat_mau_nen": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "vật cùng màu nền khay (thử giới hạn)",
+   "moi": true
+  },
+  "hop_kep_khac": {
+   "loai": "cung_loai",
+   "giong": "kep_giay",
+   "mo_ta": "hộp kẹp bướm khác hãng"
+  },
+  "hop_ghim_khac": {
+   "loai": "cung_loai",
+   "giong": "hop_ghim",
+   "mo_ta": "hộp ghim khác hãng"
+  },
+  "so_khac": {
+   "loai": "cung_loai",
+   "giong": "so_tay",
+   "mo_ta": "sổ tay khác cỡ/màu"
+  },
+  "the_nhan_vien": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "thẻ nhân viên/thẻ ngân hàng cũ",
+   "moi": true
+  },
+  "thuoc_ke": {
+   "loai": "khac_loai",
+   "giong": "but_bi",
+   "mo_ta": "thước kẻ nhựa 15-20 cm",
+   "moi": true
+  },
+  "hop_kinh": {
+   "loai": "khac_loai",
+   "giong": "",
+   "mo_ta": "hộp kính",
+   "moi": true
+  },
+  "but_long_moi": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút lông/bút dạ quang mới",
+   "moi": true
+  },
+  "but_bi_moi": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút bi khác hãng mới mua",
+   "moi": true
+  },
+  "but_trang_moi": {
+   "loai": "cung_loai",
+   "giong": "but_bi",
+   "mo_ta": "bút thân trắng gần giống bút mẫu, mới mua (ca khó)",
+   "moi": true
+  },
+  "bk_trong_moi": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo trong khác hãng/khác cỡ, mới mua (ca khó)",
+   "moi": true
+  },
+  "bk_giay_moi": {
+   "loai": "cung_loai",
+   "giong": "bang_keo",
+   "mo_ta": "băng keo giấy mới",
+   "moi": true
+  },
+  "so_moi": {
+   "loai": "cung_loai",
+   "giong": "so_tay",
+   "mo_ta": "sổ tay khác hãng mới mua",
+   "moi": true
+  },
+  "so_cam_moi": {
+   "loai": "cung_loai",
+   "giong": "so_tay",
+   "mo_ta": "sổ bìa cam/màu gần sổ KUKA, mới mua (ca khó)",
+   "moi": true
+  },
+  "hop_kep_moi": {
+   "loai": "cung_loai",
+   "giong": "kep_giay",
+   "mo_ta": "hộp kẹp bướm khác hãng mới mua",
+   "moi": true
+  },
+  "hop_ghim_moi": {
+   "loai": "cung_loai",
+   "giong": "hop_ghim",
+   "mo_ta": "hộp ghim bấm khác hãng mới mua",
+   "moi": true
+  }
+ }
+}

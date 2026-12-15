@@ -1,0 +1,266 @@
+{
+ "keep0.97_khong_ghep": {
+  "cheo": {
+   "but_bi": {
+    "mau": 61,
+    "mau_giu": 56,
+    "khac_hang": 12,
+    "khac_hang_loai": 12
+   },
+   "so_tay": {
+    "mau": 47,
+    "mau_giu": 43,
+    "khac_hang": 5,
+    "khac_hang_loai": 5
+   },
+   "bang_keo": {
+    "mau": 56,
+    "mau_giu": 54,
+    "khac_hang": 0,
+    "khac_hang_loai": 0
+   },
+   "kep_giay": {
+    "mau": 77,
+    "mau_giu": 74,
+    "khac_hang": 10,
+    "khac_hang_loai": 10
+   },
+   "hop_ghim": {
+    "mau": 62,
+    "mau_giu": 60,
+    "khac_hang": 7,
+    "khac_hang_loai": 7
+   },
+   "tong": {
+    "mau": 303,
+    "mau_giu": 287,
+    "khac_hang": 34,
+    "khac_hang_loai": 34
+   }
+  },
+  "chua_thay": {
+   "hop_kep_khac": {
+    "khac_hang": 10,
+    "loai": 10,
+    "mau": 6,
+    "giu": 6
+   },
+   "hop_ghim_khac": {
+    "khac_hang": 7,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "so_cam_moi": {
+    "khac_hang": 5,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "but_khac": {
+    "khac_hang": 12,
+    "loai": 10,
+    "mau": 14,
+    "giu": 13
+   }
+  }
+ },
+ "keep0.97_co_ghep": {
+  "cheo": {
+   "but_bi": {
+    "mau": 61,
+    "mau_giu": 56,
+    "khac_hang": 12,
+    "khac_hang_loai": 12
+   },
+   "so_tay": {
+    "mau": 47,
+    "mau_giu": 43,
+    "khac_hang": 5,
+    "khac_hang_loai": 5
+   },
+   "bang_keo": {
+    "mau": 56,
+    "mau_giu": 54,
+    "khac_hang": 0,
+    "khac_hang_loai": 0
+   },
+   "kep_giay": {
+    "mau": 77,
+    "mau_giu": 74,
+    "khac_hang": 10,
+    "khac_hang_loai": 10
+   },
+   "hop_ghim": {
+    "mau": 62,
+    "mau_giu": 60,
+    "khac_hang": 7,
+    "khac_hang_loai": 7
+   },
+   "tong": {
+    "mau": 303,
+    "mau_giu": 287,
+    "khac_hang": 34,
+    "khac_hang_loai": 34
+   }
+  },
+  "chua_thay": {
+   "hop_kep_khac": {
+    "khac_hang": 10,
+    "loai": 10,
+    "mau": 6,
+    "giu": 6
+   },
+   "hop_ghim_khac": {
+    "khac_hang": 7,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "so_cam_moi": {
+    "khac_hang": 5,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "but_khac": {
+    "khac_hang": 12,
+    "loai": 9,
+    "mau": 14,
+    "giu": 13
+   }
+  }
+ },
+ "keep0.95_khong_ghep": {
+  "cheo": {
+   "but_bi": {
+    "mau": 61,
+    "mau_giu": 53,
+    "khac_hang": 12,
+    "khac_hang_loai": 12
+   },
+   "so_tay": {
+    "mau": 47,
+    "mau_giu": 43,
+    "khac_hang": 5,
+    "khac_hang_loai": 5
+   },
+   "bang_keo": {
+    "mau": 56,
+    "mau_giu": 53,
+    "khac_hang": 0,
+    "khac_hang_loai": 0
+   },
+   "kep_giay": {
+    "mau": 77,
+    "mau_giu": 73,
+    "khac_hang": 10,
+    "khac_hang_loai": 10
+   },
+   "hop_ghim": {
+    "mau": 62,
+    "mau_giu": 60,
+    "khac_hang": 7,
+    "khac_hang_loai": 7
+   },
+   "tong": {
+    "mau": 303,
+    "mau_giu": 282,
+    "khac_hang": 34,
+    "khac_hang_loai": 34
+   }
+  },
+  "chua_thay": {
+   "hop_kep_khac": {
+    "khac_hang": 10,
+    "loai": 10,
+    "mau": 6,
+    "giu": 6
+   },
+   "hop_ghim_khac": {
+    "khac_hang": 7,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "so_cam_moi": {
+    "khac_hang": 5,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "but_khac": {
+    "khac_hang": 12,
+    "loai": 12,
+    "mau": 14,
+    "giu": 13
+   }
+  }
+ },
+ "keep0.95_co_ghep": {
+  "cheo": {
+   "but_bi": {
+    "mau": 61,
+    "mau_giu": 53,
+    "khac_hang": 12,
+    "khac_hang_loai": 12
+   },
+   "so_tay": {
+    "mau": 47,
+    "mau_giu": 43,
+    "khac_hang": 5,
+    "khac_hang_loai": 5
+   },
+   "bang_keo": {
+    "mau": 56,
+    "mau_giu": 53,
+    "khac_hang": 0,
+    "khac_hang_loai": 0
+   },
+   "kep_giay": {
+    "mau": 77,
+    "mau_giu": 73,
+    "khac_hang": 10,
+    "khac_hang_loai": 10
+   },
+   "hop_ghim": {
+    "mau": 62,
+    "mau_giu": 60,
+    "khac_hang": 7,
+    "khac_hang_loai": 7
+   },
+   "tong": {
+    "mau": 303,
+    "mau_giu": 282,
+    "khac_hang": 34,
+    "khac_hang_loai": 34
+   }
+  },
+  "chua_thay": {
+   "hop_kep_khac": {
+    "khac_hang": 10,
+    "loai": 10,
+    "mau": 6,
+    "giu": 6
+   },
+   "hop_ghim_khac": {
+    "khac_hang": 7,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "so_cam_moi": {
+    "khac_hang": 5,
+    "loai": 4,
+    "mau": 2,
+    "giu": 2
+   },
+   "but_khac": {
+    "khac_hang": 12,
+    "loai": 12,
+    "mau": 14,
+    "giu": 13
+   }
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set METHOD_LABEL = {"FACE": "Khuôn mặt", "PASSWORD": "Mật khẩu", "WEB": "Web admin",
+                       "KIOSK": "Kiosk", "DOOR": "Cảm biến cửa", "SYSTEM": "Hệ thống"} %}
+{% set SOURCE_LABEL = {"KIOSK": "Kiosk", "WORKER": "Camera nền"} %}
+
+<h2>Lịch sử truy cập</h2>
+
+<ul class="nav nav-tabs my-3">
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if tab == 'access' }}"
+           href="{{ url_for('access_log.index') }}">Mở tủ</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {{ 'active' if tab == 'face' }}"
+           href="{{ url_for('access_log.face') }}">Nhận diện khuôn mặt</a>
+    </li>
+</ul>
+
+{% if tab == 'access' %}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm {{ 'btn-primary' if not result and not method else 'btn-outline-primary' }}"
+       href="{{ url_for('access_log.index') }}">Tất cả</a>
+    <a class="btn btn-sm {{ 'btn-danger' if result == 'FAILED' and not method else 'btn-outline-danger' }}"
+       href="{{ url_for('access_log.index', result='FAILED') }}">Chỉ thất bại</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if method == 'FACE' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.index', method='FACE', result=result) }}">Khuôn mặt</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if method == 'PASSWORD' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.index', method='PASSWORD', result=result) }}">Mật khẩu</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if method == 'DOOR' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.index', method='DOOR', result=result) }}">Cảm biến cửa</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if method == 'SYSTEM' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.index', method='SYSTEM', result=result) }}">Hệ thống</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Người dùng</th>
+            <th>Ngăn</th>
+            <th>Phương thức</th>
+            <th>Kết quả</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr class="{{ 'table-danger' if log.result != 'SUCCESS' }}">
+            <td class="text-nowrap">{{ log.created_at.strftime("%d/%m/%Y %H:%M:%S") }}</td>
+            <td>{{ log.user.full_name if log.user else "Không xác định" }}</td>
+            <td>{{ log.slot.slot_number if log.slot else "-" }}</td>
+            <td>{{ METHOD_LABEL.get(log.method, log.method) }}</td>
+            <td>
+                {% if log.result == "SUCCESS" %}
+                    <span class="badge bg-success">Thành công</span>
+                {% else %}
+                    <span class="badge bg-danger">Thất bại</span>
+                {% endif %}
+            </td>
+            <td>{{ log.message }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">Chưa có nhật ký.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="text-muted small">500 dòng mới nhất.</p>
+
+{% else %}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm {{ 'btn-primary' if not failed_only and not source else 'btn-outline-primary' }}"
+       href="{{ url_for('access_log.face') }}">Tất cả</a>
+    <a class="btn btn-sm {{ 'btn-danger' if failed_only and not source else 'btn-outline-danger' }}"
+       href="{{ url_for('access_log.face', failed=1) }}">Chỉ thất bại</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if source == 'KIOSK' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.face', source='KIOSK', failed=1 if failed_only else None) }}">Kiosk</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if source == 'WORKER' else 'btn-outline-secondary' }}"
+       href="{{ url_for('access_log.face', source='WORKER', failed=1 if failed_only else None) }}">Camera nền</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Nguồn</th>
+            <th>Người khớp</th>
+            <th>Độ tương đồng</th>
+            <th>P(mặt thật)</th>
+            <th>Kết quả</th>
+            <th>Ghi chú</th>
+            <th>Ảnh</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in face_logs %}
+        <tr class="{{ 'table-danger' if not f.recognized }}">
+            <td class="text-nowrap">{{ f.created_at.strftime("%d/%m/%Y %H:%M:%S") }}</td>
+            <td>{{ SOURCE_LABEL.get(f.source, f.source or "-") }}</td>
+            <td>{{ f.user.full_name if f.user else "-" }}</td>
+            <td>{{ "%.2f"|format(f.confidence) if f.confidence is not none else "-" }}</td>
+            <td>{{ "%.2f"|format(f.live_prob) if f.live_prob is not none else "-" }}</td>
+            <td>
+                {% if f.recognized %}
+                    <span class="badge bg-success">Nhận diện</span>
+                {% else %}
+                    <span class="badge bg-danger">Thất bại</span>
+                {% endif %}
+            </td>
+            <td>{{ f.note or "" }}</td>
+            <td>
+                {% if f.captured_image %}
+                <a href="{{ url_for('access_log.capture', log_id=f.id) }}" target="_blank">
+                    <img src="{{ url_for('access_log.capture', log_id=f.id) }}"
+                         alt="Ảnh chụp" loading="lazy"
+                         style="height:48px;border-radius:4px;">
+                </a>
+                {% else %}-{% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted">Chưa có nhật ký.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="text-muted small">300 dòng mới nhất.</p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{
+  "model": "runs/obb/obb_800_B/weights/best.pt",
+  "imgsz": 800,
+  "val_sweep": [
+    {
+      "conf": 0.1,
+      "exact_match": 0.9607843137254902
+    },
+    {
+      "conf": 0.15,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.2,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.25,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.3,
+      "exact_match": 1.0
+    },
+    {
+      "conf": 0.35,
+      "exact_match": 1.0
+    },
+    {
+      "conf": 0.4,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.45,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.5,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.55,
+      "exact_match": 0.9803921568627451
+    },
+    {
+      "conf": 0.6,
+      "exact_match": 0.9019607843137255
+    },
+    {
+      "conf": 0.65,
+      "exact_match": 0.8627450980392157
+    },
+    {
+      "conf": 0.7,
+      "exact_match": 0.7843137254901961
+    }
+  ],
+  "val_at_conf": {
+    "conf": 0.35,
+    "images": 51,
+    "exact_match": 1.0,
+    "per_class": {
+      "but_bi": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 44
+      },
+      "so_tay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 42
+      },
+      "bang_keo": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 47
+      },
+      "kep_giay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 42
+      },
+      "hop_ghim": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 44
+      }
+    }
+  },
+  "count_conf": 0.35,
+  "test": {
+    "conf": 0.35,
+    "images": 13,
+    "exact_match": 1.0,
+    "per_class": {
+      "but_bi": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 13
+      },
+      "so_tay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 6
+      },
+      "bang_keo": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 11
+      },
+      "kep_giay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 11
+      },
+      "hop_ghim": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 6
+      }
+    }
+  },
+  "test_map": {
+    "mAP50": 0.9949999999999999,
+    "mAP50_95": 0.9071699999999998,
+    "per_class_mAP50_95": {
+      "but_bi": 0.6832,
+      "so_tay": 0.89825,
+      "bang_keo": 0.9644,
+      "kep_giay": 0.9949999999999999,
+      "hop_ghim": 0.9949999999999999
+    }
+  }
+}

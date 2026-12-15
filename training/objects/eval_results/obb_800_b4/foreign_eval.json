@@ -1,0 +1,73 @@
+{
+  "model": "runs/obb/obb_800_b4/weights/best.pt",
+  "imgsz": 800,
+  "conf": 0.5,
+  "groups": [
+    {
+      "name": "C07_but_cam",
+      "desc": "bút mẫu + bút cam khác mẫu",
+      "frames": 41,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mean_diff": {
+        "but_bi": 1.0
+      }
+    },
+    {
+      "name": "C04_3but",
+      "desc": "bút mẫu + bút cam + bút đen",
+      "frames": 21,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mean_diff": {
+        "but_bi": 2.0
+      }
+    },
+    {
+      "name": "C04_6but",
+      "desc": "bút mẫu + 5 bút khác",
+      "frames": 31,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mean_diff": {
+        "but_bi": 5.0
+      }
+    },
+    {
+      "name": "C04_7but",
+      "desc": "bút mẫu + 6 bút khác",
+      "frames": 20,
+      "exact": 0,
+      "exact_rate": 0.0,
+      "mean_diff": {
+        "but_bi": 6.0
+      }
+    },
+    {
+      "name": "C04_so_sach",
+      "desc": "sổ KUKA + sách",
+      "frames": 24,
+      "exact": 24,
+      "exact_rate": 1.0,
+      "mean_diff": {}
+    },
+    {
+      "name": "C04_sach",
+      "desc": "chỉ có sách",
+      "frames": 52,
+      "exact": 52,
+      "exact_rate": 1.0,
+      "mean_diff": {}
+    },
+    {
+      "name": "C06_vat_la",
+      "desc": "vật lạ (kéo, USB, băng keo đen, bút lông...)",
+      "frames": 129,
+      "exact": 128,
+      "exact_rate": 0.992,
+      "mean_diff": {
+        "hop_ghim": 0.008
+      }
+    }
+  ]
+}

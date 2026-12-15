@@ -1,0 +1,47 @@
+{
+  "train": {
+    "images": 401,
+    "empty_images": 15,
+    "sessions": [
+      "S02",
+      "S03",
+      "pilot_train"
+    ],
+    "instances": {
+      "but_bi": 141,
+      "so_tay": 138,
+      "bang_keo": 122,
+      "kep_giay": 140,
+      "hop_ghim": 165
+    }
+  },
+  "val": {
+    "images": 51,
+    "empty_images": 0,
+    "sessions": [
+      "S03-C03",
+      "pilot_val"
+    ],
+    "instances": {
+      "kep_giay": 42,
+      "so_tay": 42,
+      "bang_keo": 47,
+      "but_bi": 44,
+      "hop_ghim": 44
+    }
+  },
+  "test": {
+    "images": 13,
+    "empty_images": 0,
+    "sessions": [
+      "pilot_test"
+    ],
+    "instances": {
+      "bang_keo": 11,
+      "kep_giay": 11,
+      "but_bi": 13,
+      "so_tay": 6,
+      "hop_ghim": 6
+    }
+  }
+}

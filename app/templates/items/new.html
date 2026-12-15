@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký vật mới{% endblock %}
+
+{% block live %}{% endblock %}
+
+{% block content %}
+
+<h2>Đăng ký vật mới</h2>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <form method="POST" class="card shadow-sm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="name">Tên vật</label>
+                    <input class="form-control" id="name" name="name" maxlength="80" required
+                           value="{{ name }}">
+                    <div class="form-text">Tên này hiện ở kiosk khi người dùng khai lấy ra / bỏ vào.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Mô tả (không bắt buộc)</label>
+                    <textarea class="form-control" id="description" name="description" rows="2"
+                              maxlength="500">{{ description }}</textarea>
+                </div>
+                <button class="btn btn-primary">Tiếp tục: chụp ảnh</button>
+                <a class="btn btn-link" href="{{ url_for('item_registration.index') }}">Quay lại</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">Trước khi chụp</div>
+            <div class="card-body small">
+                <ul class="mb-0">
+                    <li>Mỗi lần chỉ đăng ký <b>một vật</b>. Lấy hết đồ khác ra khỏi khay, kể cả 5 món mẫu.</li>
+                    <li>Ảnh khay trống phải còn đúng (trang Trạng thái hệ thống). Dời camera hay đổi đèn thì chụp lại.</li>
+                    <li>Mỗi ảnh: đặt vật, <b>đóng cửa</b>, rồi bấm chụp (ảnh chụp lúc cửa đóng, đèn khay bật, giống lúc tủ đếm thật).</li>
+                    <li>Không nhận: vật quá nhỏ, cùng màu khay hoặc trong suốt, và vật y hệt món đã có. Vật bóng loáng vẫn đăng ký được (chỉ kèm cảnh báo loá, camera có thể khó nhận hơn).</li>
+                    <li>Muốn đăng ký nhiều vật: làm xong vật này rồi đăng ký vật tiếp theo. Laptop gom lại train một lần.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

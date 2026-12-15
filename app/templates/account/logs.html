@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Nhật ký của tôi{% endblock %}
+
+{% block content %}
+
+<h2>Nhật ký truy cập của tôi</h2>
+
+<table class="table table-striped mt-3">
+
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Ngăn</th>
+            <th>Phương thức</th>
+            <th>Kết quả</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.created_at }}</td>
+            <td>{{ "Ngăn " ~ log.slot.slot_number if log.slot else "—" }}</td>
+            <td>{{ log.method }}</td>
+            <td>
+                {% if log.result == "SUCCESS" %}
+                    <span class="badge bg-success">Thành công</span>
+                {% else %}
+                    <span class="badge bg-danger">Thất bại</span>
+                {% endif %}
+            </td>
+            <td>{{ log.message }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center text-muted">Chưa có nhật ký nào.</td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

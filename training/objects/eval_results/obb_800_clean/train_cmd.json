@@ -1,0 +1,8 @@
+{
+  "note": "Nhãn đã lọc 28/11/2026: bỏ 14 hộp but_bi của bút khác mẫu (S02-C07 g001/g002, S03-C04 g001-g003), S02-C07_g005 đổi hop_ghim -> kep_giay. Train ngắt ở epoch 20 (thiếu RAM), chạy tiếp bằng --resume --workers 2; dừng sớm ở epoch 147 (patience 50), best epoch 97.",
+  "data": "training/objects/dataset/yolo/data.yaml",
+  "model": "yolo26n-obb.pt",
+  "imgsz": 800, "epochs": 150, "batch": 4, "device": "0", "patience": 50, "workers": "4 -> 2 khi resume",
+  "name": "obb_800_clean",
+  "split": "build_dataset.py --labeled dataset/labeled_v2 --val S03-C03 pilot_val --test pilot_test"
+}

@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Cấu hình hệ thống - Smart Locker AI{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-3">Cấu hình hệ thống</h2>
+
+<!-- Kiosk -->
+<div class="card mb-4">
+    <div class="card-header">Chế độ kiosk trên màn 7"</div>
+    <div class="card-body small d-flex flex-wrap align-items-center gap-3">
+        {% if not kiosk.supported %}
+        <span class="text-muted">Chỉ bật/tắt được khi app chạy trên Raspberry Pi.</span>
+        {% else %}
+        <div>
+            Hiện tại:
+            {% if kiosk.enabled %}<span class="badge bg-success">Đang bật</span>
+            {% else %}<span class="badge bg-secondary">Đang tắt</span>{% endif %}
+            {% if kiosk.enabled and not kiosk.running %}<span class="text-warning ms-1">(đã bật nhưng Chromium chưa chạy)</span>{% endif %}
+            {% if not kiosk.enabled and kiosk.running %}<span class="text-warning ms-1">(Chromium kiosk vẫn đang chạy)</span>{% endif %}
+            <div class="text-muted mt-1">Tắt kiosk thì màn 7" về desktop thường để bảo trì, web admin vẫn chạy.</div>
+        </div>
+        <form method="POST" class="m-0 ms-auto"
+              action="{{ url_for('system_config.kiosk_mode', state='off' if kiosk.enabled else 'on') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if kiosk.enabled %}
+            <button type="submit" class="btn btn-outline-secondary"
+                    onclick="return confirm('Tắt kiosk? Người dùng sẽ không mở tủ được trên màn 7\' cho tới khi bật lại.')">
+                <i class="bi bi-display"></i> Tắt kiosk</button>
+            {% else %}
+            <button type="submit" class="btn btn-primary"><i class="bi bi-display"></i> Bật kiosk</button>
+            {% endif %}
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Xác minh món mẫu -->
+<div class="card mb-4">
+    <div class="card-header">Xác minh món mẫu ngăn chung</div>
+    <div class="card-body small d-flex flex-wrap align-items-center gap-3">
+        <div>
+            Hiện tại:
+            {% if verify.enabled %}<span class="badge bg-success">Đang bật</span>
+            {% else %}<span class="badge bg-secondary">Đang tắt</span>{% endif %}
+            {% if not verify.files_ready %}<span class="text-warning ms-1">(thiếu model DINOv3/XFeat hoặc model xác minh)</span>{% endif %}
+            {% if verify.enabled and verify.error %}<span class="text-danger ms-1">Lỗi: {{ verify.error }}</span>{% endif %}
+            <div class="text-muted mt-1">YOLO chỉ biết loại đồ nên bút, sổ, hộp kẹp, hộp ghim khác hãng vẫn bị đếm.
+                Bật lên thì mỗi món được so thêm với ảnh món mẫu; món khác hãng không được đếm và bị báo vật lạ.
+                Mỗi lần chụp khay chậm thêm vài giây; khoảng 5% món mẫu bị che nhiều có thể bị bỏ sót.</div>
+        </div>
+        <form method="POST" class="m-0 ms-auto"
+              action="{{ url_for('system_config.tray_verify', state='off' if verify.enabled else 'on') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if verify.enabled %}
+            <button type="submit" class="btn btn-outline-secondary">Tắt xác minh</button>
+            {% else %}
+            <button type="submit" class="btn btn-primary" {% if not verify.files_ready %}disabled{% endif %}>Bật xác minh</button>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<!-- Power -->
+<div class="card mb-4 border-danger-subtle">
+    <div class="card-header">Tắt hoặc khởi động lại Raspberry Pi</div>
+    <div class="card-body small">
+        {% if power_pending %}
+        <div class="alert alert-warning mb-0">Đang chờ Pi {{ 'khởi động lại' if power_pending == 'reboot' else 'tắt' }}...</div>
+        {% elif not power_ok %}
+        <p class="text-danger mb-2">{{ power_reason }}</p>
+        {% if 'Raspberry' not in power_reason %}
+        <p class="mb-1">Cài một lần trên Pi (cần mật khẩu sudo), rồi tải lại trang này:</p>
+<pre class="bg-light border rounded p-2 mb-0">echo '{{ sudoers_line }}' &gt; /tmp/smart-locker-power
+sudo visudo -cf /tmp/smart-locker-power &amp;&amp; sudo install -m 440 -o root -g root /tmp/smart-locker-power /etc/sudoers.d/smart-locker-power</pre>
+        {% endif %}
+        {% else %}
+        <p class="text-muted mb-2">Nhập lại mật khẩu admin rồi bấm. Pi ra lệnh sau khoảng 3 giây. Tắt Pi thì đợi đèn xanh
+            trên Pi tắt hẳn rồi mới rút nguồn; muốn bật lại phải cắm lại nguồn.</p>
+        {% if open_sessions %}
+        <div class="alert alert-warning py-2">Đang có {{ open_sessions }} lượt mở tủ chưa xong. Tắt máy bây giờ thì lượt đó
+            bị bỏ dở (khoá vẫn tự đóng).</div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('system_config.power', action='reboot') }}"
+              class="row g-2 align-items-end m-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="col-md-4">
+                <label class="form-label">Mật khẩu admin</label>
+                <input type="password" name="admin_password" class="form-control" required autocomplete="current-password">
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-warning"
+                        onclick="return confirm('Khởi động lại Raspberry Pi? Kiosk và trang web sẽ mất khoảng 1 phút.')">
+                    <i class="bi bi-arrow-repeat"></i> Khởi động lại Pi
+                </button>
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-danger"
+                        formaction="{{ url_for('system_config.power', action='poweroff') }}"
+                        onclick="return confirm('Tắt Raspberry Pi? Muốn bật lại phải rút và cắm lại nguồn.')">
+                    <i class="bi bi-power"></i> Tắt Pi
+                </button>
+            </div>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Known configs -->
+<div class="card mb-4">
+    <div class="card-header">Các cấu hình hệ thống dùng được</div>
+    <div class="card-body small">
+        <p class="text-muted mb-2">Chỉ những khoá dưới đây có tác dụng. Chưa thêm khoá nào thì hệ thống dùng giá trị
+            mặc định. Giá trị ngoài khoảng cho phép sẽ không được lưu.</p>
+        <table class="table table-sm align-middle mb-0">
+            <thead>
+                <tr><th>Tên</th><th>Ý nghĩa</th><th>Mặc định</th><th>Cho phép</th><th>Có tác dụng</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for key, spec in known.items() %}
+                <tr>
+                    <td><code>{{ key }}</code></td>
+                    <td>{{ spec.desc }}</td>
+                    <td class="text-nowrap">{{ spec.default }}</td>
+                    <td class="text-nowrap">
+                        {% if spec.kind in ('int', 'float') %}{{ spec.min }} - {{ spec.max }} {{ spec.unit }}
+                        {% elif spec.kind == 'flag01' %}1 hoặc 0
+                        {% else %}true hoặc false{% endif %}
+                    </td>
+                    <td>{{ spec.applies }}</td>
+                    <td class="text-nowrap">
+                        {% if key in missing %}
+                        <form method="POST" action="{{ url_for('system_config.add') }}" class="m-0">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="config_key" value="{{ key }}">
+                            <input type="hidden" name="config_value" value="{{ spec.default }}">
+                            <input type="hidden" name="description" value="{{ spec.desc }}">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Thêm</button>
+                        </form>
+                        {% else %}<span class="badge bg-success">Đã có</span>{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add new config -->
+<div class="card mb-4">
+    <div class="card-header">Thêm cấu hình khác</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('system_config.add') }}" class="row g-2 align-items-end">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="col-md-3">
+                <label class="form-label">Tên cấu hình</label>
+                <input type="text" name="config_key" class="form-control" required
+                       placeholder="VD: max_face_distance">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Giá trị</label>
+                <input type="text" name="config_value" class="form-control"
+                       placeholder="VD: 0.6">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Mô tả</label>
+                <input type="text" name="description" class="form-control"
+                       placeholder="VD: Ngưỡng khoảng cách nhận diện khuôn mặt">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-plus-lg"></i> Thêm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Config list -->
+{% if not configs %}
+<div class="alert alert-info">Chưa có cấu hình nào.</div>
+{% else %}
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Giá trị</th>
+            <th>Mô tả</th>
+            <th>Cập nhật lúc</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in configs %}
+        <tr>
+            <form method="POST" action="{{ url_for('system_config.edit', config_id=c.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <td><code>{{ c.config_key }}</code>
+                    {% if c.config_key not in known %}<div class="small text-muted">Hệ thống không đọc khoá này</div>{% endif %}</td>
+                <td>
+                    <input type="text" name="config_value" class="form-control form-control-sm"
+                           value="{{ c.config_value or '' }}">
+                </td>
+                <td>
+                    <input type="text" name="description" class="form-control form-control-sm"
+                           value="{{ c.description or '' }}">
+                </td>
+                <td>{{ c.updated_at.strftime("%d/%m/%Y %H:%M") if c.updated_at else "-" }}</td>
+                <td>
+                    <button type="submit" class="btn btn-sm btn-outline-primary me-1" title="Lưu">
+                        <i class="bi bi-save"></i>
+                    </button>
+                    <button type="submit" formaction="{{ url_for('system_config.delete', config_id=c.id) }}"
+                            formmethod="post" formnovalidate
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Xóa cấu hình này?')" title="Xóa">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}

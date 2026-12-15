@@ -1,0 +1,36 @@
+{
+  "checkpoint": "checkpoints/v3_final_epoch17.pth",
+  "dataset": "data/celeba_cropped_test",
+  "n_samples": 66990,
+  "metrics_default": {
+    "threshold": 0.87,
+    "accuracy": 92.22570532915361,
+    "apcer": 8.878276557359651,
+    "bpcer": 5.157232704402516,
+    "acer": 7.017754630881084,
+    "confusion_matrix": {
+      "tp": 18850,
+      "fp": 4183,
+      "tn": 42932,
+      "fn": 1025
+    },
+    "n_live": 19875,
+    "n_spoof": 47115
+  },
+  "metrics_best": {
+    "threshold": 0.8894472361809045,
+    "accuracy": 92.5765039558143,
+    "apcer": 8.059004563302558,
+    "bpcer": 5.916981132075472,
+    "acer": 6.987992847689015,
+    "confusion_matrix": {
+      "tp": 18699,
+      "fp": 3797,
+      "tn": 43318,
+      "fn": 1176
+    },
+    "n_live": 19875,
+    "n_spoof": 47115
+  },
+  "best_threshold": 0.8894472361809045
+}

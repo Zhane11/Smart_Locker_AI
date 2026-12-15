@@ -1,0 +1,80 @@
+{
+  "source": "export/antispoof_v3_epoch17.onnx",
+  "threshold": 0.8701,
+  "acer": 7.03,
+  "apcer": 8.47,
+  "bpcer": 5.58,
+  "per_type": [
+    {
+      "type": 7,
+      "name": "PC",
+      "apcer": 38.0,
+      "n": 250,
+      "median_live_prob": 0.7565484046936035
+    },
+    {
+      "type": 5,
+      "name": "Upper Body Mask",
+      "apcer": 16.8,
+      "n": 250,
+      "median_live_prob": 0.35939309000968933
+    },
+    {
+      "type": 2,
+      "name": "Poster",
+      "apcer": 4.0,
+      "n": 250,
+      "median_live_prob": 0.06687166541814804
+    },
+    {
+      "type": 3,
+      "name": "A4",
+      "apcer": 2.8000000000000003,
+      "n": 250,
+      "median_live_prob": 0.08047238737344742
+    },
+    {
+      "type": 4,
+      "name": "Face Mask",
+      "apcer": 2.0,
+      "n": 250,
+      "median_live_prob": 0.0537393894046545
+    },
+    {
+      "type": 10,
+      "name": "3D Mask",
+      "apcer": 0.8,
+      "n": 250,
+      "median_live_prob": 0.05239849537611008
+    },
+    {
+      "type": 8,
+      "name": "Pad",
+      "apcer": 0.4,
+      "n": 250,
+      "median_live_prob": 0.05336074158549309
+    },
+    {
+      "type": 1,
+      "name": "Photo",
+      "apcer": 0.0,
+      "n": 250,
+      "median_live_prob": 0.05220570228993893
+    },
+    {
+      "type": 6,
+      "name": "Region Mask",
+      "apcer": 0.0,
+      "n": 250,
+      "median_live_prob": 0.05173158831894398
+    },
+    {
+      "type": 9,
+      "name": "Phone",
+      "apcer": 0.0,
+      "n": 250,
+      "median_live_prob": 0.05362452752888203
+    }
+  ],
+  "n": 3700
+}

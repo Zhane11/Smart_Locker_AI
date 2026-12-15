@@ -1,0 +1,26 @@
+# Mẫu systemd cho Flask app. KHÔNG copy tay file này:
+# deploy/setup_kiosk.sh thay __USER__ và __DIR__ rồi cài vào
+# /etc/systemd/system/smart-locker.service.
+
+[Unit]
+Description=Smart Locker AI (Flask + camera + ESP32)
+After=network-online.target mariadb.service
+Wants=network-online.target mariadb.service
+
+[Service]
+Type=simple
+User=__USER__
+Group=__USER__
+# video: mở Pi Camera qua libcamera. dialout: mở /dev/ttyUSB0 tới ESP32.
+SupplementaryGroups=video dialout
+WorkingDirectory=__DIR__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__DIR__/venv/bin/python __DIR__/serve.py
+Restart=on-failure
+RestartSec=5
+# SIGINT để Python chạy atexit: nhả camera, dừng ESP32Service đàng hoàng.
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

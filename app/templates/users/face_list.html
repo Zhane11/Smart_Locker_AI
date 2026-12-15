@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Đăng ký khuôn mặt</h2>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Họ tên</th>
+
+            <th>Username</th>
+
+            <th></th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for user in users %}
+
+        <tr>
+
+            <td>{{ user.id }}</td>
+
+            <td>{{ user.full_name }}</td>
+
+            <td>{{ user.username }}</td>
+
+            <td>
+
+                {# Chọn: mở màn đăng ký trên kiosk, người dùng đứng trước tủ làm theo; trang web
+                   hiện cùng tiến trình. "Xem / xoá ảnh" là trang cũ (chụp từ web, xoá ảnh). #}
+                <form method="POST" action="{{ url_for('user.face_kiosk_start', user_id=user.id) }}"
+                      class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-primary btn-sm">Chọn</button>
+                </form>
+                <a href="{{ url_for('user.register_face', user_id=user.id) }}"
+                   class="btn btn-outline-secondary btn-sm">Xem / xoá ảnh</a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{
+ "note": "S05 (179 \u1ea3nh, nh\u00e3n user g\u00e1n tr\u00ean CVAT, b\u1ecf l\u1edbp v\u1eadt l\u1ea1 5/6), ultralytics val imgsz 800. mAP c\u1ee7a OBB t\u00ednh tr\u00ean h\u1ed9p xoay, c\u1ee7a HBB tr\u00ean h\u1ed9p th\u1eb3ng n\u00ean kh\u00f4ng so tr\u1ef1c ti\u1ebfp.",
+ "obb_800_B": {
+  "mAP50": 0.9491,
+  "mAP50_95": 0.8033,
+  "P": 0.8879,
+  "R": 0.9691,
+  "per_class_mAP50_95": {
+   "but_bi": 0.418,
+   "so_tay": 0.8466,
+   "bang_keo": 0.9456,
+   "kep_giay": 0.9875,
+   "hop_ghim": 0.8185
+  }
+ },
+ "hbb_800_B": {
+  "mAP50": 0.9573,
+  "mAP50_95": 0.8037,
+  "P": 0.9269,
+  "R": 0.9632,
+  "per_class_mAP50_95": {
+   "but_bi": 0.6565,
+   "so_tay": 0.8338,
+   "bang_keo": 0.7317,
+   "kep_giay": 0.9618,
+   "hop_ghim": 0.8349
+  }
+ }
+}

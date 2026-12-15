@@ -1,0 +1,4 @@
+# Script chạy trên Pi phải giữ xuống dòng LF, kể cả khi commit từ Windows.
+# CRLF làm bash báo lỗi "$'\r': command not found".
+*.sh      text eol=lf
+*.service text eol=lf

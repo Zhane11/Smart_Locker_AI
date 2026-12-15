@@ -1,0 +1,23 @@
+{
+ "note": "Sai số đếm trên S05 (179 ảnh). total = tổng món đếm được − tổng món thật mỗi ảnh; per_class_cell = trên 179×5 ô (ảnh, lớp). Tính từ 'diff' của các ảnh sai trong manifest_S05.json.",
+ "obb_800_B": {
+  "conf": 0.5,
+  "images": 179,
+  "wrong": 32,
+  "mae_total_per_image": 0.1955,
+  "rmse_total_per_image": 0.4786,
+  "bias_total_per_image": 0.1508,
+  "mae_per_class_cell": 0.0391,
+  "rmse_per_class_cell": 0.2033
+ },
+ "hbb_800_B": {
+  "conf": 0.3,
+  "images": 179,
+  "wrong": 30,
+  "mae_total_per_image": 0.2123,
+  "rmse_total_per_image": 0.5593,
+  "bias_total_per_image": 0.1229,
+  "mae_per_class_cell": 0.0425,
+  "rmse_per_class_cell": 0.2364
+ }
+}

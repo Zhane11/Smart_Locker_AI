@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Đang {{ label }} - Smart Locker AI{% endblock %}
+
+{% block live %}{% endblock %}
+
+{% block content %}
+<div class="card mx-auto mt-4" style="max-width: 560px">
+    <div class="card-body">
+        {% if action == 'reboot' %}
+        <h4 class="mb-3">Đang khởi động lại Raspberry Pi</h4>
+        <p>Pi khởi động lại sau khoảng 3 giây. Kiosk và trang web mất khoảng 1 phút để chạy lại.</p>
+        <p id="powerStatus" class="text-muted mb-0">Đang chờ Pi chạy lại...</p>
+        {% else %}
+        <h4 class="mb-3">Đang tắt Raspberry Pi</h4>
+        <p>Pi tắt sau khoảng 3 giây. Đợi đèn xanh trên Pi tắt hẳn (khoảng 20 giây) rồi mới rút nguồn.</p>
+        <p class="mb-0">Muốn bật lại thì cắm lại nguồn cho Pi.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if action == 'reboot' %}
+<script>
+(function () {
+    var target = "{{ url_for('system_config.index') }}";
+    var status = document.getElementById("powerStatus");
+    var wentDown = false;
+    var started = Date.now();
+    function check() {
+        fetch(target, {cache: "no-store", redirect: "manual"}).then(function (r) {
+            if (wentDown || Date.now() - started > 90000) {
+                window.location.href = target;
+                return;
+            }
+            setTimeout(check, 3000);
+        }).catch(function () {
+            wentDown = true;
+            status.textContent = "Pi đang khởi động lại...";
+            setTimeout(check, 3000);
+        });
+    }
+    setTimeout(check, 8000);
+})();
+</script>
+{% endif %}
+{% endblock %}

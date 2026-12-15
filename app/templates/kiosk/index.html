@@ -1,0 +1,87 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Smart Locker AI{% endblock %}
+{% block idle %}60{% endblock %}
+{% block saver_here %}1{% endblock %}
+
+{% block stage %}
+
+<div class="home">
+
+    <section class="home-hero">
+        <span class="home-badge">{{ icon("lock", 40) }}</span>
+        <div class="kiosk-eyebrow">Tủ khoá thông minh</div>
+        <h1 class="home-title">Xin chào!</h1>
+
+        <ul class="home-features">
+            <li>{{ icon("scan-face", 18) }} Mở tủ bằng khuôn mặt</li>
+            <li>{{ icon("key", 18) }} Hoặc bằng mật khẩu số</li>
+            <li>{{ icon("shield", 18) }} Chống giả mạo bằng ảnh, màn hình</li>
+        </ul>
+    </section>
+
+    <section class="home-actions">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="kiosk-flash is-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if pending %}
+        {# Người mở ngăn chung đã đóng cửa nhưng chưa khai báo (vd. rời màn hình
+           cho người sau mở ngăn cá nhân). Phải xác thực lại mới khai báo được. #}
+        <a href="{{ url_for('kiosk.declare_verify', session_id=pending.session_id) }}"
+           class="action-tile" id="pendingDeclare">
+            <span class="action-icon">{{ icon("users", 34) }}</span>
+            <span class="action-text">
+                <span class="action-title">Chờ khai báo ngăn chung</span>
+                <span class="action-desc">{{ pending.user_name }} đã đóng cửa ngăn 1, chạm để khai báo</span>
+            </span>
+            <span class="action-go">{{ icon("chevron-right", 26) }}</span>
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('kiosk.open_locker') }}" class="action-tile is-primary">
+            <span class="action-icon">{{ icon("lock-open", 34) }}</span>
+            <span class="action-text">
+                <span class="action-title">Mở ngăn tủ</span>
+                <span class="action-desc">Ngăn dùng chung hoặc ngăn cá nhân</span>
+            </span>
+            <span class="action-go">{{ icon("chevron-right", 26) }}</span>
+        </a>
+
+        <a href="{{ url_for('kiosk.register_form') }}" class="action-tile">
+            <span class="action-icon">{{ icon("user-plus", 34) }}</span>
+            <span class="action-text">
+                <span class="action-title">Đăng ký người dùng</span>
+                <span class="action-desc">Tạo tài khoản, quét khuôn mặt, chọn ngăn</span>
+            </span>
+            <span class="action-go">{{ icon("chevron-right", 26) }}</span>
+        </a>
+
+    </section>
+
+</div>
+
+{% if kiosk_on_device %}
+<script>
+/* Admin bấm "Chọn" ở trang Đăng ký khuôn mặt trên web: chuyển sang màn đăng ký.
+   Chỉ trang chủ hỏi, nên đang có người dùng tủ thì không bị cắt ngang. */
+(function () {
+    function check() {
+        fetch("{{ url_for('kiosk.api_remote_face') }}", { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (d && d.open) { window.location.href = d.url; return; }
+                setTimeout(check, 1500);
+            })
+            .catch(function () { setTimeout(check, 3000); });
+    }
+    setTimeout(check, 800);
+})();
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{
+  "note": "Cùng 3.700 ảnh, seed 20260920, 250 ảnh/loại + 1.200 live. APCER trọng số theo phân bố test thật.",
+  "checkpoints": [
+    {
+      "epoch": 17,
+      "threshold": 0.8701,
+      "acer": 7.03,
+      "apcer": 8.47,
+      "bpcer": 5.58,
+      "auc": 97.717,
+      "median_live_prob": {
+        "live": 0.9533,
+        "PC": 0.7565,
+        "Upper Body Mask": 0.3594
+      },
+      "apcer_per_type": {
+        "Photo": 0.0,
+        "Poster": 4.0,
+        "A4": 2.8,
+        "Face Mask": 2.0,
+        "Upper Body Mask": 16.8,
+        "Region Mask": 0.0,
+        "PC": 38.0,
+        "Pad": 0.4,
+        "Phone": 0.0,
+        "3D Mask": 0.8
+      }
+    },
+    {
+      "epoch": 21,
+      "threshold": 0.9197,
+      "acer": 7.82,
+      "apcer": 10.55,
+      "bpcer": 5.08,
+      "auc": 97.574,
+      "median_live_prob": {
+        "live": 0.9515,
+        "PC": 0.8727,
+        "Upper Body Mask": 0.7028
+      },
+      "apcer_per_type": {
+        "Photo": 0.0,
+        "Poster": 4.0,
+        "A4": 5.2,
+        "Face Mask": 3.6,
+        "Upper Body Mask": 26.0,
+        "Region Mask": 0.0,
+        "PC": 41.2,
+        "Pad": 0.4,
+        "Phone": 0.0,
+        "3D Mask": 0.8
+      }
+    },
+    {
+      "epoch": 25,
+      "threshold": 0.942,
+      "acer": 7.67,
+      "apcer": 10.17,
+      "bpcer": 5.17,
+      "auc": 96.862,
+      "median_live_prob": {
+        "live": 0.9586,
+        "PC": 0.9305,
+        "Upper Body Mask": 0.7873
+      },
+      "apcer_per_type": {
+        "Photo": 0.0,
+        "Poster": 4.0,
+        "A4": 4.0,
+        "Face Mask": 0.0,
+        "Upper Body Mask": 24.4,
+        "Region Mask": 0.0,
+        "PC": 43.2,
+        "Pad": 0.8,
+        "Phone": 0.0,
+        "3D Mask": 0.8
+      }
+    }
+  ]
+}

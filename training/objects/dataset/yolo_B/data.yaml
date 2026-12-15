@@ -1,0 +1,9 @@
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: but_bi
+  1: so_tay
+  2: bang_keo
+  3: kep_giay
+  4: hop_ghim

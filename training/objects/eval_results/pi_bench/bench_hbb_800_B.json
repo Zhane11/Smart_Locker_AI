@@ -1,0 +1,42 @@
+{
+ "model": "tray_hbb_B.onnx",
+ "images": 30,
+ "warmup": 3,
+ "input": "1600x1200 JPEG",
+ "model_input": "800x600",
+ "ms": {
+  "decode_resize": {
+   "mean": 9.7,
+   "median": 9.3,
+   "p90": 11.1,
+   "min": 8.8,
+   "max": 13.4
+  },
+  "yolo": {
+   "mean": 339.2,
+   "median": 355.4,
+   "p90": 439.4,
+   "min": 220.4,
+   "max": 589.2
+  },
+  "foreign": {
+   "mean": 156.1,
+   "median": 161.5,
+   "p90": 188.6,
+   "min": 59.8,
+   "max": 269.5
+  },
+  "total": {
+   "mean": 504.9,
+   "median": 496.3,
+   "p90": 647.9,
+   "min": 326.5,
+   "max": 775.1
+  }
+ },
+ "cpu_cores_mean": 2.51,
+ "rss_max_mb": 249.3,
+ "rss_after_load_mb": 110.6,
+ "load_ms": 196.5,
+ "python": "3.13.5"
+}

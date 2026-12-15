@@ -1,0 +1,114 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Khai báo ngăn dùng chung{% endblock %}
+{% block card_size %} kiosk-card--wide{% endblock %}
+{# Dài hơn 60 giây mặc định nhưng vẫn dưới hạn khai báo 3 phút #}
+{% block idle %}150{% endblock %}
+
+{% block content %}
+
+<div class="kiosk-eyebrow is-warm">Ngăn 1 · dùng chung</div>
+<h2 class="kiosk-title kiosk-title--sm">Bạn đã lấy hay bỏ vào những gì?</h2>
+<p class="kiosk-subtitle">
+    <strong>{{ ticket.user_name }}</strong>, hãy bấm
+    <b class="decl-word is-take">Lấy</b> hoặc <b class="decl-word is-put">Bỏ vào</b>
+    đúng số món của từng loại.
+</p>
+
+<div id="traySeen" class="decl-seen" hidden>
+    {{ icon("camera", 18) }} <span id="traySeenText"></span>
+</div>
+<div id="trayForeign" class="decl-seen decl-warn" hidden>
+    {{ icon("camera", 18) }} <span>Camera thấy vật lạ trong ngăn. Vui lòng lấy ra, chỉ để lại các món được phép.</span>
+</div>
+
+<form id="declForm" method="POST" action="{{ url_for('kiosk.shared_declare_submit') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="decl-list">
+        {% for item in items %}
+        <div class="decl-row" data-max="{{ max_per_item }}" data-stock="{{ item.shared_quantity or 0 }}">
+            <div class="decl-info">
+                <div class="decl-name">{{ item.item_name }}</div>
+                <div class="decl-stock">Đang ghi nhận: {{ item.shared_quantity or 0 }}</div>
+            </div>
+            <button type="button" class="decl-btn is-take" data-step="-1"
+                    aria-label="Lấy 1 {{ item.item_name }}">Lấy</button>
+            <div class="decl-val" data-value>0</div>
+            <button type="button" class="decl-btn is-put" data-step="1"
+                    aria-label="Bỏ vào 1 {{ item.item_name }}">Bỏ vào</button>
+            <input type="hidden" name="delta_{{ item.id }}" value="0">
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="kiosk-actions decl-actions">
+        <button type="submit" id="declNone" class="btn-kiosk btn-kiosk-secondary">
+            Tôi không lấy, không bỏ gì
+        </button>
+        <button type="submit" id="declSubmit" class="btn-kiosk btn-kiosk-warm" disabled>
+            {{ icon("check", 20) }} Xác nhận
+        </button>
+    </div>
+
+</form>
+
+<script>
+(function () {
+    const rows = document.querySelectorAll(".decl-row");
+    const submit = document.getElementById("declSubmit");
+    const none = document.getElementById("declNone");
+
+    function refresh() {
+        let any = false;
+        rows.forEach(function (row) {
+            const input = row.querySelector("input");
+            const v = parseInt(input.value, 10) || 0;
+            const out = row.querySelector("[data-value]");
+            out.textContent = v === 0 ? "0" : (v < 0 ? "Lấy " + (-v) : "Bỏ " + v);
+            out.className = "decl-val" + (v < 0 ? " is-take" : v > 0 ? " is-put" : "");
+            if (v !== 0) any = true;
+        });
+        submit.disabled = !any;
+        none.hidden = any;
+    }
+
+    rows.forEach(function (row) {
+        const input = row.querySelector("input");
+        const max = parseInt(row.dataset.max, 10) || 20;
+        row.querySelectorAll(".decl-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const next = (parseInt(input.value, 10) || 0) + parseInt(btn.dataset.step, 10);
+                input.value = Math.max(-max, Math.min(max, next));
+                refresh();
+            });
+        });
+    });
+    refresh();
+
+    // Camera khay chụp sau khi đóng cửa: hiện loại đồ nó thấy để tham khảo.
+    const seen = document.getElementById("traySeen");
+    const seenText = document.getElementById("traySeenText");
+    let tries = 0;
+    const timer = setInterval(async function () {
+        tries += 1;
+        try {
+            const res = await fetch("{{ url_for('kiosk.api_tray') }}", { cache: "no-store" });
+            const data = await res.json();
+            if (data.status === "done") {
+                seenText.textContent = data.names.length
+                    ? "Camera đang thấy trong ngăn: " + data.names.join(", ")
+                    : "Camera không thấy món nào trong ngăn";
+                seen.hidden = false;
+                document.getElementById("trayForeign").hidden = !(data.foreign > 0);
+                clearInterval(timer);
+            } else if (data.status !== "pending" || tries > 25) {
+                clearInterval(timer);
+            }
+        } catch (e) { clearInterval(timer); }
+    }, 800);
+})();
+</script>
+
+{% endblock %}

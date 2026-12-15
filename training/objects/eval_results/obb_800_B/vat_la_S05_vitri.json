@@ -1,0 +1,1745 @@
+{
+ "note": "Kết quả phát hiện vật lạ theo vị trí trong khay (S05), dùng cho bài báo.\n\n    cd training/objects\n    PYTHONUTF8=1 ./venv_train/Scripts/python.exe eval_vitri_S05.py\n\nKhông chạy lại mô hình: đọc kết quả từng vật đã lưu (vat_la_S05_tungvat*.json) và ghép với toạ độ\nnhãn vật lạ (labels_eval/S05). Hai cách chia, cả hai tính từ tâm hộp nhãn trên ảnh 800x600:\n  - vùng theo khoảng cách tới mép khung: viền (tâm cách mép < 20% kích thước khung), giữa (20-30%), tâm (>= 30%);\n  - quan hệ với món đã đăng ký: tách riêng, hoặc sát/đè (hộp nhãn nằm trong 15 px cạnh một món mẫu).\nNhãn món mẫu (lớp 0-4) cùng file nhãn. Bỏ nhóm R. Khoảng tin cậy Wilson 95%.\n",
+ "border_frac": 0.2,
+ "middle_frac": 0.3,
+ "near_px": 15,
+ "M4": {
+  "objects": 144,
+  "by_zone": {
+   "border": {
+    "found": 6,
+    "n": 22,
+    "rate": 0.2727,
+    "ci95": [
+     0.1315,
+     0.4815
+    ]
+   },
+   "centre": {
+    "found": 49,
+    "n": 76,
+    "rate": 0.6447,
+    "ci95": [
+     0.5326,
+     0.743
+    ]
+   },
+   "middle": {
+    "found": 27,
+    "n": 46,
+    "rate": 0.587,
+    "ci95": [
+     0.4434,
+     0.7171
+    ]
+   }
+  },
+  "by_relation": {
+   "adjacent": {
+    "found": 27,
+    "n": 49,
+    "rate": 0.551,
+    "ci95": [
+     0.4131,
+     0.6815
+    ]
+   },
+   "isolated": {
+    "found": 55,
+    "n": 95,
+    "rate": 0.5789,
+    "ci95": [
+     0.4785,
+     0.6733
+    ]
+   }
+  },
+  "by_zone_kind": {
+   "border": {
+    "vat_la_cung_loai": {
+     "found": 6,
+     "n": 22,
+     "rate": 0.2727,
+     "ci95": [
+      0.1315,
+      0.4815
+     ]
+    }
+   },
+   "middle": {
+    "vat_la_cung_loai": {
+     "found": 9,
+     "n": 23,
+     "rate": 0.3913,
+     "ci95": [
+      0.2216,
+      0.5921
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 18,
+     "n": 23,
+     "rate": 0.7826,
+     "ci95": [
+      0.581,
+      0.9034
+     ]
+    }
+   },
+   "centre": {
+    "vat_la_cung_loai": {
+     "found": 36,
+     "n": 58,
+     "rate": 0.6207,
+     "ci95": [
+      0.492,
+      0.7344
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 13,
+     "n": 18,
+     "rate": 0.7222,
+     "ci95": [
+      0.4913,
+      0.875
+     ]
+    }
+   }
+  },
+  "by_relation_kind": {
+   "isolated": {
+    "vat_la_cung_loai": {
+     "found": 32,
+     "n": 67,
+     "rate": 0.4776,
+     "ci95": [
+      0.3625,
+      0.5952
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 23,
+     "n": 28,
+     "rate": 0.8214,
+     "ci95": [
+      0.6441,
+      0.9212
+     ]
+    }
+   },
+   "adjacent": {
+    "vat_la_cung_loai": {
+     "found": 19,
+     "n": 36,
+     "rate": 0.5278,
+     "ci95": [
+      0.3701,
+      0.6801
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 8,
+     "n": 13,
+     "rate": 0.6154,
+     "ci95": [
+      0.3552,
+      0.8229
+     ]
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.202,
+   "relation": "isolated",
+   "area": 24759,
+   "found": true
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.397,
+   "relation": "isolated",
+   "area": 22723,
+   "found": true
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.323,
+   "relation": "isolated",
+   "area": 27564,
+   "found": false
+  },
+  {
+   "image": "S05_00027.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.239,
+   "relation": "isolated",
+   "area": 17810,
+   "found": true
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.458,
+   "relation": "isolated",
+   "area": 19127,
+   "found": true
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.438,
+   "relation": "isolated",
+   "area": 17578,
+   "found": true
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.397,
+   "relation": "isolated",
+   "area": 14164,
+   "found": true
+  },
+  {
+   "image": "S05_00028.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.427,
+   "relation": "adjacent",
+   "area": 13918,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.365,
+   "relation": "isolated",
+   "area": 19163,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.248,
+   "relation": "isolated",
+   "area": 15322,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.394,
+   "relation": "isolated",
+   "area": 25943,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.347,
+   "relation": "isolated",
+   "area": 29496,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.382,
+   "relation": "adjacent",
+   "area": 18588,
+   "found": true
+  },
+  {
+   "image": "S05_00029.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.331,
+   "relation": "adjacent",
+   "area": 19876,
+   "found": true
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.429,
+   "relation": "adjacent",
+   "area": 15991,
+   "found": true
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.32,
+   "relation": "isolated",
+   "area": 12405,
+   "found": false
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.395,
+   "relation": "isolated",
+   "area": 17338,
+   "found": true
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.349,
+   "relation": "isolated",
+   "area": 18446,
+   "found": true
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.455,
+   "relation": "adjacent",
+   "area": 15770,
+   "found": true
+  },
+  {
+   "image": "S05_00030.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.383,
+   "relation": "isolated",
+   "area": 20009,
+   "found": true
+  },
+  {
+   "image": "S05_00031.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.42,
+   "relation": "adjacent",
+   "area": 17180,
+   "found": false
+  },
+  {
+   "image": "S05_00031.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.43,
+   "relation": "adjacent",
+   "area": 23911,
+   "found": true
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.319,
+   "relation": "isolated",
+   "area": 75878,
+   "found": false
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.183,
+   "relation": "isolated",
+   "area": 18680,
+   "found": false
+  },
+  {
+   "image": "S05_00051.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.194,
+   "relation": "isolated",
+   "area": 29024,
+   "found": true
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.478,
+   "relation": "isolated",
+   "area": 121207,
+   "found": false
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.257,
+   "relation": "isolated",
+   "area": 23132,
+   "found": true
+  },
+  {
+   "image": "S05_00052.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.224,
+   "relation": "isolated",
+   "area": 86204,
+   "found": true
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.123,
+   "relation": "isolated",
+   "area": 15524,
+   "found": false
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.436,
+   "relation": "isolated",
+   "area": 323420,
+   "found": false
+  },
+  {
+   "image": "S05_00053.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.085,
+   "relation": "isolated",
+   "area": 26786,
+   "found": false
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.156,
+   "relation": "isolated",
+   "area": 25824,
+   "found": true
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.306,
+   "relation": "isolated",
+   "area": 23337,
+   "found": false
+  },
+  {
+   "image": "S05_00054.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.378,
+   "relation": "isolated",
+   "area": 23053,
+   "found": false
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.308,
+   "relation": "isolated",
+   "area": 159336,
+   "found": true
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.163,
+   "relation": "isolated",
+   "area": 56852,
+   "found": true
+  },
+  {
+   "image": "S05_00055.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.211,
+   "relation": "isolated",
+   "area": 17438,
+   "found": true
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.278,
+   "relation": "isolated",
+   "area": 83540,
+   "found": true
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.394,
+   "relation": "isolated",
+   "area": 67705,
+   "found": true
+  },
+  {
+   "image": "S05_00056.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.312,
+   "relation": "isolated",
+   "area": 142088,
+   "found": true
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.351,
+   "relation": "isolated",
+   "area": 70724,
+   "found": true
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.227,
+   "relation": "isolated",
+   "area": 144299,
+   "found": true
+  },
+  {
+   "image": "S05_00057.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.152,
+   "relation": "isolated",
+   "area": 11069,
+   "found": false
+  },
+  {
+   "image": "S05_00058.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.216,
+   "relation": "isolated",
+   "area": 68759,
+   "found": true
+  },
+  {
+   "image": "S05_00058.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.308,
+   "relation": "isolated",
+   "area": 194982,
+   "found": true
+  },
+  {
+   "image": "S05_00059.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.32,
+   "relation": "isolated",
+   "area": 68830,
+   "found": true
+  },
+  {
+   "image": "S05_00060.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.274,
+   "relation": "isolated",
+   "area": 161025,
+   "found": true
+  },
+  {
+   "image": "S05_00060.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.237,
+   "relation": "isolated",
+   "area": 68652,
+   "found": true
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.235,
+   "relation": "isolated",
+   "area": 69066,
+   "found": true
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.247,
+   "relation": "isolated",
+   "area": 24465,
+   "found": true
+  },
+  {
+   "image": "S05_00061.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.307,
+   "relation": "isolated",
+   "area": 78776,
+   "found": true
+  },
+  {
+   "image": "S05_00062.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.185,
+   "relation": "isolated",
+   "area": 12768,
+   "found": false
+  },
+  {
+   "image": "S05_00062.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.19,
+   "relation": "isolated",
+   "area": 67811,
+   "found": true
+  },
+  {
+   "image": "S05_00063.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.159,
+   "relation": "isolated",
+   "area": 27341,
+   "found": false
+  },
+  {
+   "image": "S05_00063.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.305,
+   "relation": "adjacent",
+   "area": 15688,
+   "found": false
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.192,
+   "relation": "isolated",
+   "area": 23197,
+   "found": false
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.263,
+   "relation": "isolated",
+   "area": 28662,
+   "found": false
+  },
+  {
+   "image": "S05_00064.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.193,
+   "relation": "isolated",
+   "area": 21521,
+   "found": true
+  },
+  {
+   "image": "S05_00065.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.238,
+   "relation": "isolated",
+   "area": 132839,
+   "found": true
+  },
+  {
+   "image": "S05_00065.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.272,
+   "relation": "isolated",
+   "area": 150322,
+   "found": true
+  },
+  {
+   "image": "S05_00066.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.209,
+   "relation": "isolated",
+   "area": 23312,
+   "found": false
+  },
+  {
+   "image": "S05_00066.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.201,
+   "relation": "isolated",
+   "area": 25344,
+   "found": true
+  },
+  {
+   "image": "S05_00067.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.276,
+   "relation": "isolated",
+   "area": 68792,
+   "found": true
+  },
+  {
+   "image": "S05_00067.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.341,
+   "relation": "isolated",
+   "area": 17203,
+   "found": true
+  },
+  {
+   "image": "S05_00068.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.247,
+   "relation": "isolated",
+   "area": 161218,
+   "found": true
+  },
+  {
+   "image": "S05_00068.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.231,
+   "relation": "isolated",
+   "area": 23590,
+   "found": true
+  },
+  {
+   "image": "S05_00069.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.286,
+   "relation": "adjacent",
+   "area": 155450,
+   "found": false
+  },
+  {
+   "image": "S05_00069.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.24,
+   "relation": "isolated",
+   "area": 88061,
+   "found": false
+  },
+  {
+   "image": "S05_00070.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.27,
+   "relation": "isolated",
+   "area": 132866,
+   "found": true
+  },
+  {
+   "image": "S05_00071.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.366,
+   "relation": "adjacent",
+   "area": 172599,
+   "found": true
+  },
+  {
+   "image": "S05_00072.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.243,
+   "relation": "isolated",
+   "area": 126670,
+   "found": false
+  },
+  {
+   "image": "S05_00073.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.268,
+   "relation": "isolated",
+   "area": 25258,
+   "found": true
+  },
+  {
+   "image": "S05_00074.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.313,
+   "relation": "adjacent",
+   "area": 170261,
+   "found": true
+  },
+  {
+   "image": "S05_00075.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.203,
+   "relation": "isolated",
+   "area": 73655,
+   "found": false
+  },
+  {
+   "image": "S05_00075.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.21,
+   "relation": "adjacent",
+   "area": 134860,
+   "found": true
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.281,
+   "relation": "isolated",
+   "area": 16384,
+   "found": true
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.277,
+   "relation": "isolated",
+   "area": 12633,
+   "found": false
+  },
+  {
+   "image": "S05_00076.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.269,
+   "relation": "isolated",
+   "area": 5409,
+   "found": false
+  },
+  {
+   "image": "S05_00077.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.202,
+   "relation": "isolated",
+   "area": 162103,
+   "found": false
+  },
+  {
+   "image": "S05_00078.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.466,
+   "relation": "isolated",
+   "area": 52878,
+   "found": true
+  },
+  {
+   "image": "S05_00078.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.243,
+   "relation": "isolated",
+   "area": 18054,
+   "found": false
+  },
+  {
+   "image": "S05_00079.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.289,
+   "relation": "isolated",
+   "area": 70450,
+   "found": false
+  },
+  {
+   "image": "S05_00080.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.373,
+   "relation": "isolated",
+   "area": 26322,
+   "found": true
+  },
+  {
+   "image": "S05_00081.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.286,
+   "relation": "adjacent",
+   "area": 147938,
+   "found": true
+  },
+  {
+   "image": "S05_00082.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.194,
+   "relation": "adjacent",
+   "area": 179362,
+   "found": false
+  },
+  {
+   "image": "S05_00083.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.442,
+   "relation": "adjacent",
+   "area": 49005,
+   "found": false
+  },
+  {
+   "image": "S05_00084.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.427,
+   "relation": "adjacent",
+   "area": 20958,
+   "found": true
+  },
+  {
+   "image": "S05_00084.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.347,
+   "relation": "adjacent",
+   "area": 25684,
+   "found": false
+  },
+  {
+   "image": "S05_00085.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.319,
+   "relation": "adjacent",
+   "area": 154571,
+   "found": true
+  },
+  {
+   "image": "S05_00086.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.344,
+   "relation": "adjacent",
+   "area": 64217,
+   "found": true
+  },
+  {
+   "image": "S05_00087.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.379,
+   "relation": "adjacent",
+   "area": 18309,
+   "found": false
+  },
+  {
+   "image": "S05_00088.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.445,
+   "relation": "adjacent",
+   "area": 24780,
+   "found": true
+  },
+  {
+   "image": "S05_00089.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.398,
+   "relation": "adjacent",
+   "area": 196921,
+   "found": true
+  },
+  {
+   "image": "S05_00090.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.33,
+   "relation": "adjacent",
+   "area": 310208,
+   "found": false
+  },
+  {
+   "image": "S05_00091.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.469,
+   "relation": "adjacent",
+   "area": 25407,
+   "found": false
+  },
+  {
+   "image": "S05_00092.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.438,
+   "relation": "adjacent",
+   "area": 26619,
+   "found": false
+  },
+  {
+   "image": "S05_00093.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.451,
+   "relation": "adjacent",
+   "area": 23623,
+   "found": false
+  },
+  {
+   "image": "S05_00094.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.318,
+   "relation": "adjacent",
+   "area": 174034,
+   "found": true
+  },
+  {
+   "image": "S05_00095.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.301,
+   "relation": "adjacent",
+   "area": 63545,
+   "found": false
+  },
+  {
+   "image": "S05_00095.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.249,
+   "relation": "adjacent",
+   "area": 17824,
+   "found": false
+  },
+  {
+   "image": "S05_00096.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.421,
+   "relation": "isolated",
+   "area": 21407,
+   "found": true
+  },
+  {
+   "image": "S05_00097.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.431,
+   "relation": "isolated",
+   "area": 72643,
+   "found": true
+  },
+  {
+   "image": "S05_00098.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.417,
+   "relation": "isolated",
+   "area": 26895,
+   "found": true
+  },
+  {
+   "image": "S05_00099.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.461,
+   "relation": "isolated",
+   "area": 73745,
+   "found": false
+  },
+  {
+   "image": "S05_00100.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.441,
+   "relation": "isolated",
+   "area": 17666,
+   "found": false
+  },
+  {
+   "image": "S05_00101.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.23,
+   "relation": "isolated",
+   "area": 20787,
+   "found": false
+  },
+  {
+   "image": "S05_00102.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.482,
+   "relation": "isolated",
+   "area": 387649,
+   "found": false
+  },
+  {
+   "image": "S05_00103.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "isolated",
+   "area": 22839,
+   "found": true
+  },
+  {
+   "image": "S05_00103.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.108,
+   "relation": "isolated",
+   "area": 20412,
+   "found": false
+  },
+  {
+   "image": "S05_00104.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.206,
+   "relation": "isolated",
+   "area": 17544,
+   "found": false
+  },
+  {
+   "image": "S05_00104.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.269,
+   "relation": "isolated",
+   "area": 75171,
+   "found": false
+  },
+  {
+   "image": "S05_00105.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.162,
+   "relation": "isolated",
+   "area": 27316,
+   "found": true
+  },
+  {
+   "image": "S05_00105.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.231,
+   "relation": "isolated",
+   "area": 76283,
+   "found": true
+  },
+  {
+   "image": "S05_00106.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.237,
+   "relation": "isolated",
+   "area": 20727,
+   "found": true
+  },
+  {
+   "image": "S05_00106.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.106,
+   "relation": "isolated",
+   "area": 28024,
+   "found": false
+  },
+  {
+   "image": "S05_00107.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.231,
+   "relation": "isolated",
+   "area": 74106,
+   "found": false
+  },
+  {
+   "image": "S05_00108.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.161,
+   "relation": "isolated",
+   "area": 18813,
+   "found": false
+  },
+  {
+   "image": "S05_00109.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "isolated",
+   "area": 17313,
+   "found": false
+  },
+  {
+   "image": "S05_00110.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.376,
+   "relation": "isolated",
+   "area": 72498,
+   "found": true
+  },
+  {
+   "image": "S05_00134.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.418,
+   "relation": "adjacent",
+   "area": 120883,
+   "found": false
+  },
+  {
+   "image": "S05_00135.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.412,
+   "relation": "adjacent",
+   "area": 66900,
+   "found": false
+  },
+  {
+   "image": "S05_00146.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "middle",
+   "dist": 0.251,
+   "relation": "adjacent",
+   "area": 105455,
+   "found": true
+  },
+  {
+   "image": "S05_00146.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.266,
+   "relation": "adjacent",
+   "area": 49825,
+   "found": false
+  },
+  {
+   "image": "S05_00148.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.407,
+   "relation": "adjacent",
+   "area": 29185,
+   "found": false
+  },
+  {
+   "image": "S05_00148.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.289,
+   "relation": "adjacent",
+   "area": 34066,
+   "found": false
+  },
+  {
+   "image": "S05_00150.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.476,
+   "relation": "adjacent",
+   "area": 381483,
+   "found": false
+  },
+  {
+   "image": "S05_00151.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.441,
+   "relation": "adjacent",
+   "area": 27675,
+   "found": false
+  },
+  {
+   "image": "S05_00151.jpg",
+   "kind": "vat_la_khac_loai",
+   "zone": "centre",
+   "dist": 0.442,
+   "relation": "adjacent",
+   "area": 111726,
+   "found": false
+  },
+  {
+   "image": "S05_00153.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "middle",
+   "dist": 0.281,
+   "relation": "adjacent",
+   "area": 13965,
+   "found": false
+  },
+  {
+   "image": "S05_00159.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.178,
+   "relation": "isolated",
+   "area": 80751,
+   "found": false
+  },
+  {
+   "image": "S05_00160.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.177,
+   "relation": "isolated",
+   "area": 80465,
+   "found": false
+  },
+  {
+   "image": "S05_00161.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.177,
+   "relation": "isolated",
+   "area": 78831,
+   "found": false
+  },
+  {
+   "image": "S05_00162.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.175,
+   "relation": "isolated",
+   "area": 78831,
+   "found": false
+  },
+  {
+   "image": "S05_00163.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "border",
+   "dist": 0.177,
+   "relation": "isolated",
+   "area": 79002,
+   "found": false
+  },
+  {
+   "image": "S05_00169.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.356,
+   "relation": "adjacent",
+   "area": 16040,
+   "found": true
+  },
+  {
+   "image": "S05_00169.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.385,
+   "relation": "adjacent",
+   "area": 18637,
+   "found": true
+  },
+  {
+   "image": "S05_00170.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "adjacent",
+   "area": 18478,
+   "found": true
+  },
+  {
+   "image": "S05_00170.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.355,
+   "relation": "adjacent",
+   "area": 15954,
+   "found": true
+  },
+  {
+   "image": "S05_00171.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "adjacent",
+   "area": 18478,
+   "found": true
+  },
+  {
+   "image": "S05_00171.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.355,
+   "relation": "adjacent",
+   "area": 15954,
+   "found": true
+  },
+  {
+   "image": "S05_00172.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "adjacent",
+   "area": 18478,
+   "found": true
+  },
+  {
+   "image": "S05_00172.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.355,
+   "relation": "adjacent",
+   "area": 15954,
+   "found": true
+  },
+  {
+   "image": "S05_00173.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.384,
+   "relation": "adjacent",
+   "area": 18478,
+   "found": true
+  },
+  {
+   "image": "S05_00173.jpg",
+   "kind": "vat_la_cung_loai",
+   "zone": "centre",
+   "dist": 0.355,
+   "relation": "adjacent",
+   "area": 15954,
+   "found": true
+  }
+ ],
+ "HBB_M4": {
+  "objects": 144,
+  "by_zone": {
+   "border": {
+    "found": 8,
+    "n": 22,
+    "rate": 0.3636,
+    "ci95": [
+     0.1973,
+     0.5705
+    ]
+   },
+   "centre": {
+    "found": 38,
+    "n": 76,
+    "rate": 0.5,
+    "ci95": [
+     0.3903,
+     0.6097
+    ]
+   },
+   "middle": {
+    "found": 25,
+    "n": 46,
+    "rate": 0.5435,
+    "ci95": [
+     0.4018,
+     0.6785
+    ]
+   }
+  },
+  "by_relation": {
+   "adjacent": {
+    "found": 13,
+    "n": 49,
+    "rate": 0.2653,
+    "ci95": [
+     0.1621,
+     0.4026
+    ]
+   },
+   "isolated": {
+    "found": 58,
+    "n": 95,
+    "rate": 0.6105,
+    "ci95": [
+     0.51,
+     0.7025
+    ]
+   }
+  },
+  "by_zone_kind": {
+   "border": {
+    "vat_la_cung_loai": {
+     "found": 8,
+     "n": 22,
+     "rate": 0.3636,
+     "ci95": [
+      0.1973,
+      0.5705
+     ]
+    }
+   },
+   "middle": {
+    "vat_la_cung_loai": {
+     "found": 9,
+     "n": 23,
+     "rate": 0.3913,
+     "ci95": [
+      0.2216,
+      0.5921
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 16,
+     "n": 23,
+     "rate": 0.6957,
+     "ci95": [
+      0.4913,
+      0.844
+     ]
+    }
+   },
+   "centre": {
+    "vat_la_cung_loai": {
+     "found": 25,
+     "n": 58,
+     "rate": 0.431,
+     "ci95": [
+      0.3118,
+      0.5588
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 13,
+     "n": 18,
+     "rate": 0.7222,
+     "ci95": [
+      0.4913,
+      0.875
+     ]
+    }
+   }
+  },
+  "by_relation_kind": {
+   "isolated": {
+    "vat_la_cung_loai": {
+     "found": 36,
+     "n": 67,
+     "rate": 0.5373,
+     "ci95": [
+      0.4192,
+      0.6514
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 22,
+     "n": 28,
+     "rate": 0.7857,
+     "ci95": [
+      0.6046,
+      0.8979
+     ]
+    }
+   },
+   "adjacent": {
+    "vat_la_cung_loai": {
+     "found": 6,
+     "n": 36,
+     "rate": 0.1667,
+     "ci95": [
+      0.0787,
+      0.3189
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 7,
+     "n": 13,
+     "rate": 0.5385,
+     "ci95": [
+      0.2914,
+      0.7679
+     ]
+    }
+   }
+  }
+ },
+ "M2": {
+  "objects": 144,
+  "by_zone": {
+   "border": {
+    "found": 16,
+    "n": 22,
+    "rate": 0.7273,
+    "ci95": [
+     0.5185,
+     0.8685
+    ]
+   },
+   "centre": {
+    "found": 62,
+    "n": 76,
+    "rate": 0.8158,
+    "ci95": [
+     0.7142,
+     0.887
+    ]
+   },
+   "middle": {
+    "found": 37,
+    "n": 46,
+    "rate": 0.8043,
+    "ci95": [
+     0.6683,
+     0.8935
+    ]
+   }
+  },
+  "by_relation": {
+   "adjacent": {
+    "found": 40,
+    "n": 49,
+    "rate": 0.8163,
+    "ci95": [
+     0.6864,
+     0.9002
+    ]
+   },
+   "isolated": {
+    "found": 75,
+    "n": 95,
+    "rate": 0.7895,
+    "ci95": [
+     0.6971,
+     0.8594
+    ]
+   }
+  },
+  "by_zone_kind": {
+   "border": {
+    "vat_la_cung_loai": {
+     "found": 16,
+     "n": 22,
+     "rate": 0.7273,
+     "ci95": [
+      0.5185,
+      0.8685
+     ]
+    }
+   },
+   "middle": {
+    "vat_la_cung_loai": {
+     "found": 19,
+     "n": 23,
+     "rate": 0.8261,
+     "ci95": [
+      0.6286,
+      0.9302
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 18,
+     "n": 23,
+     "rate": 0.7826,
+     "ci95": [
+      0.581,
+      0.9034
+     ]
+    }
+   },
+   "centre": {
+    "vat_la_cung_loai": {
+     "found": 48,
+     "n": 58,
+     "rate": 0.8276,
+     "ci95": [
+      0.7109,
+      0.9036
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 14,
+     "n": 18,
+     "rate": 0.7778,
+     "ci95": [
+      0.5478,
+      0.91
+     ]
+    }
+   }
+  },
+  "by_relation_kind": {
+   "isolated": {
+    "vat_la_cung_loai": {
+     "found": 52,
+     "n": 67,
+     "rate": 0.7761,
+     "ci95": [
+      0.6629,
+      0.8594
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 23,
+     "n": 28,
+     "rate": 0.8214,
+     "ci95": [
+      0.6441,
+      0.9212
+     ]
+    }
+   },
+   "adjacent": {
+    "vat_la_cung_loai": {
+     "found": 31,
+     "n": 36,
+     "rate": 0.8611,
+     "ci95": [
+      0.7134,
+      0.9392
+     ]
+    },
+    "vat_la_khac_loai": {
+     "found": 9,
+     "n": 13,
+     "rate": 0.6923,
+     "ci95": [
+      0.4237,
+      0.8732
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}
+Chi tiết ngăn tủ
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+Ngăn {{ slot.slot_number }}
+
+</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<p>
+
+<b>Mode:</b>
+
+{{ slot.mode.value }}
+
+</p>
+
+<p>
+
+<b>Chủ sở hữu:</b>
+
+{% if slot.owner %}
+
+{{ slot.owner.full_name }}
+
+{% else %}
+
+Chưa có
+
+{% endif %}
+
+</p>
+
+<p>
+
+<b>Email:</b>
+
+{% if slot.owner %}
+
+{{ slot.owner.email }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+</p>
+
+<p>
+
+<b>Trạng thái:</b>
+
+{{ slot.slot_status.value }}
+
+</p>
+
+<p>
+
+<b>Kết nối:</b>
+
+{{ slot.physical_status.value }}
+
+</p>
+
+<hr>
+
+{% if slot.mode.value == "USER" %}
+<div class="mb-3 p-3 border rounded bg-light">
+    <h5 class="mb-2">Cấp quyền dùng ngăn</h5>
+    <form method="POST" action="{{ url_for('locker.assign', slot_id=slot.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="input-group">
+            <select name="user_id" class="form-select" required>
+                <option value="">-- Chọn người dùng --</option>
+                {% for u in assignable_users %}
+                <option value="{{ u.id }}"
+                        {% if slot.owner and slot.owner.id == u.id %}selected{% endif %}>
+                    {{ u.full_name }} ({{ u.username }})
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Gán làm chủ</button>
+        </div>
+    </form>
+    {% if slot.owner %}
+    <form method="POST" action="{{ url_for('locker.assign', slot_id=slot.id) }}"
+          class="mt-2"
+          onsubmit="return confirm('Gỡ chủ khỏi ngăn này?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline-danger btn-sm">
+            Gỡ chủ khỏi ngăn
+        </button>
+    </form>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="d-grid gap-2">
+
+<form method="POST" action="{{ url_for('locker.open', slot_id=slot.id) }}" class="d-grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit" class="btn btn-success">Mở tủ</button>
+</form>
+
+<a
+href="{{ url_for('locker.index') }}"
+class="btn btn-secondary">
+
+Quay lại
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

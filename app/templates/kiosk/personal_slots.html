@@ -1,0 +1,39 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Chọn ngăn cá nhân{% endblock %}
+{% block card_size %} kiosk-card--wide{% endblock %}
+
+{% block content %}
+
+<div class="kiosk-eyebrow">Ngăn cá nhân</div>
+<h2 class="kiosk-title">Chọn ngăn của bạn</h2>
+
+<div class="tile-row">
+
+{% for slot in slots %}
+    {% if slot.owner %}
+    <a href="{{ url_for('kiosk.personal_password', slot_id=slot.id) }}" class="big-tile">
+        <span class="big-tile-num">{{ slot.slot_number }}</span>
+        <span class="big-tile-text">
+            <span class="big-tile-title">Ngăn {{ slot.slot_number }}</span>
+            <span class="big-tile-desc">Chạm để nhập mật khẩu</span>
+        </span>
+        <span class="big-tile-go">{{ icon("chevron-right", 28) }}</span>
+    </a>
+    {% else %}
+    <div class="big-tile is-disabled">
+        <span class="big-tile-num">{{ slot.slot_number }}</span>
+        <span class="big-tile-text">
+            <span class="big-tile-title">Ngăn {{ slot.slot_number }}</span>
+            <span class="big-tile-desc">Chưa có người dùng</span>
+        </span>
+    </div>
+    {% endif %}
+{% endfor %}
+
+</div>
+
+<a href="{{ url_for('kiosk.personal') }}" class="kiosk-link-back">{{ icon("arrow-left", 18) }} Quay lại</a>
+
+{% endblock %}

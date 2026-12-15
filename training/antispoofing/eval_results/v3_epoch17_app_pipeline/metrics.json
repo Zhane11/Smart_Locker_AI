@@ -1,0 +1,38 @@
+{
+  "model": "app/static/models/antispoof.onnx",
+  "pipeline": "AIService.detect_faces (conf 0.6, NMS) -> mặt lớn nhất -> AIService.check_liveness",
+  "n_images": 67170,
+  "khong_doc_duoc": 0,
+  "khong_co_mat": {
+    "live": 60,
+    "spoof": 164
+  },
+  "nhieu_mat": 2759,
+  "chi_anh_co_mat": {
+    "threshold": 0.87,
+    "n_live": 19863,
+    "n_spoof": 47083,
+    "apcer": 8.465900643544378,
+    "bpcer": 4.953934450989276,
+    "acer": 6.709917547266827,
+    "tp": 18879,
+    "fn": 984,
+    "fp": 3986,
+    "tn": 43097
+  },
+  "tinh_ca_anh_khong_mat": {
+    "threshold": 0.87,
+    "n_live": 19923,
+    "n_spoof": 47247,
+    "apcer": 8.43651448769234,
+    "bpcer": 5.240174672489083,
+    "acer": 6.838344580090712,
+    "tp": 18879,
+    "fn": 1044,
+    "fp": 3986,
+    "tn": 43261
+  },
+  "median_plive_live": 0.9532,
+  "median_plive_spoof": 0.0583,
+  "seconds": 7149
+}

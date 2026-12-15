@@ -1,0 +1,38 @@
+{
+  "checkpoint": "detection/work_dirs/retinaface_best.pth",
+  "img_dim": 640,
+  "iou_thresh": 0.5,
+  "conf_thresh_operating": 0.5,
+  "n_val_images": 3222,
+  "n_gt_faces": 39697,
+  "AP": 0.4708324419573353,
+  "operating_point": {
+    "tp": 14852,
+    "fp": 2380,
+    "fn": 24845,
+    "precision": 0.8618848653667596,
+    "recall": 0.37413406554651485,
+    "f1": 0.5217727344587116
+  },
+  "size_buckets": {
+    "Easy (mặt lớn, >48px)": {
+      "total_gt": 4109,
+      "detected": 3599,
+      "missed": 510,
+      "recall": 0.8758822097834023
+    },
+    "Medium (mặt vừa, 20-48px)": {
+      "total_gt": 9114,
+      "detected": 6613,
+      "missed": 2501,
+      "recall": 0.7255870089971472
+    },
+    "Hard (mặt nhỏ, <20px)": {
+      "total_gt": 26474,
+      "detected": 4640,
+      "missed": 21834,
+      "recall": 0.1752662990103498
+    }
+  },
+  "note": "Simplified self-implemented protocol — không phải official WIDER FACE benchmark"
+}

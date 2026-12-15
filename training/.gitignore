@@ -1,0 +1,18 @@
+# Datasets — quá lớn, không commit vào git
+detection/data/*
+!detection/data/.gitkeep
+!detection/data/__init__.py
+!detection/data/wider_face.py
+recognition/data/*
+!recognition/data/.gitkeep
+!recognition/data/__init__.py
+!recognition/data/dataset.py
+
+# Training outputs
+detection/work_dirs/*
+!detection/work_dirs/.gitkeep
+recognition/checkpoints/*
+!recognition/checkpoints/.gitkeep
+
+# Chỉ commit ONNX models cuối cùng
+# detection/export/ và recognition/export/ được commit

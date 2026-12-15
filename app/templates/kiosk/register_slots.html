@@ -1,0 +1,109 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+{% from "kiosk/_steps.html" import reg_steps %}
+
+{% block title %}Đăng ký: chọn ngăn{% endblock %}
+{% block card_size %} kiosk-card--wide kiosk-card--form{% endblock %}
+{% block idle %}60{% endblock %}
+
+{% block before_flash %}
+<div class="kiosk-head">
+    <div>
+        <div class="kiosk-eyebrow">Đăng ký người dùng</div>
+        <h2 class="kiosk-title kiosk-title--sm">Chọn ngăn tủ</h2>
+    </div>
+    {{ reg_steps(3) }}
+</div>
+{% endblock %}
+
+{% block content %}
+
+<form method="POST" action="{{ url_for('kiosk.register_slots_submit') }}" id="slotForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="slot-pick">
+
+        {# Ngăn 1: dùng chung, bật/tắt độc lập với ngăn cá nhân #}
+        <div class="slot-pick-group">
+            <div class="slot-pick-label">Ngăn dùng chung</div>
+            <label class="slot-option is-warm{{ '' if shared_slot else ' is-disabled' }}">
+                <input type="checkbox" name="use_shared" value="1"
+                       {{ '' if shared_slot else 'disabled' }}>
+                <span class="slot-option-body">
+                    <span class="slot-option-num">1</span>
+                    <span class="slot-option-text">
+                        <span class="slot-option-title">Ngăn 1</span>
+                        <span class="slot-option-desc">Dùng chung, luôn có sẵn</span>
+                    </span>
+                    <span class="slot-option-check">{{ icon("check", 18) }}</span>
+                </span>
+            </label>
+        </div>
+
+        {# Ngăn 2, 3: cá nhân, mỗi người tối đa 1 ngăn, ngăn đã có chủ thì khoá #}
+        <div class="slot-pick-group">
+            <div class="slot-pick-label">Ngăn cá nhân <small>(chọn tối đa 1)</small></div>
+            <div class="slot-option-row">
+                {% for slot in personal_slots %}
+                {% set taken = slot.owner_id is not none and slot.owner_id != user.id %}
+                <label class="slot-option slot-option--tile{{ ' is-taken' if taken else '' }}">
+                    <input type="radio" name="slot_id" value="{{ slot.id }}"
+                           {{ 'disabled' if taken else '' }}>
+                    <span class="slot-option-body">
+                        <span class="slot-option-num">{{ slot.slot_number }}</span>
+                        <span class="slot-option-text">
+                            <span class="slot-option-title">Ngăn {{ slot.slot_number }}</span>
+                            <span class="slot-option-desc">
+                                {{ 'Đã có người' if taken else 'Còn trống' }}
+                            </span>
+                        </span>
+                        <span class="slot-option-check">
+                            {{ icon("lock", 16) if taken else icon("check", 18) }}
+                        </span>
+                    </span>
+                </label>
+                {% endfor %}
+
+                <label class="slot-option slot-option--tile slot-option--none">
+                    <input type="radio" name="slot_id" value="" checked>
+                    <span class="slot-option-body">
+                        <span class="slot-option-num">{{ icon("x", 20) }}</span>
+                        <span class="slot-option-text">
+                            <span class="slot-option-title">Không lấy</span>
+                            <span class="slot-option-desc">Chỉ dùng ngăn 1</span>
+                        </span>
+                        <span class="slot-option-check">{{ icon("check", 18) }}</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="kiosk-actions">
+        <p class="kiosk-hint" id="slotHint">Chọn ít nhất một ngăn để hoàn tất.</p>
+        <button type="submit" class="btn-kiosk btn-kiosk-primary" id="slotSubmit" disabled>
+            {{ icon("check", 22) }} Hoàn tất đăng ký
+        </button>
+    </div>
+
+</form>
+
+<script>
+(function () {
+    const form = document.getElementById("slotForm");
+    const submit = document.getElementById("slotSubmit");
+    const hint = document.getElementById("slotHint");
+    function update() {
+        const shared = form.querySelector("input[name=use_shared]:checked");
+        const slot = form.querySelector("input[name=slot_id]:checked");
+        const ok = !!shared || (slot && slot.value !== "");
+        submit.disabled = !ok;
+        hint.hidden = ok;
+    }
+    form.addEventListener("change", update);
+    update();
+})();
+</script>
+
+{% endblock %}

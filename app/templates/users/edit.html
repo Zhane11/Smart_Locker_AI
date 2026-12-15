@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block live %}{% endblock %}
+
+{% block title %}
+Chỉnh sửa quyền ngăn chung
+{% endblock %}
+
+{% block content %}
+
+<h2>Chỉnh sửa quyền sử dụng</h2>
+
+<div class="card" style="max-width: 620px;">
+    <div class="card-body">
+        <h5 class="card-title mb-1">{{ target_user.full_name }}</h5>
+        <p class="text-muted">Username: {{ target_user.username }}</p>
+
+        <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-check form-switch mb-4">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="can_use_shared"
+                    name="can_use_shared"
+                    {% if target_user.can_use_shared %}checked{% endif %}>
+                <label class="form-check-label" for="can_use_shared">
+                    Cấp quyền sử dụng ngăn 1 (dùng chung)
+                </label>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">Lưu quyền</button>
+            <a href="{{ url_for('user.index') }}" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>
+
+{% if target_user.role.role_name == "USER" %}
+<div class="card mt-4" style="max-width: 620px;">
+    <div class="card-body">
+        <h5 class="card-title">Đặt lại mật khẩu</h5>
+        <p class="form-text">Chỉ chữ số, ít nhất 6 số. Tài khoản đang bị khoá sẽ được mở khoá.</p>
+
+        <form method="POST" action="{{ url_for('user.reset_password', user_id=target_user.id) }}"
+              autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="form-label" for="new_password">Mật khẩu mới</label>
+                <input type="password" class="form-control" id="new_password"
+                       name="new_password" inputmode="numeric" pattern="[0-9]{6,}"
+                       minlength="6" autocomplete="new-password" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="confirm_password">Nhập lại mật khẩu mới</label>
+                <input type="password" class="form-control" id="confirm_password"
+                       name="confirm_password" inputmode="numeric" pattern="[0-9]{6,}"
+                       minlength="6" autocomplete="new-password" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="admin_password">Mật khẩu admin của bạn</label>
+                <input type="password" class="form-control" id="admin_password"
+                       name="admin_password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-warning">Đặt lại mật khẩu</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

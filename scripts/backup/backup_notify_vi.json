@@ -1,0 +1,56 @@
+{
+  "_ghi_chu": "Nội dung thông báo Windows của backup_pi_to_laptop.ps1. Mỗi mục 'loi' so 'match' (regex) với thông điệp lỗi tiếng Anh trong backup.log, mục đầu tiên khớp được dùng. File UTF-8 để giữ tiếng Việt (PowerShell 5.1 đọc .ps1 không BOM theo mã ANSI).",
+  "tieu_de_loi": "Backup Pi lỗi {0} lần liền",
+  "tieu_de_hoi_phuc": "Backup Pi đã chạy lại bình thường",
+  "noi_dung_hoi_phuc": "Lượt lúc {0} đã nạp xong vào MySQL (smart_locker_pi_backup). Trước đó lỗi {1} lần liền.",
+  "tieu_de_thu": "Thử thông báo backup Pi",
+  "noi_dung_thu": "Nếu thấy dòng này thì thông báo lỗi backup sẽ hiện được. Bấm vào để mở backup.log.",
+  "chan_trang": "Bấm vào thông báo để mở backup.log.",
+  "loi": [
+    {
+      "match": "Local MySQL authentication/connectivity failed",
+      "ten": "MySQL trên laptop không kết nối được",
+      "sua": "Mở Services (services.msc), tìm dịch vụ MySQL rồi bấm Start. Nếu dịch vụ vẫn chạy thì kiểm DB_USER/DB_PASSWORD trong file .env của project."
+    },
+    {
+      "match": "Pi export failed",
+      "ten": "Pi không xuất được dữ liệu",
+      "sua": "Chạy ssh pi rồi kiểm: systemctl status mariadb (MariaDB phải active) và df -h (ổ còn chỗ trống). MySQL trên laptop vẫn giữ bản cũ."
+    },
+    {
+      "match": "Could not download snapshot",
+      "ten": "Tải bản sao từ Pi bị đứt",
+      "sua": "Thường do Wi-Fi của Pi chập chờn, hay tự hết ở lượt sau. Nếu kéo dài, đưa Pi lại gần router hoặc kiểm nguồn Pi. MySQL trên laptop vẫn giữ bản cũ."
+    },
+    {
+      "match": "incomplete|failed validation|missing the database dump",
+      "ten": "Bản sao tải về bị hỏng hoặc thiếu",
+      "sua": "MySQL trên laptop vẫn giữ bản cũ. Kiểm ổ của Pi (ssh pi, df -h) và ổ laptop còn chỗ trống; lượt sau sẽ tự tải lại."
+    },
+    {
+      "match": "Import into|Swapping|After the swap|Preparing schema|Dropping|Inspecting|Listing tables|Checking views",
+      "ten": "Nạp vào MySQL trên laptop bị lỗi",
+      "sua": "Kiểm ổ D: còn chỗ trống và MySQL đang chạy (services.msc). Schema smart_locker_pi_backup vẫn là bản cũ đầy đủ; lượt sau sẽ nạp lại."
+    },
+    {
+      "match": "not marked as managed|without this script's marker",
+      "ten": "Trùng tên schema hoặc thư mục sao lưu",
+      "sua": "Có schema hoặc thư mục cùng tên không do script tạo nên script không ghi đè. Đừng tự xoá: đổi tên hoặc hỏi lại trước."
+    },
+    {
+      "match": "\\.env",
+      "ten": "File .env của project thiếu hoặc sai",
+      "sua": "Kiểm file .env ở thư mục gốc project có DB_USER, DB_PASSWORD và DB_HOST=localhost."
+    },
+    {
+      "match": "mysql\\.exe|ssh\\.exe|scp\\.exe|tar\\.exe",
+      "ten": "Thiếu chương trình cần thiết trên laptop",
+      "sua": "Không tìm thấy mysql/ssh/scp/tar trong PATH. Kiểm MySQL client và OpenSSH đã cài và có trong PATH."
+    },
+    {
+      "match": ".",
+      "ten": "Lỗi khác",
+      "sua": "Mở backup.log, đọc dòng ERROR cuối cùng."
+    }
+  ]
+}

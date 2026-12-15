@@ -1,0 +1,43 @@
+{
+ "classes": {
+  "but_bi": {
+   "thr_score": 0.5,
+   "thr_cos": 0.869,
+   "thr_inliers": 23,
+   "n_bank": 278,
+   "n_gallery": 24
+  },
+  "so_tay": {
+   "thr_score": 0.5,
+   "thr_cos": 0.606,
+   "thr_inliers": 40,
+   "n_bank": 204,
+   "n_gallery": 24
+  },
+  "bang_keo": {
+   "thr_score": 0.5,
+   "thr_cos": 0.798,
+   "thr_inliers": 15,
+   "n_bank": 238,
+   "n_gallery": 24
+  },
+  "kep_giay": {
+   "thr_score": 0.5,
+   "thr_cos": 0.8361,
+   "thr_inliers": 22,
+   "n_bank": 293,
+   "n_gallery": 24
+  },
+  "hop_ghim": {
+   "thr_score": 0.5,
+   "thr_cos": 0.7715,
+   "thr_inliers": 18,
+   "n_bank": 321,
+   "n_gallery": 24
+  }
+ },
+ "keep": 0.97,
+ "created": "2026-12-15T16:02:51",
+ "features": "DINOv3-small CLS+mean patch (rotmask, trung bình xoay 0/180) 768 + 2*HSV 40",
+ "nguon": "training/objects/export_xac_minh.py (doi_chieu_cv3.py)"
+}

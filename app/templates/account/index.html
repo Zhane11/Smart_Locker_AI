@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Tài khoản của tôi{% endblock %}
+
+{% block content %}
+
+<h2>Tài khoản của tôi</h2>
+
+<div class="card mt-3" style="max-width: 520px;">
+
+    <div class="card-body">
+
+        <p><strong>Họ tên:</strong> {{ user.full_name }}</p>
+        <p><strong>Tên đăng nhập:</strong> {{ user.username }}</p>
+        <p><strong>Mã người dùng:</strong> {{ user.user_code }}
+            <span class="text-muted small">(dùng khi mở ngăn 1)</span></p>
+        <p><strong>Email:</strong> {{ user.email or "—" }}</p>
+        <p><strong>Số điện thoại:</strong> {{ user.phone or "—" }}</p>
+
+        <p>
+            <strong>Ngăn cá nhân:</strong>
+            {% if personal_slot %}
+                Ngăn {{ personal_slot.slot_number }}
+            {% else %}
+                Chưa có — liên hệ admin để đăng ký
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Quyền dùng ngăn chung:</strong>
+            {% if user.can_use_shared %}
+                <span class="badge bg-success">Được phép</span>
+            {% else %}
+                <span class="badge bg-secondary">Chưa được cấp</span>
+            {% endif %}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

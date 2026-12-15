@@ -1,0 +1,50 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Đăng ký thành công{% endblock %}
+{% block card_size %} kiosk-card--result{% endblock %}
+{% block idle %}0{% endblock %}
+
+{% block content %}
+
+<div class="status-icon">{{ icon("check", 44) }}</div>
+
+<h2 class="kiosk-title">Đăng ký thành công</h2>
+
+
+{% if user_code %}
+<div class="user-code-box">
+    <div class="user-code-label">Mã người dùng của bạn</div>
+    <div class="user-code-value">{{ user_code }}</div>
+    <div class="user-code-hint">Ghi nhớ mã này: gõ mã trước mật khẩu khi mở ngăn dùng chung.</div>
+</div>
+{% endif %}
+
+<div class="result-chips">
+    {% if shared %}
+    <span class="result-chip is-warm">{{ icon("users", 18) }} Ngăn 1 · dùng chung</span>
+    {% endif %}
+    {% if slot_number %}
+    <span class="result-chip">{{ icon("user", 18) }} Ngăn {{ slot_number }} · cá nhân</span>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('kiosk.home') }}" class="btn-kiosk btn-kiosk-primary">
+    {{ icon("home", 20) }} Về màn hình chính
+</a>
+
+<p class="kiosk-note kiosk-note--center">Tự quay về sau <span id="backIn">20</span> giây</p>
+
+<script>
+(function () {
+    let n = 20;
+    const el = document.getElementById("backIn");
+    const t = setInterval(function () {
+        n -= 1;
+        el.textContent = n;
+        if (n <= 0) { clearInterval(t); location.href = "{{ url_for('kiosk.home') }}"; }
+    }, 1000);
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,184 @@
+/* ===== Camera wrapper ===== */
+#camera-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 640px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+#camera {
+    width: 100%;
+    display: block;
+}
+
+/* ===== Oval face guide with semi-transparent mask ===== */
+#oval {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: 210px;
+    height: 280px;
+    transform: translate(-50%, -50%);
+    border: 3px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: border-color 0.4s, border-style 0.3s, box-shadow 0.4s;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+}
+
+#oval.scanning {
+    border-color: #00aaff;
+    border-style: solid;
+    animation: pulse-oval 1.2s infinite;
+}
+
+#oval.success {
+    border-color: #00cc44;
+    border-style: solid;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35),
+                0 0 24px rgba(0, 204, 68, 0.6);
+}
+
+#oval.fail {
+    border-color: #ff4444;
+    border-style: solid;
+}
+
+@keyframes pulse-oval {
+    0%, 100% { border-color: #00aaff; }
+    50%      { border-color: #004488; }
+}
+
+/* ===== Direction arrow overlay ===== */
+#direction-arrow {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 72px;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    z-index: 3;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    line-height: 1;
+}
+
+#direction-arrow.arrow-left  { animation: bounce-left  1s infinite; }
+#direction-arrow.arrow-right { animation: bounce-right 1s infinite; }
+#direction-arrow.arrow-up    { animation: bounce-up    1s infinite; }
+#direction-arrow.arrow-down  { animation: bounce-down  1s infinite; }
+
+@keyframes bounce-left {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50%      { transform: translate(-80%, -50%); }
+}
+@keyframes bounce-right {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50%      { transform: translate(-20%, -50%); }
+}
+@keyframes bounce-up {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50%      { transform: translate(-50%, -80%); }
+}
+@keyframes bounce-down {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50%      { transform: translate(-50%, -20%); }
+}
+
+/* ===== Step badge (top-right on camera) ===== */
+#step-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 3;
+}
+
+/* ===== Countdown overlay ===== */
+#countdown-overlay {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    z-index: 5;
+    display: none;
+    pointer-events: none;
+}
+
+#countdown-overlay.pop {
+    animation: countdown-pop 0.6s ease;
+}
+
+@keyframes countdown-pop {
+    0%   { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+    40%  { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+}
+
+/* ===== Step instruction card ===== */
+.step-instruction-card {
+    border: 2px solid #0d6efd;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    background: #f0f7ff;
+}
+
+.step-instruction-card .step-number {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.step-instruction-card .step-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+/* ===== Progress dots ===== */
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 12px 0 4px;
+}
+
+.progress-dots .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.progress-dots .dot.done {
+    background: #00cc44;
+}
+
+.progress-dots .dot.active {
+    background: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+}
+
+/* ===== Completion card ===== */
+.complete-card {
+    border: 2px solid #00cc44;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    background: #f0fff4;
+}

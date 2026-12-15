@@ -1,0 +1,61 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{# Quay lại khai báo ngăn chung: phải đúng người đã mở (khuôn mặt hoặc mật khẩu). #}
+
+{% block title %}Xác nhận để khai báo{% endblock %}
+{% block card_size %} kiosk-card--split{% endblock %}
+
+{% block content %}
+
+<div class="face-head">
+    <div class="kiosk-eyebrow is-warm">Khai báo ngăn dùng chung</div>
+    <h2 class="kiosk-title">{{ info.user_name }}, nhìn vào camera</h2>
+</div>
+
+<div id="kioskFace" class="kiosk-split"
+     data-backend="{{ '1' if kiosk_backend_camera else '0' }}"
+     data-camera-url="{{ url_for('kiosk.api_recognize_camera') }}"
+     data-browser-url="{{ url_for('kiosk.api_recognize') }}"
+     data-home-url="{{ url_for('kiosk.home') }}">
+
+    <div class="kiosk-media is-warm">
+        {% if kiosk_backend_camera %}
+        <img id="preview" class="kiosk-preview is-mirror"
+             src="{{ url_for('kiosk.camera_stream') }}" alt="Camera">
+        {% else %}
+        <video id="preview" class="kiosk-preview is-mirror"
+               autoplay muted playsinline></video>
+        {% endif %}
+        <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="scan-line" aria-hidden="true"></div>
+    </div>
+
+    <div class="kiosk-side">
+
+        <p class="kiosk-subtitle">
+            {% if info.declare_left is not none %}Còn {{ info.declare_left }} giây để khai báo.{% endif %}
+        </p>
+
+        <p class="scan-status" id="scanStatus">Đang mở camera…</p>
+
+        <form id="autoVerifyForm" method="POST"
+              action="{{ url_for('kiosk.declare_verify_face', session_id=info.session_id) }}" style="display:none;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        </form>
+
+        <div class="kiosk-divider">hoặc</div>
+
+        <a href="{{ url_for('kiosk.declare_password', session_id=info.session_id) }}"
+           class="btn-kiosk btn-kiosk-warm">
+            {{ icon("key", 22) }} Nhập mật khẩu
+        </a>
+
+        <a href="{{ url_for('kiosk.home') }}" class="kiosk-link-back">{{ icon("arrow-left", 18) }} Màn hình chính</a>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/kiosk_face.js') }}"></script>
+
+{% endblock %}

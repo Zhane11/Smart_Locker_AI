@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Danh sách User</h2>
+
+<div class="mb-3">
+
+    <a
+        href="{{ url_for('user.create') }}"
+        class="btn btn-success">
+
+        + Thêm User
+
+    </a>
+
+    <a
+        href="{{ url_for('user.face_list') }}"
+        class="btn btn-primary">
+
+        Đăng ký khuôn mặt
+
+    </a>
+
+</div>
+
+
+
+<table class="table table-striped table-hover align-middle">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Mã người dùng</th>
+
+            <th>Họ tên</th>
+
+            <th>Username</th>
+
+            <th>Ngăn</th>
+
+            <th>Ngăn chung</th>
+
+            <th>Trạng thái</th>
+
+            <th>Thao tác</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for user in users %}
+
+        <tr>
+
+            <td>{{ user.user_code }}</td>
+
+            <td>{{ user.full_name }}</td>
+
+            <td>{{ user.username }}</td>
+
+            <td>
+
+                {% if user.locker_slot %}
+
+                    Ngăn {{ user.locker_slot.slot_number }}
+
+                    {% if user.locker_slot.slot_number == 1 %}
+                        (Chung)
+                    {% endif %}
+
+                {% else %}
+
+                    -
+
+                {% endif %}
+
+            </td>
+
+            <td>
+                {% if user.can_use_shared %}
+                    <span class="badge bg-primary">Được cấp</span>
+                {% else %}
+                    <span class="badge bg-secondary">Chưa cấp</span>
+                {% endif %}
+            </td>
+
+            <td>
+
+                {% if user.is_active %}
+
+                    <span class="badge bg-success">
+
+                        Hoạt động
+
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+
+                        Khóa
+
+                    </span>
+
+                {% endif %}
+
+                {% if user.role.role_name != "ADMIN" %}
+                    {% if user.failed_attempts >= max_failed_attempts %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            Sai MK {{ user.failed_attempts }}/{{ max_failed_attempts }}
+
+                        </span>
+
+                    {% elif user.failed_attempts > 0 %}
+
+                        <span class="badge bg-secondary">
+
+                            Sai MK {{ user.failed_attempts }}/{{ max_failed_attempts }}
+
+                        </span>
+
+                    {% endif %}
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if user.role.role_name == "ADMIN" %}
+
+                    —
+
+                {% else %}
+
+                    <a
+                        href="{{ url_for('user.edit', user_id=user.id) }}"
+                        class="btn btn-warning btn-sm">
+
+                        Sửa
+
+                    </a>
+
+                    {% if user.failed_attempts >= max_failed_attempts %}
+
+                    <form method="POST" action="{{ url_for('user.unlock', user_id=user.id) }}" class="d-inline"
+                          onsubmit="return confirm('Mở khóa tài khoản này?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-info btn-sm">Mở khóa</button>
+                    </form>
+
+                    {% endif %}
+
+                    <form method="POST" action="{{ url_for('user.delete', user_id=user.id) }}" class="d-inline"
+                          onsubmit="return confirm('Bạn chắc chắn muốn xóa?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                    </form>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

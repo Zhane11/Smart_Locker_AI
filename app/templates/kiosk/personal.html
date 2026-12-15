@@ -1,0 +1,55 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Ngăn cá nhân{% endblock %}
+{% block card_size %} kiosk-card--split{% endblock %}
+
+{% block content %}
+
+<div class="face-head">
+    <div class="kiosk-eyebrow">Ngăn cá nhân</div>
+    <h2 class="kiosk-title">Nhìn vào camera</h2>
+</div>
+
+<div id="kioskFace" class="kiosk-split"
+     data-backend="{{ '1' if kiosk_backend_camera else '0' }}"
+     data-camera-url="{{ url_for('kiosk.api_recognize_camera') }}"
+     data-browser-url="{{ url_for('kiosk.api_recognize') }}"
+     data-home-url="{{ url_for('kiosk.home') }}">
+
+    <div class="kiosk-media">
+        {% if kiosk_backend_camera %}
+        <img id="preview" class="kiosk-preview is-mirror"
+             src="{{ url_for('kiosk.camera_stream') }}" alt="Camera">
+        {% else %}
+        <video id="preview" class="kiosk-preview is-mirror"
+               autoplay muted playsinline></video>
+        {% endif %}
+        <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="scan-line" aria-hidden="true"></div>
+    </div>
+
+    <div class="kiosk-side">
+
+        <p class="scan-status" id="scanStatus">Đang mở camera…</p>
+
+        <!-- Form xác nhận. Không kèm user_id: server lấy kết quả nhận diện
+             đã lưu trong session. -->
+        <form id="autoVerifyForm" method="POST"
+              action="{{ url_for('kiosk.verify_personal_face') }}" style="display:none;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+
+        <div class="kiosk-divider">hoặc</div>
+
+        <a href="{{ url_for('kiosk.select_personal_slot') }}" class="btn-kiosk btn-kiosk-primary">
+            {{ icon("key", 22) }} Nhập mật khẩu
+        </a>
+
+        <a href="{{ url_for('kiosk.open_locker') }}" class="kiosk-link-back">{{ icon("arrow-left", 18) }} Quay lại</a>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/kiosk_face.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "data": "dataset/yolo_B/data.yaml",
+  "model": "yolo26n-obb.pt",
+  "imgsz": 800,
+  "epochs": 150,
+  "batch": 4,
+  "device": "0",
+  "patience": 50,
+  "workers": 2,
+  "name": "obb_800_B",
+  "resume": false,
+  "project": "D:\\DoAn\\Smart_Locker_AI\\training\\objects\\runs\\obb",
+  "hsv_h": 0.015,
+  "copy_paste": 0.0,
+  "note": "Giống A cộng 400 ảnh SYN3 vào train (968 ảnh). 3/12/2026."
+}

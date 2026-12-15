@@ -1,0 +1,13 @@
+{
+  "data": "D:\\DoAn\\Smart_Locker_AI\\training\\objects\\dataset\\yolo\\data.yaml",
+  "model": "yolo26n-obb.pt",
+  "imgsz": 800,
+  "epochs": 150,
+  "batch": 4,
+  "device": "0",
+  "patience": 50,
+  "workers": 4,
+  "name": "obb_800_b4",
+  "resume": false,
+  "project": "D:\\DoAn\\Smart_Locker_AI\\training\\objects\\runs\\obb"
+}

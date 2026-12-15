@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Chụp ảnh đăng ký: {{ item.name }}{% endblock %}
+
+{% block live %}{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-1">Chụp ảnh: {{ item.name }}</h2>
+<div class="text-muted mb-3">{{ item.key }} · cần ít nhất {{ svc.MIN_PHOTOS }} ảnh đạt, nên chụp
+    {{ svc.RECOMMENDED_PHOTOS }} ảnh, tối đa {{ svc.MAX_PHOTOS }}.</div>
+
+{% if not tray_running %}
+<div class="alert alert-danger">Camera khay chưa chạy trên thiết bị này, không chụp được.</div>
+{% elif not reference.exists %}
+<div class="alert alert-warning">Chưa có ảnh khay trống. Vào <a href="{{ url_for('system_status.index') }}">Trạng thái
+    hệ thống</a>, lấy hết đồ ra và bấm "Chụp nền khay trống" trước.</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header fw-bold">Tư thế gợi ý</div>
+            <ol class="list-group list-group-flush list-group-numbered small" id="guide">
+                {% for g in svc.GUIDE %}
+                <li class="list-group-item" data-i="{{ loop.index0 }}">{{ g }}</li>
+                {% endfor %}
+            </ol>
+            <div class="card-body small text-muted">
+                Vật có hai mặt khác nhau (sổ, hộp, thẻ...) phải chụp <b>cả mặt dưới</b>, nếu không lật mặt lại
+                tủ sẽ không nhận ra.
+            </div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body d-grid gap-2">
+                <button class="btn btn-outline-secondary" id="btnUnlock" type="button">Mở khoá ngăn 1</button>
+                <div class="small text-muted">Khoá thụt 5 giây: mở cửa, đổi tư thế vật, đóng cửa lại.</div>
+                <button class="btn btn-primary btn-lg" id="btnShoot" type="button"
+                        {{ 'disabled' if not tray_running }}>Chụp ảnh (cửa đã đóng)</button>
+                <div id="msg" class="small"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Camera khay (trực tiếp)</span>
+                <span class="small text-muted" id="liveInfo"></span>
+            </div>
+            <div class="card-body p-2">
+                <div class="position-relative bg-dark rounded overflow-hidden mx-auto"
+                     style="aspect-ratio:4/3;max-width:560px">
+                    <img id="liveImg" alt="Khung hình camera khay" class="w-100 h-100"
+                         style="object-fit:contain;display:none">
+                    <div id="liveNote" class="position-absolute top-50 start-50 translate-middle text-white-50
+                                small text-center px-3">Đang mở camera khay...</div>
+                    <div id="liveShooting" class="position-absolute top-0 start-0 m-2 badge text-bg-warning"
+                         style="display:none">Đang chụp...</div>
+                </div>
+                <div class="small text-muted text-center mt-1">Đóng cửa rồi nhìn khung này: vật phải nằm
+                    trọn trong hình, không chạm mép rồi mới bấm chụp.</div>
+            </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="lastCard" style="display:none">
+            <div class="card-body py-2" id="last"></div>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between">
+                <span class="fw-bold">Ảnh đạt: <span id="good">0</span></span>
+                <span class="small text-muted">Ảnh cắt theo nền khay trống, kiểm xem có cắt trọn vật không</span>
+            </div>
+            <div class="card-body">
+                <div class="row g-2" id="photos"></div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <form method="POST" action="{{ url_for('item_registration.finish', key=item.key) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-success" id="btnFinish" disabled>Hoàn tất đăng ký</button>
+            </form>
+            <form method="POST" action="{{ url_for('item_registration.cancel', key=item.key) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-danger"
+                        onclick="return confirm('Huỷ đăng ký vật này và xoá mọi ảnh đã chụp?')">Huỷ đăng ký</button>
+            </form>
+            <a class="btn btn-link" href="{{ url_for('item_registration.index') }}">Để sau</a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const stateUrl = "{{ url_for('item_registration.state', key=item.key) }}";
+    const shootUrl = "{{ url_for('item_registration.shoot', key=item.key) }}";
+    const unlockUrl = "{{ url_for('item_registration.unlock', key=item.key) }}";
+    const imgBase = "{{ url_for('item_registration.image', key=item.key, stem='STEM', kind='crop') }}";
+    const delBase = "{{ url_for('item_registration.delete_photo', key=item.key, n=0) }}";
+    const $ = (id) => document.getElementById(id);
+    let waiting = false, lastAt = null;
+
+    function esc(t) { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+
+    function render(s) {
+        $("good").textContent = s.good;
+        $("btnFinish").disabled = s.good < s.min_photos;
+        document.querySelectorAll("#guide li").forEach((li) => {
+            li.classList.toggle("list-group-item-success", +li.dataset.i < s.good);
+            li.classList.toggle("fw-bold", +li.dataset.i === s.good);
+        });
+        $("photos").innerHTML = s.photos.map((p) => `
+            <div class="col-6 col-md-3">
+              <div class="border rounded p-1 text-center h-100">
+                <img src="${imgBase.replace("STEM", p.stem)}" class="img-fluid" style="max-height:110px" alt="">
+                <div class="small">Ảnh ${p.n}</div>
+                ${(p.warnings || []).map((w) => `<div class="small text-warning-emphasis">${esc(w)}</div>`).join("")}
+                <button class="btn btn-sm btn-link text-danger p-0" data-del="${p.n}">Xoá</button>
+              </div>
+            </div>`).join("");
+        const a = s.last_attempt;
+        if (a && a.at !== lastAt) {
+            lastAt = a.at;
+            $("lastCard").style.display = "";
+            $("last").innerHTML = a.ok
+                ? `<span class="text-success fw-bold">Ảnh đạt.</span> ${(a.warnings || []).map(esc).join(" ")}`
+                : `<span class="text-danger fw-bold">Ảnh không đạt:</span> ${esc(a.reason)}`;
+        }
+        if (waiting && !s.pending) {
+            waiting = false;
+            $("btnShoot").disabled = false;
+            $("msg").textContent = "";
+        }
+    }
+
+    let timer = null, fails = 0;
+    function stop(message, href) {
+        clearInterval(timer);
+        timer = null;
+        $("btnShoot").disabled = true;
+        $("msg").textContent = message;
+        if (href) setTimeout(() => { window.location.href = href; }, 1500);
+    }
+
+    function poll() {
+        if (poll.stopped) return;
+        fetch(stateUrl, {headers: {"X-Live-Update": "1"}}).then((r) => {
+            if (r.status === 404) {
+                poll.stopped = true;
+                stop("Bản nháp này không còn (đã huỷ hoặc bị xoá). Đang về danh sách...",
+                     "{{ url_for('item_registration.index') }}");
+                return null;
+            }
+            if (r.status === 401 || r.status === 403 || r.redirected) {
+                poll.stopped = true;
+                stop("Phiên đăng nhập đã hết, tải lại trang để đăng nhập.");
+                return null;
+            }
+            return r.json();
+        }).then((s) => {
+            if (!s) return;
+            fails = 0;
+            if (s.status !== "draft") {
+                poll.stopped = true;
+                stop("Vật đã đăng ký xong. Đang mở trang thông tin...",
+                     "{{ url_for('item_registration.detail', key=item.key) }}");
+                return;
+            }
+            render(s);
+        }).catch(() => {
+            fails += 1;
+            if (fails >= 20) { poll.stopped = true; stop("Mất kết nối với tủ. Tải lại trang khi có mạng."); }
+        });
+    }
+
+    $("btnShoot").addEventListener("click", () => {
+        $("btnShoot").disabled = true;
+        $("msg").textContent = "Đang chụp, đợi vài giây...";
+        fetch(shootUrl, {method: "POST"}).then((r) => r.json()).then((j) => {
+            if (!j.ok) { $("msg").textContent = j.message; $("btnShoot").disabled = false; return; }
+            waiting = true;
+        }).catch(() => { $("msg").textContent = "Lỗi kết nối."; $("btnShoot").disabled = false; });
+    });
+
+    $("btnUnlock").addEventListener("click", () => {
+        $("btnUnlock").disabled = true;
+        fetch(unlockUrl, {method: "POST"}).then((r) => r.json()).then((j) => {
+            $("msg").textContent = j.message;
+        }).finally(() => setTimeout(() => { $("btnUnlock").disabled = false; }, 6000));
+    });
+
+    $("photos").addEventListener("click", (e) => {
+        const n = e.target.dataset.del;
+        if (!n || !confirm("Xoá ảnh " + n + "?")) return;
+        fetch(delBase.replace(/\/0\/delete$/, "/" + n + "/delete"), {method: "POST"}).then(poll);
+    });
+
+    // Xem trực tiếp: hỏi từng khung (MJPEG trong <img> của Edge từng tắt đen).
+    const previewUrl = "{{ url_for('item_registration.preview', key=item.key) }}";
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let liveSeq = 0, liveUrl = null, frames = 0, fpsAt = performance.now();
+    async function live() {
+        while (!poll.stopped) {
+            if (document.hidden) { await sleep(1000); continue; }
+            $("liveShooting").style.display = waiting ? "" : "none";
+            try {
+                const r = await fetch(previewUrl + "?after=" + liveSeq, {cache: "no-store"});
+                const type = r.headers.get("Content-Type") || "";
+                if (r.ok && type.startsWith("image/")) {
+                    liveSeq = +r.headers.get("X-Frame-Seq") || liveSeq;
+                    const url = URL.createObjectURL(await r.blob());
+                    $("liveImg").src = url;
+                    if (liveUrl) URL.revokeObjectURL(liveUrl);
+                    liveUrl = url;
+                    $("liveImg").style.display = "";
+                    $("liveNote").style.display = "none";
+                    frames += 1;
+                    const now = performance.now();
+                    if (now - fpsAt > 2000) {
+                        $("liveInfo").textContent = (frames * 1000 / (now - fpsAt)).toFixed(1) + " khung/giây";
+                        frames = 0; fpsAt = now;
+                    }
+                    continue;
+                }
+                if (r.redirected || r.status === 401 || r.status === 403) return;
+                const j = await r.json().catch(() => ({}));
+                if (r.status !== 202 || $("liveImg").style.display === "none") {
+                    $("liveNote").textContent = j.message || "Không xem được camera khay.";
+                    $("liveNote").style.display = "";
+                }
+                $("liveInfo").textContent = "";
+                await sleep(r.status === 202 ? 200 : 3000);
+            } catch (e) {
+                await sleep(2000);
+            }
+        }
+    }
+
+    poll();
+    timer = setInterval(poll, 1500);
+    live();
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{
+  "model": "runs/obb/training/objects/runs/pilot/pilot_20261111_seed122/weights/best.pt",
+  "imgsz": 640,
+  "val_sweep": [
+    {
+      "conf": 0.1,
+      "exact_match": 0.6
+    },
+    {
+      "conf": 0.15,
+      "exact_match": 0.6
+    },
+    {
+      "conf": 0.2,
+      "exact_match": 0.6
+    },
+    {
+      "conf": 0.25,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.3,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.35,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.4,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.45,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.5,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.55,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.6,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.65,
+      "exact_match": 0.4
+    },
+    {
+      "conf": 0.7,
+      "exact_match": 0.4
+    }
+  ],
+  "val_at_conf": {
+    "conf": 0.2,
+    "images": 10,
+    "exact_match": 0.6,
+    "per_class": {
+      "but_bi": {
+        "exact": 0.6,
+        "mae": 0.4,
+        "bias": 0.4,
+        "gt_total": 8
+      },
+      "so_tay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 8
+      },
+      "bang_keo": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 10
+      },
+      "kep_giay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 8
+      },
+      "hop_ghim": {
+        "exact": 0.6,
+        "mae": 0.4,
+        "bias": -0.4,
+        "gt_total": 8
+      }
+    }
+  },
+  "count_conf": 0.2,
+  "test": {
+    "conf": 0.2,
+    "images": 13,
+    "exact_match": 0.8461538461538461,
+    "per_class": {
+      "but_bi": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 13
+      },
+      "so_tay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 6
+      },
+      "bang_keo": {
+        "exact": 0.8461538461538461,
+        "mae": 0.15384615384615385,
+        "bias": 0.15384615384615385,
+        "gt_total": 11
+      },
+      "kep_giay": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 11
+      },
+      "hop_ghim": {
+        "exact": 1.0,
+        "mae": 0.0,
+        "bias": 0.0,
+        "gt_total": 6
+      }
+    }
+  },
+  "test_map": {
+    "mAP50": 0.9650000000000001,
+    "mAP50_95": 0.8271239316239314,
+    "per_class_mAP50_95": {
+      "but_bi": 0.5222777777777778,
+      "so_tay": 0.8403333333333334,
+      "bang_keo": 0.8100085470085471,
+      "kep_giay": 0.968,
+      "hop_ghim": 0.9949999999999999
+    }
+  }
+}

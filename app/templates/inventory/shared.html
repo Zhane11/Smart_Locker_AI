@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Ngăn dùng chung{% endblock %}
+
+{% block content %}
+
+<h2>Ngăn dùng chung (ngăn 1)</h2>
+
+<div class="row g-3">
+
+    <div class="col-lg-7">
+        <form method="POST" action="{{ url_for('inventory.shared_adjust_many') }}" id="stockForm"
+              class="card shadow-sm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="card-header fw-bold">Tồn kho hiện tại</div>
+            <div class="card-body p-0">
+                <table class="table mb-0 align-middle">
+                    <thead>
+                        <tr>
+                            <th>Loại đồ</th>
+                            <th class="text-center">Đang ghi nhận</th>
+                            <th class="text-center">Camera thấy</th>
+                            <th>Kiểm kê lại</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        {% set row = (compare | selectattr("item.id", "equalto", item.id) | first) if compare else None %}
+                        <tr class="{{ 'table-warning' if row and row.issue }}">
+                            <td class="fw-bold">{{ item.item_name }}</td>
+                            <td class="text-center fs-5">{{ item.shared_quantity or 0 }}</td>
+                            <td class="text-center">
+                                {% if not row %}
+                                    <span class="text-muted">-</span>
+                                {% elif row.seen %}
+                                    <span class="badge bg-success">Có</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Không</span>
+                                {% endif %}
+                                {% if row and row.issue == "missing" %}
+                                    <div class="small text-danger">{{ item.item_name }} còn {{ item.shared_quantity or 0 }} theo ghi nhận, camera không thấy</div>
+                                {% elif row and row.issue == "extra" %}
+                                    <div class="small text-danger">{{ item.item_name }} đã hết theo ghi nhận, camera vẫn thấy</div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <input type="number" name="qty_{{ item.id }}" min="0" max="999" required
+                                       value="{{ item.shared_quantity or 0 }}"
+                                       data-orig="{{ item.shared_quantity or 0 }}"
+                                       aria-label="Số lượng {{ item.item_name }} sau kiểm kê"
+                                       class="form-control form-control-sm js-qty" style="width:90px">
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">
+                            Chưa có danh mục. Chạy <code>flask db upgrade</code> hoặc <code>python -m seeds.seed</code>.
+                        </td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if items %}
+                <div class="d-flex flex-wrap gap-2 align-items-center p-2 border-top">
+                    <input type="text" name="note" maxlength="200" class="form-control form-control-sm"
+                           style="max-width:260px" placeholder="Ghi chú kiểm kê (không bắt buộc)"
+                           aria-label="Ghi chú kiểm kê">
+                    <button type="submit" class="btn btn-sm btn-primary" id="stockSave" disabled>Lưu thay đổi</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="stockReset" disabled>Hoàn tác</button>
+                </div>
+                {% endif %}
+            </div>
+            {% if latest_scan and latest_scan.status != "counted" %}
+            <div class="card-footer small text-muted">Lần chụp khay gần nhất chưa nhận diện được (chưa có model hoặc lỗi).</div>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold d-flex justify-content-between">
+                <span>Các lần chụp khay gần đây</span>
+                <a href="{{ url_for('system_status.index') }}" class="small">Trạng thái hệ thống</a>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    {% for scan in scans %}
+                    <div class="col-4">
+                        {% if scan.image_path %}
+                        <a href="{{ url_for('system_status.scan_image', scan_id=scan.id) }}" target="_blank">
+                            <img src="{{ url_for('system_status.scan_image', scan_id=scan.id) }}"
+                                 class="img-fluid rounded border" loading="lazy" alt="Ảnh khay">
+                        </a>
+                        {% else %}
+                        <div class="border rounded text-center text-muted small py-4">Không có ảnh</div>
+                        {% endif %}
+                        <div class="small text-muted">{{ scan.created_at.strftime("%d/%m %H:%M") }}</div>
+                        <div class="small">
+                            {% if scan.status == "counted" %}
+                                {% set counts = scan.detected_counts() %}
+                                {% for cls, name in names_by_class.items() if counts.get(cls) %}{{ name }}{{ ", " if not loop.last }}{% else %}trống{% endfor %}
+                            {% elif scan.status == "error" %}
+                                <span class="text-danger">lỗi</span>
+                            {% else %}
+                                <span class="text-muted">chưa nhận diện</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 text-muted">Chưa có lần chụp nào.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h4 class="mt-4">Lịch sử lấy ra / bỏ vào</h4>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Người</th>
+            <th>Loại đồ</th>
+            <th class="text-center">Thay đổi</th>
+            <th class="text-center">Còn lại</th>
+            <th>Ghi chú</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tx in history %}
+        <tr>
+            <td class="text-nowrap">{{ tx.created_at.strftime("%d/%m/%Y %H:%M:%S") }}</td>
+            <td>{{ tx.user.full_name if tx.user else (tx.user_name or "Không xác định") }}</td>
+            <td>{{ tx.catalog.item_name if tx.catalog else "-" }}</td>
+            <td class="text-center">
+                {% if tx.kind == "ADJUST" %}
+                    <span class="badge bg-secondary">Kiểm kê {{ "%+d" | format(tx.delta) }}</span>
+                {% elif tx.delta < 0 %}
+                    <span class="badge bg-danger">Lấy {{ -tx.delta }}</span>
+                {% else %}
+                    <span class="badge bg-success">Bỏ vào {{ tx.delta }}</span>
+                {% endif %}
+            </td>
+            <td class="text-center">{{ tx.balance_after }}</td>
+            <td>{{ tx.note or "" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">Chưa có giao dịch nào.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+// Gắn sự kiện ở document (không gắn vào từng ô): live_update.js có thể thay cả vùng
+// nội dung khi DB đổi, ô cũ mất đi thì sự kiện gắn trên ô cũng mất theo.
+(function () {
+    if (window.__stockFormBound) return;
+    window.__stockFormBound = true;
+    function update() {
+        const form = document.getElementById("stockForm");
+        if (!form) return;
+        let n = 0;
+        form.querySelectorAll(".js-qty").forEach(function (b) {
+            const changed = b.value.trim() !== b.dataset.orig;
+            b.closest("tr").classList.toggle("table-info", changed);
+            if (changed) n++;
+        });
+        const save = document.getElementById("stockSave");
+        const reset = document.getElementById("stockReset");
+        if (!save || form.dataset.sending) return;
+        save.disabled = reset.disabled = n === 0;
+        save.textContent = n ? "Lưu thay đổi (" + n + " món)" : "Lưu thay đổi";
+    }
+    document.addEventListener("input", function (ev) {
+        if (ev.target.classList && ev.target.classList.contains("js-qty")) update();
+    });
+    document.addEventListener("click", function (ev) {
+        if (!ev.target.closest || !ev.target.closest("#stockReset")) return;
+        document.querySelectorAll("#stockForm .js-qty").forEach(function (b) { b.value = b.dataset.orig; });
+        update();
+    });
+    document.addEventListener("submit", function (ev) {
+        if (ev.target.id !== "stockForm") return;
+        ev.target.dataset.sending = "1";
+        const save = document.getElementById("stockSave");
+        save.disabled = true;
+        save.textContent = "Đang lưu…";
+    });
+    document.addEventListener("live:updated", update);
+    update();
+})();
+</script>
+
+{% endblock %}

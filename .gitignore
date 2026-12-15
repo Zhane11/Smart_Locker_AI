@@ -1,0 +1,79 @@
+venv/
+__pycache__/
+*.pyc
+instance/
+.env
+
+# Training
+training/venv_train/
+# Thư mục data/ chứa ảnh (không commit) nhưng có cả code đọc dataset mà train.py cần,
+# nên bỏ qua nội dung rồi giữ lại riêng các file .py đó.
+training/detection/data/*
+!training/detection/data/__init__.py
+!training/detection/data/wider_face.py
+training/detection/work_dirs/
+training/recognition/data/*
+!training/recognition/data/__init__.py
+!training/recognition/data/dataset.py
+training/recognition/checkpoints/
+# Anti-spoofing — dataset CelebA-Spoof, vài trăm nghìn ảnh, KHÔNG commit
+training/antispoofing/data/celeba_cropped/
+training/antispoofing/data/celeba_cropped_test/
+training/antispoofing/data/celeba_spoof/
+
+# Checkpoint train — giữ lại đúng bản cuối làm bản sao lưu, bỏ phần còn lại
+training/antispoofing/checkpoints/*
+!training/antispoofing/checkpoints/v3_final_epoch17.pth
+
+# ONNX trung gian lúc export (bản deploy đã nằm ở app/static/models/)
+training/antispoofing/export/
+
+# Model đếm đồ ngăn 1 — ảnh thu, run train, file export đều nặng, không commit.
+# Giữ lại eval_results/*.json làm số liệu báo cáo.
+training/objects/dataset/
+training/objects/runs/
+training/objects/export/
+training/objects/*.pt
+training/objects/eval_results/*/val_test/
+training/objects/venv_train/
+training/objects/venv_rembg/
+
+# Kết quả ultralytics khi chạy script từ gốc repo (best.pt pilot, ảnh thử thật)
+/runs/
+# Model pretrain ultralytics tự tải về (yolo26n-obb.pt...), tải lại được
+/*.pt
+
+# Thư mục tạm / sản phẩm phụ của Claude (hướng dẫn quay, ảnh nháp)
+.tmp/
+outputs/
+
+# Ảnh khuôn mặt chụp khi chẩn đoán anti-spoofing — dữ liệu cá nhân, không commit
+training/antispoofing/webcam_captures/
+camera_check/
+
+# Rác của draw.io và thư mục tạm của Cowork
+.$*.bkp
+Claude outputs/
+
+# Báo cáo .docx — file nặng, đổi liên tục, không đưa vào git
+*.docx
+
+# Ảnh khuôn mặt đăng ký: dữ liệu cá nhân, không commit
+app/static/faces/
+
+# Thư mục build do arduino-cli / Arduino IDE tạo trong thư mục sketch
+firmware/*/build/
+
+# Bản PDF xuất từ báo cáo, file chi phí (nhóm tự điền) và ảnh gốc điện thoại: không đưa lên git
+docs/baocao_cuoiki/*.pdf
+docs/baocao_cuoiki/ChiPhi_LinhKien.xlsx
+docs/baocao_cuoiki/hinh/1796*.jpg
+
+# Thử nghiệm đăng ký vật: model tải về và mã bên thứ ba (không commit)
+training/registration/models/
+training/registration/third_party/
+training/registration/out/
+
+# Model nhận tạm cho đăng ký vật (86 MB, chép tay lên Pi)
+app/static/models/registration/
+training/registration/state/

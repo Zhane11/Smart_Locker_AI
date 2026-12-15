@@ -1,0 +1,22 @@
+{
+  "tag": "epoch_24",
+  "epoch": 24,
+  "checkpoint": "recognition/checkpoints/mobilefacenet_best.pth",
+  "lfw_accuracy_mean": 0.6201666666666668,
+  "lfw_accuracy_std": 0.02323132463817861,
+  "threshold": 0.8000000000000016,
+  "tar_at_far_1pct": 0.085,
+  "tar_at_far_01pct": 0.022333333333333334,
+  "sim_same_mean": 0.7965387105941772,
+  "sim_diff_mean": 0.7028926014900208,
+  "sim_gap": 0.0936461091041565,
+  "confusion_matrix": {
+    "tp": 1801,
+    "fp": 1070,
+    "tn": 1930,
+    "fn": 1199
+  },
+  "precision": 0.6273075583420411,
+  "recall": 0.6003333333333334,
+  "f1": 0.6135241015159258
+}

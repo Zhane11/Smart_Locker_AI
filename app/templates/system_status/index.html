@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+
+{% block live %}{% endblock %}
+
+{% block title %}Trạng thái hệ thống{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Trạng thái hệ thống</h2>
+    <span class="text-muted small">Cập nhật lúc <span id="stTime">{{ status.time }}</span></span>
+</div>
+
+<div id="stAction" class="alert alert-info py-2 d-none"></div>
+
+<div class="row g-3">
+
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">Phiên đang mở</div>
+            <div class="card-body p-0">
+                <table class="table mb-0 align-middle">
+                    <thead>
+                        <tr><th>Phiên</th><th>Ngăn</th><th>Người mở</th><th>Kiểu</th><th>Trạng thái</th><th>Thời gian</th><th></th></tr>
+                    </thead>
+                    <tbody id="sessionRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Bộ điều khiển khoá (ESP32)</div>
+            <div class="card-body">
+                <p class="mb-2">Kết nối: <span id="espOnline" class="badge"></span></p>
+                <p class="mb-2">Cổng: <code id="espBackend"></code></p>
+                <p class="mb-2">Tín hiệu gần nhất: <span id="espPong"></span></p>
+                <p class="mb-2">Watchdog kích hoạt: <span id="espWd"></span></p>
+                <p class="mb-2 text-danger" id="espError"></p>
+                <hr>
+                <p class="mb-2">Đèn khay ngăn 1: <span id="lightState" class="badge"></span></p>
+                <button class="btn btn-sm btn-outline-warning" data-light="1">Bật đèn</button>
+                <button class="btn btn-sm btn-outline-secondary" data-light="0">Tắt đèn</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Cửa các ngăn</div>
+            <div class="card-body p-0">
+                <table class="table mb-0 align-middle">
+                    <thead>
+                        <tr><th>Ngăn</th><th>Cửa</th><th>Đang dùng</th></tr>
+                    </thead>
+                    <tbody id="doorRows"></tbody>
+                </table>
+            </div>
+            <div class="card-footer small text-danger d-none" id="monitorNote"></div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Camera</div>
+            <div class="card-body">
+                <p class="mb-2">Camera khuôn mặt: <span id="faceCam" class="badge"></span></p>
+                <hr>
+                <p class="mb-2">Camera khay ngăn 1: <span id="trayCam" class="badge"></span></p>
+                <p class="mb-2">Cổng USB: <code id="trayPort"></code></p>
+                <p class="mb-2">Model YOLO: <span id="trayModel" class="badge"></span>
+                    <span class="small text-muted" id="trayModelPath"></span></p>
+                <p class="mb-2">Ảnh khay trống: <span id="refBadge" class="badge"></span>
+                    <span class="small text-muted" id="refNote"></span></p>
+                <a id="refLink" href="{{ url_for('system_status.reference_image') }}" target="_blank" class="d-block d-none">
+                    <img id="refImg" src="" alt="Ảnh khay trống" class="img-fluid rounded border mb-2" style="max-height:140px">
+                </a>
+                <button class="btn btn-sm btn-primary" id="scanBtn">Chụp thử khay</button>
+                <button class="btn btn-sm btn-outline-secondary" id="refBtn"
+                        title="Lấy hết đồ ra khỏi ngăn 1 trước khi bấm">Chụp nền khay trống</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold d-flex justify-content-between">
+                <span>Lần chụp khay gần nhất</span>
+                <a href="{{ url_for('inventory.shared') }}" class="small">Tồn kho ngăn chung</a>
+            </div>
+            <div class="card-body">
+                <div id="scanNone" class="text-muted">Chưa có lần chụp nào.</div>
+                <div id="scanBox" class="d-none">
+                    <p class="mb-2"><span id="scanAt"></span> · <span id="scanSource"></span> · <span id="scanStatus" class="badge"></span></p>
+                    <p class="mb-2">Camera thấy: <strong id="scanNames"></strong></p>
+                    <p class="mb-2">Vật lạ: <strong id="scanForeign"></strong></p>
+                    <ul id="scanMismatch" class="text-danger small mb-2"></ul>
+                    <a id="scanLink" href="#" target="_blank">
+                        <img id="scanImg" src="" alt="Ảnh khay" class="img-fluid rounded border" style="max-height:260px">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+(function () {
+    const STATUS_URL = "{{ url_for('system_status.status_json') }}";
+    const SCAN_IMG = "{{ url_for('system_status.scan_image', scan_id=0) }}";
+    const SOURCE = { door_closed: "sau khi đóng cửa", manual: "chụp thử" };
+    const SCAN_STATUS = {
+        counted: ["Đã nhận diện", "bg-success"],
+        captured_model_unavailable: ["Chỉ có ảnh, chưa có model", "bg-warning text-dark"],
+        error: ["Lỗi", "bg-danger"],
+    };
+    const PHASE = {
+        sending: "đang gửi lệnh mở", unlocked: "khoá đã nhả, chờ kéo cửa",
+        open: "đang mở", closing: "vừa đóng",
+    };
+
+    const $ = function (id) { return document.getElementById(id); };
+    const action = $("stAction");
+    let shownScan = null;
+
+    function badge(el, ok, yes, no) {
+        el.textContent = ok ? yes : no;
+        el.className = "badge " + (ok ? "bg-success" : "bg-danger");
+    }
+
+    function esc(s) {
+        const d = document.createElement("div");
+        d.textContent = s == null ? "" : String(s);
+        return d.innerHTML;
+    }
+
+    // Ô đếm giây: live_update.js tự tăng/giảm chữ mỗi 1 giây giữa hai lần hỏi
+    function tick(kind, value, key) {
+        return '<span data-' + kind + '="' + Number(value) + '" data-tick-key="' + esc(key)
+            + '">' + window.LiveTick.format(value) + "</span>";
+    }
+
+    function say(message, ok) {
+        action.textContent = message;
+        action.className = "alert py-2 " + (ok ? "alert-info" : "alert-danger");
+        clearTimeout(say.t);
+        say.t = setTimeout(function () { action.classList.add("d-none"); }, 5000);
+    }
+
+    async function post(url, data) {
+        try {
+            const res = await fetch(url, { method: "POST", body: new URLSearchParams(data || {}) });
+            const out = await res.json();
+            say(out.message || "", out.ok);
+        } catch (e) { say("Không gửi được yêu cầu.", false); }
+        refresh();
+    }
+
+    function render(st) {
+        $("stTime").textContent = st.time;
+
+        const e = st.esp32;
+        badge($("espOnline"), e.online, "Đã kết nối", "Mất kết nối");
+        $("espBackend").textContent = e.backend || "chưa khởi động";
+        const pong = $("espPong");
+        if (e.last_pong_age == null) {
+            delete pong.dataset.elapsed;
+            pong.textContent = "chưa có";
+        } else if (e.last_pong_age < 3) {
+            // ESP32 trả lời mỗi 1 giây nên số này luôn nhảy 0-1 giây; in số
+            // thì trông như chạy loạn. Chỉ đếm giây khi tín hiệu thật sự trễ.
+            delete pong.dataset.elapsed;
+            delete pong.dataset.tickFormat;
+            pong.textContent = "đều, mỗi giây một lần";
+        } else {
+            // Tự tăng mỗi giây (live_update.js), lần hỏi sau đặt lại số thật
+            pong.dataset.tickFormat = "ago";
+            pong.dataset.elapsed = e.last_pong_age;
+        }
+        $("espWd").textContent = e.watchdog_trips;
+        $("espError").textContent = e.last_error || "";
+        const light = $("lightState");
+        if (e.light_on == null) { light.textContent = "không rõ (firmware cũ)"; light.className = "badge bg-secondary"; }
+        else { light.textContent = e.light_on ? "Đang sáng" : "Đã tắt"; light.className = "badge " + (e.light_on ? "bg-warning text-dark" : "bg-secondary"); }
+
+        let rows = "";
+        Object.keys(st.doors).forEach(function (n) {
+            const d = st.doors[n];
+            let who = "";
+            if (d.phase) {
+                who = d.authorized
+                    ? esc(d.user_name || "không rõ") + " (" + (PHASE[d.phase] || d.phase) + ")"
+                    : '<span class="text-danger fw-bold">Không có lệnh mở</span>';
+                if (d.phase === "open") who += ", " + tick("elapsed", d.open_seconds, "door-" + n);
+                if (d.overdue) who += ' <span class="badge bg-danger">quá giờ</span>';
+            }
+            rows += "<tr><td>Ngăn " + n + "</td><td><span class=\"badge "
+                + (d.door_open ? "bg-warning text-dark\">Đang mở" : "bg-success\">Đóng")
+                + "</span></td><td>" + who + "</td></tr>";
+        });
+        $("doorRows").innerHTML = rows;
+
+        const sessions = st.sessions || [];
+        $("sessionRows").innerHTML = sessions.length ? sessions.map(function (s) {
+            const key = (s.session_id || "x") + "-" + s.slot_number;
+            return "<tr><td>" + (s.session_id ? "#" + s.session_id : "") + "</td><td>Ngăn "
+                + s.slot_number + "</td><td>" + esc(s.user_name || "không rõ")
+                + "</td><td>" + esc(s.mode) + "</td><td>" + esc(s.stage_text)
+                + (s.countdown != null ? " (còn " + tick("countdown", s.countdown, "cd-" + key) + ")" : "")
+                + (s.overdue ? ' <span class="badge bg-danger">quá giờ</span>' : "")
+                + "</td><td>" + tick("elapsed", s.seconds, "s-" + key) + "</td><td class=\"text-end\">"
+                + '<button class="btn btn-sm ' + (s.overdue ? "btn-danger" : "btn-outline-danger")
+                + '" data-end-slot="' + s.slot_number + '" data-end-who="' + esc(s.user_name || "người dùng").replace(/"/g, "&quot;")
+                + '">Kết thúc phiên</button></td></tr>';
+        }).join("") : '<tr><td colspan="7" class="text-muted">Không có phiên nào đang mở.</td></tr>';
+        $("monitorNote").textContent = st.door_monitor_running
+            ? "" : "Bộ giám sát cửa không chạy: không ghi nhật ký cửa và không cảnh báo.";
+        $("monitorNote").classList.toggle("d-none", !!st.door_monitor_running);
+
+        badge($("faceCam"), st.face_camera.running, "Đang chạy", "Không chạy");
+        // "running" chỉ là phần mềm đang chạy; phải có cổng USB mới là camera đã cắm
+        const trayCam = $("trayCam");
+        if (!st.tray.running) { trayCam.textContent = "Không chạy"; trayCam.className = "badge bg-danger"; }
+        else if (!st.tray.port) { trayCam.textContent = "Chưa cắm camera"; trayCam.className = "badge bg-warning text-dark"; }
+        else if (st.tray.busy) { trayCam.textContent = "Đang chụp"; trayCam.className = "badge bg-info text-dark"; }
+        else { trayCam.textContent = "Sẵn sàng"; trayCam.className = "badge bg-success"; }
+        const noCam = !st.tray.running || !st.tray.port;
+        [$("scanBtn"), $("refBtn")].forEach(function (b) {
+            b.disabled = noCam;
+            b.title = noCam ? "Cắm camera khay (ESP32-S3 CAM) vào USB của Pi trước" : "";
+        });
+        $("trayPort").textContent = st.tray.port || "không thấy camera";
+        badge($("trayModel"), st.tray.model_available, "Có", "Chưa có");
+        $("trayModelPath").textContent = st.tray.model_error || "";
+
+        const ref = st.tray.reference || {};
+        badge($("refBadge"), ref.exists, "Đã có", "Chưa có");
+        $("refLink").classList.toggle("d-none", !ref.exists);
+        if (ref.exists && $("refImg").dataset.v !== ref.saved_at) {
+            $("refImg").dataset.v = ref.saved_at;
+            $("refImg").src = "{{ url_for('system_status.reference_image') }}?v=" + encodeURIComponent(ref.saved_at);
+        }
+        $("refNote").textContent = ref.last && ref.last.status === "rejected" ? ref.last.error
+            : (ref.last && ref.last.status === "error" ? "Lỗi: " + ref.last.error
+            : (ref.exists ? "Chụp lúc " + new Date(ref.saved_at).toLocaleString("vi-VN")
+                : ""));
+
+        const scan = st.latest_scan;
+        $("scanNone").classList.toggle("d-none", !!scan);
+        $("scanBox").classList.toggle("d-none", !scan);
+        if (scan) {
+            $("scanAt").textContent = scan.at;
+            $("scanSource").textContent = SOURCE[scan.source] || scan.source || "";
+            const s = SCAN_STATUS[scan.status] || [scan.status, "bg-secondary"];
+            $("scanStatus").textContent = s[0];
+            $("scanStatus").className = "badge " + s[1];
+            $("scanNames").textContent = scan.status === "counted"
+                ? (scan.names.length ? scan.names.join(", ") : "không có món nào")
+                : (scan.error || "chưa nhận diện");
+            const FOREIGN = {
+                no_reference: "chưa có ảnh khay trống nên chưa kiểm",
+                reference_mismatch: "ảnh nền không còn khớp (camera bị dời hoặc đổi đèn), chụp lại nền",
+                error: "lỗi khi kiểm tra",
+            };
+            $("scanForeign").textContent = scan.foreign_status === "ok"
+                ? (scan.foreign_count ? "có " + scan.foreign_count + " vật lạ" : "không có")
+                : (FOREIGN[scan.foreign_status] || "chưa kiểm");
+            $("scanForeign").className = scan.foreign_count ? "text-danger" : "";
+            $("scanMismatch").innerHTML = st.scan_mismatches.map(function (m) {
+                return "<li>" + esc(m) + "</li>"; }).join("");
+            if (scan.has_image && shownScan !== scan.id) {
+                shownScan = scan.id;
+                const url = SCAN_IMG.replace("/0.jpg", "/" + scan.id + ".jpg");
+                $("scanImg").src = url;
+                $("scanLink").href = url;
+            }
+            $("scanLink").classList.toggle("d-none", !scan.has_image);
+        }
+        window.LiveTick.scan();
+    }
+
+    async function refresh() {
+        try {
+            const res = await fetch(STATUS_URL, { cache: "no-store" });
+            render(await res.json());
+        } catch (e) { /* giữ nguyên số cũ, lần sau thử lại */ }
+    }
+
+    document.addEventListener("click", function (ev) {
+        const t = ev.target.closest("button");
+        if (!t) return;
+        if (t.dataset.light !== undefined) {
+            post("{{ url_for('system_status.light') }}", { on: t.dataset.light });
+        } else if (t.dataset.endSlot) {
+            if (confirm("Kết thúc phiên ngăn " + t.dataset.endSlot + " của " + t.dataset.endWho
+                    + "? Việc này được ghi nhật ký.")) {
+                post("{{ url_for('system_status.end_session') }}", { slot_number: t.dataset.endSlot });
+            }
+        } else if (t.id === "scanBtn") {
+            post("{{ url_for('system_status.tray_scan') }}");
+        } else if (t.id === "refBtn") {
+            if (confirm("Đã lấy HẾT đồ ra khỏi ngăn 1 chưa? Ảnh này sẽ là nền để phát hiện vật lạ.")) {
+                post("{{ url_for('system_status.tray_reference') }}");
+            }
+        }
+    });
+
+    let loading = false;
+    async function poll() {
+        if (loading || document.hidden) return;
+        loading = true;
+        try { await refresh(); } finally { loading = false; }
+    }
+
+    render({{ status | tojson }});
+    setInterval(poll, 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+})();
+</script>
+
+{% endblock %}

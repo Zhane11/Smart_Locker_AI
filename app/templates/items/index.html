@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+
+{% block title %}Đăng ký vật{% endblock %}
+{# khung train tự cập nhật bằng JS, không để live_update thay cả trang #}
+{% block live %}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2 class="mb-0">Đăng ký vật mới (ngăn 1)</h2>
+    <form method="POST" action="{{ url_for('item_registration.toggle') }}" class="d-flex align-items-center gap-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if enabled %}
+            <span class="badge bg-success fs-6">Đang bật</span>
+            <input type="hidden" name="on" value="0">
+            <button class="btn btn-outline-secondary btn-sm"
+                    onclick="return confirm('Tắt tính năng? Tủ quay về chỉ nhận 5 món mẫu bằng model gốc; vật đã đăng ký vẫn giữ, bật lại là dùng tiếp.')">
+                Tắt tính năng
+            </button>
+        {% else %}
+            <span class="badge bg-secondary fs-6">Đang tắt</span>
+            <input type="hidden" name="on" value="1">
+            <button class="btn btn-primary btn-sm">Bật tính năng</button>
+        {% endif %}
+    </form>
+</div>
+
+{% if not enabled %}
+<div class="alert alert-secondary">
+    Tính năng đang tắt: tủ chạy như trước, camera khay chỉ đếm 5 món mẫu bằng model gốc và mọi vật khác
+    bị báo là vật lạ. Bật lên để đăng ký vật mới.
+</div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Nhận tạm trên Pi</div>
+            <div class="card-body small">
+                {% if recognizer.models_available %}
+                    <div><span class="badge bg-success">Sẵn sàng</span>
+                        {{ 'đã nạp' if recognizer.loaded else 'nạp khi cần' }} (DINOv3-small + XFeat)</div>
+                {% else %}
+                    <div><span class="badge bg-warning text-dark">Thiếu model</span>
+                        Chép model vào <code>{{ recognizer.model_dir }}</code>. Vật vẫn đăng ký được nhưng chỉ
+                        được nhận sau khi laptop train.</div>
+                {% endif %}
+                {% if recognizer.error %}<div class="text-danger mt-1">{{ recognizer.error }}</div>{% endif %}
+                <div class="text-muted mt-2">Nhận tạm xác nhận được vật nằm riêng. Hai vật mới nằm sát nhau bị
+                    tính là một và vật bị che nhiều dễ bị bỏ sót, cho tới khi laptop train xong.</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header fw-bold">Model YOLO trên Pi</div>
+            <div class="card-body small">
+                {% if manifest %}
+                    <div>Đang dùng model laptop gửi: <b>{{ manifest.generation }}</b>
+                        ({{ manifest.created_at }}), S04 {{ manifest.gate.s04 if manifest.gate else '?' }}.</div>
+                    <form method="POST" action="{{ url_for('item_registration.rollback_model') }}" class="mt-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-outline-danger btn-sm"
+                                onclick="return confirm('Bỏ model laptop gửi, quay về model gốc 5 món? Vật đăng ký vẫn được nhận tạm.')">
+                            Quay về model gốc
+                        </button>
+                    </form>
+                {% else %}
+                    <div>Đang dùng model gốc (5 món mẫu).</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="card shadow-sm mb-3" id="trainCard">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="fw-bold">Train trên laptop</span>
+        <span class="small" id="laptopBadge"></span>
+    </div>
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span id="trainBadge" class="badge"></span>
+            <span id="trainMsg" class="small"></span>
+        </div>
+        <div class="progress mb-1" id="trainBarWrap" style="height:22px;display:none">
+            <div class="progress-bar progress-bar-striped" id="trainBar" role="progressbar" style="width:0%"></div>
+        </div>
+        <div class="small text-muted mb-2" id="trainDetail"></div>
+        <div class="small mb-2" id="trainItems"></div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button class="btn btn-primary" id="btnTrain" type="button">Gửi laptop train</button>
+            <button class="btn btn-outline-danger" id="btnCancelTrain" type="button" style="display:none">Huỷ train</button>
+            <span class="small" id="trainAction"></span>
+        </div>
+        <div class="small text-muted mt-2">Một lần train học mọi vật đang dùng: đăng ký xong nhiều vật rồi bấm
+            một lần. Laptop cần bật và chạy chương trình trực (<code>training/registration/laptop_agent.py</code>).
+            Trong lúc train, tủ vẫn chạy bình thường bằng model cũ và nhận tạm; model mới chỉ thay khi qua kiểm tra.</div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">Vật đã đăng ký</h4>
+    {% if enabled %}
+    <a href="{{ url_for('item_registration.new') }}" class="btn btn-primary">+ Đăng ký vật mới</a>
+    {% endif %}
+</div>
+
+{% if items %}
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Ảnh</th><th>Tên vật</th><th>Trạng thái</th><th class="text-center">Trong tủ</th>
+            <th class="text-center">Camera đã thấy</th><th>Lưu ý</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for it in items %}
+        {% set first = (it.photos | selectattr('ok') | first) %}
+        <tr>
+            <td style="width:90px">
+                {% if first %}
+                <img src="{{ url_for('item_registration.image', key=it.key, stem=first.stem, kind='crop') }}"
+                     alt="" style="max-width:80px;max-height:60px" class="rounded border">
+                {% endif %}
+            </td>
+            <td class="fw-bold">{{ it.name }}<div class="small text-muted">{{ it.key }}</div></td>
+            <td>
+                {% set color = {'draft':'secondary','official':'success','training':'info','failed':'danger','waiting':'warning'}[it.state] %}
+                <span class="badge bg-{{ color }} {{ 'text-dark' if color in ('info','warning') }}">{{ it.state_label }}</span>
+                {% if it.state == 'draft' %}<div class="small text-muted">{{ it.good_photos }} ảnh</div>{% endif %}
+            </td>
+            <td class="text-center">{{ stock.get(it.catalog_id, '-') if it.catalog_id else '-' }}</td>
+            <td class="text-center">{{ it.seen_count or 0 }} lần</td>
+            <td class="small">{% for w in it.warnings or [] %}<div class="text-warning-emphasis">{{ w }}</div>{% endfor %}</td>
+            <td class="text-end">
+                {% if it.state == 'draft' %}
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('item_registration.capture', key=it.key) }}">Chụp tiếp</a>
+                {% else %}
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('item_registration.detail', key=it.key) }}">Xem</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">Chưa có vật nào được đăng ký.</p>
+{% endif %}
+
+{% if deleted %}
+<details class="mt-3">
+    <summary class="text-muted">Vật đã xoá ({{ deleted | length }})</summary>
+    <ul class="small mt-2">
+        {% for it in deleted %}
+        <li>{{ it.name }} ({{ it.key }}), xoá lúc {{ it.deleted_at }} bởi {{ it.deleted_by }}
+            {% if it.stock_at_delete %}; sổ còn ghi {{ it.stock_at_delete }} cái lúc xoá{% endif %}</li>
+        {% endfor %}
+    </ul>
+</details>
+{% endif %}
+
+<script>
+(function () {
+    const urlJson = "{{ url_for('item_registration.train_json') }}";
+    const urlTrain = "{{ url_for('item_registration.train_request') }}";
+    const urlCancel = "{{ url_for('item_registration.train_cancel') }}";
+    const $ = (id) => document.getElementById(id);
+    const LABEL = {
+        none: ["secondary", "Chưa train"], requested: ["warning text-dark", "Chờ laptop nhận"],
+        running: ["info text-dark", "Đang train"], lost: ["danger", "Mất liên lạc với laptop"],
+        done: ["success", "Đạt, đã gửi model"], failed: ["danger", "Chưa đạt"], cancelled: ["secondary", "Đã huỷ"],
+    };
+    let last = {{ tv | tojson }};
+    let prevPhase = last.phase, prevGen = last.generation, timer = null, fails = 0;
+
+    function esc(t) { const d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+    function dur(s) {
+        if (s == null) return "";
+        s = Math.max(0, Math.round(s));
+        const m = Math.floor(s / 60), h = Math.floor(m / 60);
+        return h ? `${h} giờ ${m % 60} phút` : m ? `${m} phút` : `${s} giây`;
+    }
+
+    function render(v) {
+        const [color, label] = LABEL[v.phase] || LABEL.none;
+        $("trainBadge").className = "badge bg-" + color;
+        $("trainBadge").textContent = label;
+        let msg = v.message || "";
+        if (v.cancel_requested) msg += " Đã yêu cầu huỷ, chờ laptop dừng.";
+        $("trainMsg").textContent = msg;
+
+        const lp = v.laptop || {};
+        $("laptopBadge").innerHTML = lp.online
+            ? `<span class="badge bg-success">Laptop trực tuyến</span> ${esc(lp.host || "")}${lp.gpu ? " · " + esc(lp.gpu) : ""}${lp.note ? ' <span class="text-warning-emphasis">· ' + esc(lp.note) + "</span>" : ""}`
+            : `<span class="badge bg-secondary">Laptop không trực tuyến</span>${lp.last_seen ? " (thấy lần cuối " + esc(lp.last_seen.replace("T", " ").slice(0, 16)) + ")" : ""}`;
+
+        const showBar = ["running", "lost", "done"].includes(v.phase) && v.percent != null;
+        $("trainBarWrap").style.display = showBar ? "" : "none";
+        if (showBar) {
+            const bar = $("trainBar");
+            bar.style.width = v.percent + "%";
+            bar.textContent = v.percent + "%";
+            bar.className = "progress-bar" + (v.phase === "running" ? " progress-bar-striped progress-bar-animated" : "")
+                + (v.phase === "lost" ? " bg-danger" : v.phase === "done" ? " bg-success" : "");
+        }
+        const p = v.progress || {};
+        const bits = [];
+        if (v.phase === "running" || v.phase === "lost") {
+            if (p.epoch) bits.push(`Epoch ${p.epoch}/${p.epochs}` + (p.attempt > 1 ? ` (lần ${p.attempt})` : ""));
+            if (p.eta_s != null && v.phase === "running") bits.push(`còn khoảng ${dur(p.eta_s)}`);
+            if (v.started_at) bits.push(`bắt đầu ${v.started_at.replace("T", " ").slice(11, 16)}`);
+        } else if (v.finished_at) {
+            bits.push(`xong lúc ${v.finished_at.replace("T", " ").slice(0, 16)}`);
+        }
+        if (v.queued) bits.push("có yêu cầu xếp hàng sau lượt này");
+        $("trainDetail").textContent = bits.join(" · ");
+
+        const names = v.item_names || {};
+        let items = "";
+        if (v.items && v.items.length && v.phase !== "requested") {
+            items = "Vật trong lượt này: " + v.items.map((k) => {
+                const why = (v.per_item || {})[k];
+                return esc(names[k] || k) + (why ? ` <span class="text-danger">(${esc(why)})</span>` : "");
+            }).join(", ");
+        }
+        if (v.pending_change && !["requested", "running"].includes(v.phase)) {
+            items += (items ? "<br>" : "") + `<span class="text-warning-emphasis fw-bold">Có vật đăng ký hoặc xoá
+                sau lần train gần nhất, ${v.untrained.length} vật chưa có trong model.</span>`;
+        }
+        $("trainItems").innerHTML = items;
+
+        $("btnTrain").disabled = !v.can_request;
+        $("btnTrain").textContent = v.phase === "running" ? "Train lại sau lượt này"
+            : `Gửi laptop train (${v.active_count} vật)`;
+        $("btnCancelTrain").style.display = v.can_cancel ? "" : "none";
+        $("btnCancelTrain").textContent = v.phase === "requested" ? "Huỷ yêu cầu" : "Huỷ train";
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        const fast = ["requested", "running"].includes(last.phase);
+        timer = setTimeout(poll, fast ? 2000 : 5000);
+    }
+
+    function poll() {
+        fetch(urlJson, {headers: {"X-Live-Update": "1"}}).then((r) => {
+            if (r.redirected || !r.ok) throw new Error(r.status);
+            return r.json();
+        }).then((v) => {
+            fails = 0;
+            const finished = ["done", "failed", "cancelled"].includes(v.phase)
+                && (v.phase !== prevPhase || v.generation !== prevGen) && ["running", "lost", "requested"].includes(prevPhase);
+            if (v.phase !== prevPhase) $("trainAction").textContent = "";
+            if (v.phase === "lost" && prevPhase !== "lost") {
+                $("trainAction").innerHTML = '<span class="text-danger fw-bold">Mất liên lạc với laptop.</span>';
+            } else if (v.phase === "running" && prevPhase === "lost") {
+                $("trainAction").innerHTML = '<span class="text-success fw-bold">Laptop đã kết nối lại.</span>';
+            }
+            last = v; prevPhase = v.phase; prevGen = v.generation;
+            render(v);
+            if (finished) {
+                $("trainAction").innerHTML = v.phase === "done"
+                    ? '<span class="text-success fw-bold">Train xong, đang tải lại trang...</span>'
+                    : `<span class="fw-bold">${v.phase === "failed" ? "Train chưa đạt." : "Đã huỷ."} Đang tải lại trang...</span>`;
+                setTimeout(() => window.location.reload(), 2500);
+                return;
+            }
+            schedule();
+        }).catch(() => {
+            fails += 1;
+            $("trainAction").textContent = fails >= 3 ? "Mất kết nối với tủ, đang thử lại..." : "";
+            timer = setTimeout(poll, 5000);
+        });
+    }
+
+    function post(url, confirmText) {
+        if (confirmText && !confirm(confirmText)) return;
+        $("btnTrain").disabled = true;
+        fetch(url, {method: "POST", headers: {"X-Requested-With": "fetch"}}).then((r) => r.json()).then((j) => {
+            $("trainAction").textContent = j.message || "";
+            if (j.view) { last = j.view; prevPhase = j.view.phase; prevGen = j.view.generation; render(j.view); }
+        }).catch(() => { $("trainAction").textContent = "Lỗi kết nối, thử lại."; })
+          .finally(schedule);
+    }
+
+    $("btnTrain").addEventListener("click", () => post(urlTrain));
+    $("btnCancelTrain").addEventListener("click", () => post(urlCancel,
+        "Huỷ lượt train? Pi giữ model đang dùng, vật mới vẫn được nhận tạm."));
+    render(last);
+    schedule();
+})();
+</script>
+
+{% endblock %}

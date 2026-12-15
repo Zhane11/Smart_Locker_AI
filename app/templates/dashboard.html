@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+
+        <a
+            href="{{ url_for('user.index') }}"
+            class="text-decoration-none">
+
+            <div class="card text-bg-primary shadow-sm dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-people-fill display-4 mb-2"></i>
+
+                    <h5>Tổng người dùng</h5>
+
+                    <h2 class="fw-bold">
+                        {{ total_users }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </a>    
+
+    </div>
+
+    <div class="col-md-3">
+        <a
+            href="{{ url_for('locker.index') }}"
+            class="text-decoration-none">
+
+            <div class="card text-bg-success shadow-sm dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-safe-fill display-4 mb-2"></i>
+
+                    <h5>Tổng tủ</h5>
+
+                    <h2 class="fw-bold">
+                        {{ total_lockers }}
+                    </h2>
+
+                </div>
+
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a  
+            href="{{ url_for('locker.index') }}"
+            class="text-decoration-none">  
+
+            <div class="card text-bg-warning shadow-sm dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-grid-3x3-gap-fill display-4 mb-2"></i>
+
+                    <h5>Tổng ngăn</h5>
+
+                    <h2 class="fw-bold">
+                        {{ total_slots }}
+                    </h2>
+
+                </div>
+
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+
+        <a
+            href="{{ url_for('access_log.index') }}"
+            class="text-decoration-none">
+
+            <div class="card text-bg-danger shadow-sm dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-journal-text display-4 mb-2"></i>
+
+                    <h5>Lịch sử truy cập</h5>
+
+                    <h2 class="fw-bold">
+
+                        {{ total_logs }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    </div>
+
+{% endblock %}

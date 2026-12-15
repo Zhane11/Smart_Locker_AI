@@ -1,0 +1,16 @@
+{
+  "data": "dataset/yolo_A/data.yaml",
+  "model": "yolo26n-obb.pt",
+  "imgsz": 800,
+  "epochs": 150,
+  "batch": 4,
+  "device": "0",
+  "patience": 50,
+  "workers": 2,
+  "name": "obb_800_A",
+  "resume": false,
+  "project": "D:\\DoAn\\Smart_Locker_AI\\training\\objects\\runs\\obb",
+  "hsv_h": 0.015,
+  "copy_paste": 0.0,
+  "note": "Train từ đầu yolo26n-obb.pt trên labeled_v2 (S02,S03,S06,pilot_train; 568 ảnh train). Val S03-C03+pilot_val, test pilot_test. 3/12/2026."
+}

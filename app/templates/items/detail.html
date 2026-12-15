@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+    <div>
+        <h2 class="mb-1">{{ item.name }}</h2>
+        <div class="text-muted">{{ item.key }}</div>
+    </div>
+    <a class="btn btn-link" href="{{ url_for('item_registration.index') }}">Về danh sách</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header fw-bold">Thông tin</div>
+            <table class="table mb-0 small">
+                <tr><th style="width:40%">Trạng thái</th>
+                    <td>{% if item.status == 'deleted' %}<span class="badge bg-secondary">Đã xoá</span>
+                        {% else %}<span class="badge bg-{{ {'official':'success','training':'info','failed':'danger','waiting':'warning'}[state] }}">{{ state_label }}</span>
+                        <div class="text-muted">{{ state_note }}</div>{% endif %}</td></tr>
+                {% if item.description %}<tr><th>Mô tả</th><td>{{ item.description }}</td></tr>{% endif %}
+                <tr><th>Đăng ký</th><td>{{ item.finished_at or item.created_at }} bởi {{ item.finished_by or item.created_by }}</td></tr>
+                <tr><th>Số ảnh</th><td>{{ photos | length }}</td></tr>
+                <tr><th>Trong ngăn chung (sổ)</th><td>{{ stock if stock is not none else '-' }}</td></tr>
+                <tr><th>Camera đã thấy</th><td>{{ item.seen_count or 0 }} lần{% if item.last_seen %}, gần nhất {{ item.last_seen }}{% endif %}</td></tr>
+                {% if item.status == 'deleted' %}
+                <tr><th>Xoá lúc</th><td>{{ item.deleted_at }} bởi {{ item.deleted_by }}</td></tr>
+                {% endif %}
+            </table>
+        </div>
+
+        {% if item.warnings %}
+        <div class="alert alert-warning small">
+            {% for w in item.warnings %}<div>{{ w }}</div>{% endfor %}
+        </div>
+        {% endif %}
+
+        {% if item.status == 'active' and state in ('waiting', 'failed') %}
+        <div class="card border-primary shadow-sm mb-3">
+            <div class="card-body">
+                <div class="fw-bold mb-1">Train chính thức trên laptop</div>
+                <div class="small text-muted mb-2">Laptop kéo ảnh của mọi vật đang dùng về và train một lần cho tất cả.
+                    Còn vật khác cần đăng ký thì đăng ký xong hết rồi mới bấm. Tiến trình xem ở trang Đăng ký vật.</div>
+                <form method="POST" action="{{ url_for('item_registration.train_request') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-primary">Gửi laptop train</button>
+                    <a class="btn btn-link" href="{{ url_for('item_registration.new') }}">Đăng ký thêm vật</a>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if item.status == 'active' %}
+        <div class="card shadow-sm mb-3 {% if not has_enrollment %}border-warning{% endif %}">
+            <div class="card-body">
+                <div class="fw-bold mb-1">Kho nhận tạm
+                    {% if has_enrollment %}<span class="badge bg-success">Có</span>
+                    {% else %}<span class="badge bg-warning text-dark">Chưa có</span>{% endif %}</div>
+                <div class="small text-muted mb-2">
+                    {% if has_enrollment %}Tủ nhận vật này ngay từ ảnh đăng ký, không cần chờ laptop train.
+                        Bấm tạo lại khi nhận tạm có vẻ sai hoặc sau khi cập nhật model nhận tạm.
+                    {% else %}Chưa có kho nhận tạm (thường do đăng ký lúc Pi chưa có model nhận tạm), nên camera
+                        đang báo vật này là vật lạ. Bấm để tạo lại từ ảnh đã chụp, không phải chụp lại.{% endif %}
+                </div>
+                <form method="POST" action="{{ url_for('item_registration.rebuild_enrollment', key=item.key) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn {% if has_enrollment %}btn-outline-secondary{% else %}btn-warning{% endif %}">
+                        Tạo lại kho nhận tạm</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-danger shadow-sm">
+            <div class="card-body">
+                <div class="fw-bold mb-1">Không dùng vật này nữa?</div>
+                <div class="small text-muted mb-2">Xoá có hiệu lực ngay: tủ ngừng nhận vật này, kiosk không còn
+                    dòng khai báo cho nó. Lịch sử lấy/bỏ vẫn giữ. Vật còn trong tủ sẽ bị báo là vật lạ.</div>
+                <form method="POST" action="{{ url_for('item_registration.delete', key=item.key) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-danger"
+                            onclick="return confirm('{% if stock %}Sổ còn ghi {{ stock }} cái &quot;{{ item.name }}&quot; trong ngăn chung. {% endif %}Xoá vật &quot;{{ item.name }}&quot;? Không hoàn tác được (muốn dùng lại phải đăng ký lại).')">
+                        Xoá vật này
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">Ảnh đăng ký</div>
+            <div class="card-body">
+                <div class="row g-2">
+                    {% for p in photos %}
+                    <div class="col-4 col-md-3 text-center">
+                        <a href="{{ url_for('item_registration.image', key=item.key, stem=p.stem, kind='full') }}" target="_blank">
+                            <img src="{{ url_for('item_registration.image', key=item.key, stem=p.stem, kind='crop') }}"
+                                 class="img-fluid border rounded" style="max-height:110px" alt="Ảnh {{ p.n }}">
+                        </a>
+                        <div class="small text-muted">Ảnh {{ p.n }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block live %}{% endblock %}
+
+{% block content %}
+
+<h3>Gửi đồ</h3>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label>Người nhận</label>
+
+    <select name="receiver_id">
+
+        {% for u in users %}
+
+        <option value="{{ u.id }}">
+
+            {{ u.full_name }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Nguồn</label>
+
+    <select name="source">
+
+        <option value="CATALOG">
+
+            Danh mục
+
+        </option>
+
+        <option value="USER_INPUT">
+
+            Nhập tay
+
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Danh mục</label>
+
+    <select name="catalog_id">
+
+        {% for item in catalogs %}
+
+        <option value="{{ item.id }}">
+
+            {{ item.name }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Tên đồ</label>
+
+    <input
+        name="custom_name"
+    >
+
+    <br><br>
+
+    <label>Số lượng</label>
+
+    <input
+        type="number"
+        name="quantity"
+        value="1"
+        min="1"
+    >
+
+    <br><br>
+
+    <button type="submit">
+
+        Gửi
+
+    </button>
+
+</form>
+
+{% endblock %}

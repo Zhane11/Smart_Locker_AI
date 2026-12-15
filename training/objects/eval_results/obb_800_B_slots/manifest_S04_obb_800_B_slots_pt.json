@@ -1,0 +1,2586 @@
+{
+ "model": "runs/obb/obb_800_B_slots/weights/best.pt",
+ "sessions": [
+  "dataset/raw/S04"
+ ],
+ "mode": "photo",
+ "images": 94,
+ "layouts": 94,
+ "images_per_group": {
+  "A": 13,
+  "C": 23,
+  "D": 8,
+  "H": 17,
+  "L": 18,
+  "N": 15
+ },
+ "by_conf": [
+  {
+   "conf": 0.3,
+   "exact_match": {
+    "ok": 90,
+    "n": 94,
+    "rate": 0.9574,
+    "ci95": [
+     0.8956,
+     0.9833
+    ]
+   },
+   "per_group": {
+    "A": {
+     "ok": 13,
+     "n": 13,
+     "rate": 1.0,
+     "ci95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "C": {
+     "ok": 22,
+     "n": 23,
+     "rate": 0.9565,
+     "ci95": [
+      0.7901,
+      0.9923
+     ]
+    },
+    "D": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H": {
+     "ok": 15,
+     "n": 17,
+     "rate": 0.8824,
+     "ci95": [
+      0.6566,
+      0.9671
+     ]
+    },
+    "L": {
+     "ok": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "N": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_scenario": {
+    "A01": {
+     "ok": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "A02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "A03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "C02": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "C03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C04": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "D01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H02": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "H03": {
+     "ok": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.2307,
+      0.8824
+     ]
+    },
+    "L01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "L02": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "L03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N01": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "N02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N03": {
+     "ok": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    }
+   },
+   "per_tag": {
+    "che=1/2": {
+     "ok": 10,
+     "n": 11,
+     "rate": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ]
+    },
+    "che=1/3": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=cheo": {
+     "ok": 20,
+     "n": 20,
+     "rate": 1.0,
+     "ci95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "huong=doc": {
+     "ok": 27,
+     "n": 29,
+     "rate": 0.931,
+     "ci95": [
+      0.7804,
+      0.9809
+     ]
+    },
+    "huong=dung": {
+     "ok": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.2307,
+      0.8824
+     ]
+    },
+    "huong=ngang": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=up": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "mon=bang_keo": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "mon=but_bi": {
+     "ok": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "mon=hop_ghim": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "mon=kep_giay": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "mon=so_tay": {
+     "ok": 16,
+     "n": 16,
+     "rate": 1.0,
+     "ci95": [
+      0.8064,
+      1.0
+     ]
+    },
+    "sat=co": {
+     "ok": 35,
+     "n": 37,
+     "rate": 0.9459,
+     "ci95": [
+      0.823,
+      0.985
+     ]
+    },
+    "vitri=giua": {
+     "ok": 70,
+     "n": 74,
+     "rate": 0.9459,
+     "ci95": [
+      0.8691,
+      0.9788
+     ]
+    },
+    "vitri=goc": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "vitri=mep": {
+     "ok": 15,
+     "n": 15,
+     "rate": 1.0,
+     "ci95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "per_class": {
+    "but_bi": {
+     "exact": 0.9894,
+     "mae": 0.0213,
+     "bias": 0.0213,
+     "under_imgs": 0,
+     "over_imgs": 1
+    },
+    "so_tay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "bang_keo": {
+     "exact": 0.9787,
+     "mae": 0.0213,
+     "bias": -0.0213,
+     "under_imgs": 2,
+     "over_imgs": 0
+    },
+    "kep_giay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "hop_ghim": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    }
+   },
+   "foreign": {
+    "images": 27,
+    "overcount_imgs": 1,
+    "overcount_rate": {
+     "ok": 1,
+     "n": 27,
+     "rate": 0.037,
+     "ci95": [
+      0.0066,
+      0.1828
+     ]
+    },
+    "only_foreign_images": 7,
+    "only_foreign_false_positive": 0
+   },
+   "stability": {
+    "layouts_multi": 0,
+    "same_count_all_images": null,
+    "majority_vote_correct": null
+   },
+   "wrong": [
+    {
+     "image": "S04_00037.jpg",
+     "scenario": "C02",
+     "layout": "S04_L037",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00054.jpg",
+     "scenario": "H03",
+     "layout": "S04_L054",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "bang_keo"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00055.jpg",
+     "scenario": "H03",
+     "layout": "S04_L055",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "mon": "kep_giay"
+     },
+     "diff": {
+      "hop_ghim": 1
+     }
+    },
+    {
+     "image": "S04_00072.jpg",
+     "scenario": "N03",
+     "layout": "S04_L072",
+     "tags": {
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_den+but_xanh_trong+but_trong+but_chi_xanh+but_xanh_nhat",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": 2
+     }
+    }
+   ]
+  },
+  {
+   "conf": 0.4,
+   "exact_match": {
+    "ok": 90,
+    "n": 94,
+    "rate": 0.9574,
+    "ci95": [
+     0.8956,
+     0.9833
+    ]
+   },
+   "per_group": {
+    "A": {
+     "ok": 13,
+     "n": 13,
+     "rate": 1.0,
+     "ci95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "C": {
+     "ok": 22,
+     "n": 23,
+     "rate": 0.9565,
+     "ci95": [
+      0.7901,
+      0.9923
+     ]
+    },
+    "D": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H": {
+     "ok": 15,
+     "n": 17,
+     "rate": 0.8824,
+     "ci95": [
+      0.6566,
+      0.9671
+     ]
+    },
+    "L": {
+     "ok": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "N": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_scenario": {
+    "A01": {
+     "ok": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "A02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "A03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "C02": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "C03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C04": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "D01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H02": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "H03": {
+     "ok": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.2307,
+      0.8824
+     ]
+    },
+    "L01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "L02": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "L03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N01": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "N02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N03": {
+     "ok": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    }
+   },
+   "per_tag": {
+    "che=1/2": {
+     "ok": 10,
+     "n": 11,
+     "rate": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ]
+    },
+    "che=1/3": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=cheo": {
+     "ok": 20,
+     "n": 20,
+     "rate": 1.0,
+     "ci95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "huong=doc": {
+     "ok": 27,
+     "n": 29,
+     "rate": 0.931,
+     "ci95": [
+      0.7804,
+      0.9809
+     ]
+    },
+    "huong=dung": {
+     "ok": 3,
+     "n": 5,
+     "rate": 0.6,
+     "ci95": [
+      0.2307,
+      0.8824
+     ]
+    },
+    "huong=ngang": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=up": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "mon=bang_keo": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "mon=but_bi": {
+     "ok": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "mon=hop_ghim": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "mon=kep_giay": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "mon=so_tay": {
+     "ok": 16,
+     "n": 16,
+     "rate": 1.0,
+     "ci95": [
+      0.8064,
+      1.0
+     ]
+    },
+    "sat=co": {
+     "ok": 35,
+     "n": 37,
+     "rate": 0.9459,
+     "ci95": [
+      0.823,
+      0.985
+     ]
+    },
+    "vitri=giua": {
+     "ok": 70,
+     "n": 74,
+     "rate": 0.9459,
+     "ci95": [
+      0.8691,
+      0.9788
+     ]
+    },
+    "vitri=goc": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "vitri=mep": {
+     "ok": 15,
+     "n": 15,
+     "rate": 1.0,
+     "ci95": [
+      0.7961,
+      1.0
+     ]
+    }
+   },
+   "per_class": {
+    "but_bi": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    },
+    "so_tay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "bang_keo": {
+     "exact": 0.9787,
+     "mae": 0.0213,
+     "bias": -0.0213,
+     "under_imgs": 2,
+     "over_imgs": 0
+    },
+    "kep_giay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "hop_ghim": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    }
+   },
+   "foreign": {
+    "images": 27,
+    "overcount_imgs": 1,
+    "overcount_rate": {
+     "ok": 1,
+     "n": 27,
+     "rate": 0.037,
+     "ci95": [
+      0.0066,
+      0.1828
+     ]
+    },
+    "only_foreign_images": 7,
+    "only_foreign_false_positive": 0
+   },
+   "stability": {
+    "layouts_multi": 0,
+    "same_count_all_images": null,
+    "majority_vote_correct": null
+   },
+   "wrong": [
+    {
+     "image": "S04_00037.jpg",
+     "scenario": "C02",
+     "layout": "S04_L037",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00054.jpg",
+     "scenario": "H03",
+     "layout": "S04_L054",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "bang_keo"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00055.jpg",
+     "scenario": "H03",
+     "layout": "S04_L055",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "mon": "kep_giay"
+     },
+     "diff": {
+      "hop_ghim": 1
+     }
+    },
+    {
+     "image": "S04_00072.jpg",
+     "scenario": "N03",
+     "layout": "S04_L072",
+     "tags": {
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_den+but_xanh_trong+but_trong+but_chi_xanh+but_xanh_nhat",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": 1
+     }
+    }
+   ]
+  },
+  {
+   "conf": 0.5,
+   "exact_match": {
+    "ok": 89,
+    "n": 94,
+    "rate": 0.9468,
+    "ci95": [
+     0.8815,
+     0.9771
+    ]
+   },
+   "per_group": {
+    "A": {
+     "ok": 13,
+     "n": 13,
+     "rate": 1.0,
+     "ci95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "C": {
+     "ok": 22,
+     "n": 23,
+     "rate": 0.9565,
+     "ci95": [
+      0.7901,
+      0.9923
+     ]
+    },
+    "D": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H": {
+     "ok": 14,
+     "n": 17,
+     "rate": 0.8235,
+     "ci95": [
+      0.5897,
+      0.9381
+     ]
+    },
+    "L": {
+     "ok": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "N": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_scenario": {
+    "A01": {
+     "ok": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "A02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "A03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "C02": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "C03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C04": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "D01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H02": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "H03": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "L01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "L02": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "L03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N01": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "N02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N03": {
+     "ok": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    }
+   },
+   "per_tag": {
+    "che=1/2": {
+     "ok": 10,
+     "n": 11,
+     "rate": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ]
+    },
+    "che=1/3": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=cheo": {
+     "ok": 20,
+     "n": 20,
+     "rate": 1.0,
+     "ci95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "huong=doc": {
+     "ok": 27,
+     "n": 29,
+     "rate": 0.931,
+     "ci95": [
+      0.7804,
+      0.9809
+     ]
+    },
+    "huong=dung": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "huong=ngang": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=up": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "mon=bang_keo": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "mon=but_bi": {
+     "ok": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "mon=hop_ghim": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "mon=kep_giay": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "mon=so_tay": {
+     "ok": 15,
+     "n": 16,
+     "rate": 0.9375,
+     "ci95": [
+      0.7167,
+      0.9889
+     ]
+    },
+    "sat=co": {
+     "ok": 34,
+     "n": 37,
+     "rate": 0.9189,
+     "ci95": [
+      0.787,
+      0.972
+     ]
+    },
+    "vitri=giua": {
+     "ok": 70,
+     "n": 74,
+     "rate": 0.9459,
+     "ci95": [
+      0.8691,
+      0.9788
+     ]
+    },
+    "vitri=goc": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "vitri=mep": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_class": {
+    "but_bi": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    },
+    "so_tay": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": -0.0106,
+     "under_imgs": 1,
+     "over_imgs": 0
+    },
+    "bang_keo": {
+     "exact": 0.9787,
+     "mae": 0.0213,
+     "bias": -0.0213,
+     "under_imgs": 2,
+     "over_imgs": 0
+    },
+    "kep_giay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "hop_ghim": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    }
+   },
+   "foreign": {
+    "images": 27,
+    "overcount_imgs": 1,
+    "overcount_rate": {
+     "ok": 1,
+     "n": 27,
+     "rate": 0.037,
+     "ci95": [
+      0.0066,
+      0.1828
+     ]
+    },
+    "only_foreign_images": 7,
+    "only_foreign_false_positive": 0
+   },
+   "stability": {
+    "layouts_multi": 0,
+    "same_count_all_images": null,
+    "majority_vote_correct": null
+   },
+   "wrong": [
+    {
+     "image": "S04_00037.jpg",
+     "scenario": "C02",
+     "layout": "S04_L037",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00054.jpg",
+     "scenario": "H03",
+     "layout": "S04_L054",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "bang_keo"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00055.jpg",
+     "scenario": "H03",
+     "layout": "S04_L055",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "mon": "kep_giay"
+     },
+     "diff": {
+      "hop_ghim": 1
+     }
+    },
+    {
+     "image": "S04_00056.jpg",
+     "scenario": "H03",
+     "layout": "S04_L056",
+     "tags": {
+      "huong": "dung",
+      "vitri": "mep",
+      "sat": "co",
+      "mon": "so_tay"
+     },
+     "diff": {
+      "so_tay": -1
+     }
+    },
+    {
+     "image": "S04_00072.jpg",
+     "scenario": "N03",
+     "layout": "S04_L072",
+     "tags": {
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_den+but_xanh_trong+but_trong+but_chi_xanh+but_xanh_nhat",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": 1
+     }
+    }
+   ]
+  },
+  {
+   "conf": 0.6,
+   "exact_match": {
+    "ok": 89,
+    "n": 94,
+    "rate": 0.9468,
+    "ci95": [
+     0.8815,
+     0.9771
+    ]
+   },
+   "per_group": {
+    "A": {
+     "ok": 13,
+     "n": 13,
+     "rate": 1.0,
+     "ci95": [
+      0.7719,
+      1.0
+     ]
+    },
+    "C": {
+     "ok": 22,
+     "n": 23,
+     "rate": 0.9565,
+     "ci95": [
+      0.7901,
+      0.9923
+     ]
+    },
+    "D": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H": {
+     "ok": 14,
+     "n": 17,
+     "rate": 0.8235,
+     "ci95": [
+      0.5897,
+      0.9381
+     ]
+    },
+    "L": {
+     "ok": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "N": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_scenario": {
+    "A01": {
+     "ok": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "A02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "A03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "C02": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "C03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C04": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "D01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H02": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "H03": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "L01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "L02": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "L03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N01": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "N02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N03": {
+     "ok": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    }
+   },
+   "per_tag": {
+    "che=1/2": {
+     "ok": 10,
+     "n": 11,
+     "rate": 0.9091,
+     "ci95": [
+      0.6226,
+      0.9838
+     ]
+    },
+    "che=1/3": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=cheo": {
+     "ok": 20,
+     "n": 20,
+     "rate": 1.0,
+     "ci95": [
+      0.8389,
+      1.0
+     ]
+    },
+    "huong=doc": {
+     "ok": 27,
+     "n": 29,
+     "rate": 0.931,
+     "ci95": [
+      0.7804,
+      0.9809
+     ]
+    },
+    "huong=dung": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "huong=ngang": {
+     "ok": 24,
+     "n": 24,
+     "rate": 1.0,
+     "ci95": [
+      0.862,
+      1.0
+     ]
+    },
+    "huong=up": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "mon=bang_keo": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "mon=but_bi": {
+     "ok": 8,
+     "n": 9,
+     "rate": 0.8889,
+     "ci95": [
+      0.565,
+      0.9801
+     ]
+    },
+    "mon=hop_ghim": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "mon=kep_giay": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "mon=so_tay": {
+     "ok": 15,
+     "n": 16,
+     "rate": 0.9375,
+     "ci95": [
+      0.7167,
+      0.9889
+     ]
+    },
+    "sat=co": {
+     "ok": 34,
+     "n": 37,
+     "rate": 0.9189,
+     "ci95": [
+      0.787,
+      0.972
+     ]
+    },
+    "vitri=giua": {
+     "ok": 70,
+     "n": 74,
+     "rate": 0.9459,
+     "ci95": [
+      0.8691,
+      0.9788
+     ]
+    },
+    "vitri=goc": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "vitri=mep": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_class": {
+    "but_bi": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    },
+    "so_tay": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": -0.0106,
+     "under_imgs": 1,
+     "over_imgs": 0
+    },
+    "bang_keo": {
+     "exact": 0.9787,
+     "mae": 0.0213,
+     "bias": -0.0213,
+     "under_imgs": 2,
+     "over_imgs": 0
+    },
+    "kep_giay": {
+     "exact": 1.0,
+     "mae": 0.0,
+     "bias": 0.0,
+     "under_imgs": 0,
+     "over_imgs": 0
+    },
+    "hop_ghim": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    }
+   },
+   "foreign": {
+    "images": 27,
+    "overcount_imgs": 1,
+    "overcount_rate": {
+     "ok": 1,
+     "n": 27,
+     "rate": 0.037,
+     "ci95": [
+      0.0066,
+      0.1828
+     ]
+    },
+    "only_foreign_images": 7,
+    "only_foreign_false_positive": 0
+   },
+   "stability": {
+    "layouts_multi": 0,
+    "same_count_all_images": null,
+    "majority_vote_correct": null
+   },
+   "wrong": [
+    {
+     "image": "S04_00037.jpg",
+     "scenario": "C02",
+     "layout": "S04_L037",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00054.jpg",
+     "scenario": "H03",
+     "layout": "S04_L054",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "bang_keo"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00055.jpg",
+     "scenario": "H03",
+     "layout": "S04_L055",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "mon": "kep_giay"
+     },
+     "diff": {
+      "hop_ghim": 1
+     }
+    },
+    {
+     "image": "S04_00056.jpg",
+     "scenario": "H03",
+     "layout": "S04_L056",
+     "tags": {
+      "huong": "dung",
+      "vitri": "mep",
+      "sat": "co",
+      "mon": "so_tay"
+     },
+     "diff": {
+      "so_tay": -1
+     }
+    },
+    {
+     "image": "S04_00072.jpg",
+     "scenario": "N03",
+     "layout": "S04_L072",
+     "tags": {
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_den+but_xanh_trong+but_trong+but_chi_xanh+but_xanh_nhat",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": 1
+     }
+    }
+   ]
+  },
+  {
+   "conf": 0.7,
+   "exact_match": {
+    "ok": 81,
+    "n": 94,
+    "rate": 0.8617,
+    "ci95": [
+     0.7776,
+     0.9174
+    ]
+   },
+   "per_group": {
+    "A": {
+     "ok": 12,
+     "n": 13,
+     "rate": 0.9231,
+     "ci95": [
+      0.6669,
+      0.9863
+     ]
+    },
+    "C": {
+     "ok": 18,
+     "n": 23,
+     "rate": 0.7826,
+     "ci95": [
+      0.581,
+      0.9034
+     ]
+    },
+    "D": {
+     "ok": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "H": {
+     "ok": 14,
+     "n": 17,
+     "rate": 0.8235,
+     "ci95": [
+      0.5897,
+      0.9381
+     ]
+    },
+    "L": {
+     "ok": 18,
+     "n": 18,
+     "rate": 1.0,
+     "ci95": [
+      0.8241,
+      1.0
+     ]
+    },
+    "N": {
+     "ok": 12,
+     "n": 15,
+     "rate": 0.8,
+     "ci95": [
+      0.5481,
+      0.9295
+     ]
+    }
+   },
+   "per_scenario": {
+    "A01": {
+     "ok": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "A02": {
+     "ok": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755,
+      0.9638
+     ]
+    },
+    "A03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "C01": {
+     "ok": 5,
+     "n": 7,
+     "rate": 0.7143,
+     "ci95": [
+      0.3589,
+      0.9178
+     ]
+    },
+    "C02": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "C03": {
+     "ok": 4,
+     "n": 5,
+     "rate": 0.8,
+     "ci95": [
+      0.3755,
+      0.9638
+     ]
+    },
+    "C04": {
+     "ok": 3,
+     "n": 4,
+     "rate": 0.75,
+     "ci95": [
+      0.3006,
+      0.9544
+     ]
+    },
+    "D01": {
+     "ok": 7,
+     "n": 8,
+     "rate": 0.875,
+     "ci95": [
+      0.5291,
+      0.9776
+     ]
+    },
+    "H01": {
+     "ok": 8,
+     "n": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "H02": {
+     "ok": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "H03": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "L01": {
+     "ok": 7,
+     "n": 7,
+     "rate": 1.0,
+     "ci95": [
+      0.6457,
+      1.0
+     ]
+    },
+    "L02": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "L03": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N01": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "N02": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "N03": {
+     "ok": 2,
+     "n": 4,
+     "rate": 0.5,
+     "ci95": [
+      0.15,
+      0.85
+     ]
+    }
+   },
+   "per_tag": {
+    "che=1/2": {
+     "ok": 8,
+     "n": 11,
+     "rate": 0.7273,
+     "ci95": [
+      0.4343,
+      0.9025
+     ]
+    },
+    "che=1/3": {
+     "ok": 20,
+     "n": 24,
+     "rate": 0.8333,
+     "ci95": [
+      0.6415,
+      0.9332
+     ]
+    },
+    "huong=cheo": {
+     "ok": 16,
+     "n": 20,
+     "rate": 0.8,
+     "ci95": [
+      0.584,
+      0.9193
+     ]
+    },
+    "huong=doc": {
+     "ok": 26,
+     "n": 29,
+     "rate": 0.8966,
+     "ci95": [
+      0.7361,
+      0.9642
+     ]
+    },
+    "huong=dung": {
+     "ok": 2,
+     "n": 5,
+     "rate": 0.4,
+     "ci95": [
+      0.1176,
+      0.7693
+     ]
+    },
+    "huong=ngang": {
+     "ok": 21,
+     "n": 24,
+     "rate": 0.875,
+     "ci95": [
+      0.69,
+      0.9566
+     ]
+    },
+    "huong=up": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "mon=bang_keo": {
+     "ok": 5,
+     "n": 6,
+     "rate": 0.8333,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "mon=but_bi": {
+     "ok": 7,
+     "n": 9,
+     "rate": 0.7778,
+     "ci95": [
+      0.4526,
+      0.9368
+     ]
+    },
+    "mon=hop_ghim": {
+     "ok": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "mon=kep_giay": {
+     "ok": 6,
+     "n": 7,
+     "rate": 0.8571,
+     "ci95": [
+      0.4869,
+      0.9743
+     ]
+    },
+    "mon=so_tay": {
+     "ok": 14,
+     "n": 16,
+     "rate": 0.875,
+     "ci95": [
+      0.6398,
+      0.965
+     ]
+    },
+    "sat=co": {
+     "ok": 30,
+     "n": 37,
+     "rate": 0.8108,
+     "ci95": [
+      0.6579,
+      0.9052
+     ]
+    },
+    "vitri=giua": {
+     "ok": 62,
+     "n": 74,
+     "rate": 0.8378,
+     "ci95": [
+      0.7376,
+      0.9047
+     ]
+    },
+    "vitri=goc": {
+     "ok": 5,
+     "n": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "vitri=mep": {
+     "ok": 14,
+     "n": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    }
+   },
+   "per_class": {
+    "but_bi": {
+     "exact": 0.9362,
+     "mae": 0.0638,
+     "bias": -0.0638,
+     "under_imgs": 6,
+     "over_imgs": 0
+    },
+    "so_tay": {
+     "exact": 0.9681,
+     "mae": 0.0319,
+     "bias": -0.0319,
+     "under_imgs": 3,
+     "over_imgs": 0
+    },
+    "bang_keo": {
+     "exact": 0.9787,
+     "mae": 0.0213,
+     "bias": -0.0213,
+     "under_imgs": 2,
+     "over_imgs": 0
+    },
+    "kep_giay": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": -0.0106,
+     "under_imgs": 1,
+     "over_imgs": 0
+    },
+    "hop_ghim": {
+     "exact": 0.9894,
+     "mae": 0.0106,
+     "bias": 0.0106,
+     "under_imgs": 0,
+     "over_imgs": 1
+    }
+   },
+   "foreign": {
+    "images": 27,
+    "overcount_imgs": 0,
+    "overcount_rate": {
+     "ok": 0,
+     "n": 27,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1246
+     ]
+    },
+    "only_foreign_images": 7,
+    "only_foreign_false_positive": 0
+   },
+   "stability": {
+    "layouts_multi": 0,
+    "same_count_all_images": null,
+    "majority_vote_correct": null
+   },
+   "wrong": [
+    {
+     "image": "S04_00016.jpg",
+     "scenario": "C04",
+     "layout": "S04_L016",
+     "tags": {
+      "che": "1/3",
+      "huong": "ngang",
+      "vitri": "giua"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00032.jpg",
+     "scenario": "C03",
+     "layout": "S04_L032",
+     "tags": {
+      "che": "1/2",
+      "huong": "cheo",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "so_tay"
+     },
+     "diff": {
+      "so_tay": -1
+     }
+    },
+    {
+     "image": "S04_00034.jpg",
+     "scenario": "C01",
+     "layout": "S04_L034",
+     "tags": {
+      "che": "1/3",
+      "huong": "ngang",
+      "vitri": "giua"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00037.jpg",
+     "scenario": "C02",
+     "layout": "S04_L037",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00044.jpg",
+     "scenario": "N03",
+     "layout": "S04_L044",
+     "tags": {
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_trang+but_xanh_trong+but_do+but_trong+but_cam+but_den",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00054.jpg",
+     "scenario": "H03",
+     "layout": "S04_L054",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "sat": "co",
+      "mon": "bang_keo"
+     },
+     "diff": {
+      "bang_keo": -1
+     }
+    },
+    {
+     "image": "S04_00055.jpg",
+     "scenario": "H03",
+     "layout": "S04_L055",
+     "tags": {
+      "huong": "dung",
+      "vitri": "giua",
+      "mon": "kep_giay"
+     },
+     "diff": {
+      "hop_ghim": 1
+     }
+    },
+    {
+     "image": "S04_00056.jpg",
+     "scenario": "H03",
+     "layout": "S04_L056",
+     "tags": {
+      "huong": "dung",
+      "vitri": "mep",
+      "sat": "co",
+      "mon": "so_tay"
+     },
+     "diff": {
+      "so_tay": -1
+     }
+    },
+    {
+     "image": "S04_00059.jpg",
+     "scenario": "C01",
+     "layout": "S04_L059",
+     "tags": {
+      "che": "1/3",
+      "huong": "cheo",
+      "vitri": "giua"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00068.jpg",
+     "scenario": "N01",
+     "layout": "S04_L068",
+     "tags": {
+      "huong": "ngang",
+      "vitri": "giua",
+      "sat": "co"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00071.jpg",
+     "scenario": "N03",
+     "layout": "S04_L071",
+     "tags": {
+      "huong": "cheo",
+      "vitri": "giua",
+      "sat": "co",
+      "vatla": "but_xanh_trong+but_trong+but_chi_xanh+but_xanh_nhat",
+      "mon": "but_bi"
+     },
+     "diff": {
+      "but_bi": -1
+     }
+    },
+    {
+     "image": "S04_00082.jpg",
+     "scenario": "A02",
+     "layout": "S04_L082",
+     "tags": {
+      "che": "1/2",
+      "huong": "doc",
+      "vitri": "giua",
+      "sat": "co"
+     },
+     "diff": {
+      "kep_giay": -1
+     }
+    },
+    {
+     "image": "S04_00093.jpg",
+     "scenario": "D01",
+     "layout": "S04_L093",
+     "tags": {
+      "che": "1/3",
+      "huong": "cheo",
+      "vitri": "giua",
+      "vatla": "keo_xanh"
+     },
+     "diff": {
+      "so_tay": -1
+     }
+    }
+   ]
+  }
+ ]
+}

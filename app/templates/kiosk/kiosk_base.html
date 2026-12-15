@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {# Chromium trên Pi để giao diện tiếng Anh nên cứ hiện bảng "Dịch trang" đè lên kiosk #}
+    <meta name="google" content="notranslate">
+
+    <title>
+        {% block title %}Smart Locker AI{% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/kiosk.css') }}">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+</head>
+
+{% from "kiosk/_icons.html" import icon %}
+
+{# data-idle: số giây không ai chạm thì chuyển sang màn hình chờ (0 = không tự
+   chuyển, ví dụ trang kết quả đã có đếm ngược riêng). Trang chủ hiện màn hình
+   chờ ngay tại chỗ; trang khác quay về trang chủ kèm ?saver=1 để bỏ dở mọi
+   thao tác (và đóng camera) rồi mới hiện màn hình chờ. #}
+<body class="{{ 'kiosk-device' if kiosk_on_device else '' }} {% block body_class %}{% endblock %}"
+      data-idle="{% block idle %}60{% endblock %}"
+      data-saver-here="{% block saver_here %}0{% endblock %}"
+      data-home-url="{{ url_for('kiosk.home') }}">
+
+<header class="kiosk-topbar">
+    <a class="kiosk-brand" href="{{ url_for('kiosk.home') }}">
+        <span class="kiosk-brand-mark">{{ icon("lock", 20) }}</span>
+        <span class="kiosk-brand-name">Smart Locker <b>AI</b></span>
+    </a>
+    <div class="kiosk-clock">
+        <span id="kioskDate"></span>
+        <span id="kioskTime" class="kiosk-clock-time"></span>
+    </div>
+</header>
+
+<main class="kiosk-stage">
+
+    {% block stage %}
+    <div class="kiosk-card{% block card_size %}{% endblock %}">
+
+        {% block before_flash %}{% endblock %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="kiosk-flash is-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </div>
+    {% endblock %}
+
+</main>
+
+{# Màn hình chờ: nền tối, chỉ có đồng hồ. Chạm bất kỳ đâu để dùng tiếp;
+   cú chạm đó chỉ tắt lớp này, không lọt xuống nút bên dưới. #}
+<div id="kioskSaver" class="saver" hidden role="button" aria-label="Chạm để bắt đầu">
+    <div class="saver-inner">
+        <span class="saver-mark">{{ icon("lock", 34) }}</span>
+        <div id="saverTime" class="saver-time"></div>
+        <div id="saverDate" class="saver-date"></div>
+        <div class="saver-hint">{{ icon("tap", 30) }} Chạm vào màn hình để bắt đầu</div>
+    </div>
+    <div class="saver-brand">Smart Locker <b>AI</b></div>
+</div>
+
+<script>
+/* Đồng hồ + màn hình chờ khi không ai dùng */
+(function () {
+    const body = document.body;
+    const saver = document.getElementById("kioskSaver");
+    const dateEl = document.getElementById("kioskDate");
+    const timeEl = document.getElementById("kioskTime");
+    const saverTime = document.getElementById("saverTime");
+    const saverDate = document.getElementById("saverDate");
+
+    function tick() {
+        const now = new Date();
+        const d = now.toLocaleDateString("vi-VN",
+            { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+        const date = d.charAt(0).toUpperCase() + d.slice(1);
+        const time = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+        dateEl.textContent = date;
+        timeEl.textContent = time;
+        saverTime.textContent = time;
+        saverDate.textContent = date;
+    }
+    tick();
+    setInterval(tick, 10000);
+
+    const idle = parseInt(body.dataset.idle, 10) || 0;
+    let timer;
+
+    function showSaver() {
+        clearTimeout(timer);
+        tick();
+        saver.hidden = false;
+        body.classList.add("saver-on");
+    }
+
+    function hideSaver() {
+        saver.hidden = true;
+        body.classList.remove("saver-on");
+        reset();
+    }
+
+    function reset() {
+        clearTimeout(timer);
+        if (!idle || !saver.hidden) return;
+        timer = setTimeout(function () {
+            if (body.dataset.saverHere === "1") {
+                showSaver();
+            } else {
+                window.location.href = body.dataset.homeUrl + "?saver=1";
+            }
+        }, idle * 1000);
+    }
+
+    // Tắt màn hình chờ khi chạm xong (click), không phải lúc vừa đặt tay
+    // (pointerdown). Nhờ vậy cả cú chạm nằm trọn trên lớp chờ, không lọt
+    // xuống nút bên dưới.
+    saver.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        hideSaver();
+    });
+
+    ["pointerdown", "keydown", "input"].forEach(function (ev) {
+        document.addEventListener(ev, reset, { passive: true });
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("saver") === "1") {
+        history.replaceState(null, "", location.pathname);
+        showSaver();
+    } else {
+        reset();
+    }
+})();
+</script>
+
+<script src="{{ url_for('static', filename='js/kiosk_keyboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/kiosk_dragscroll.js') }}"></script>
+
+</body>
+
+</html>

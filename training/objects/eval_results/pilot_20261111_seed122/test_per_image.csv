@@ -1,0 +1,14 @@
+file,dung_het,but_bi_gt,so_tay_gt,bang_keo_gt,kep_giay_gt,hop_ghim_gt,but_bi_pred,so_tay_pred,bang_keo_pred,kep_giay_pred,hop_ghim_pred
+seed_test_5_do__5_do_00001.jpg,1,1,1,1,1,1,1,1,1,1,1
+seed_test_5_do__5_do_00065.jpg,1,1,1,1,1,1,1,1,1,1,1
+seed_test_5_do__5_do_00129.jpg,1,1,1,1,1,1,1,1,1,1,1
+seed_test_5_do__5_do_00139.jpg,1,1,1,1,1,1,1,1,1,1,1
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00001.jpg,1,1,0,1,1,0,1,0,1,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00065.jpg,1,1,0,1,1,0,1,0,1,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00129.jpg,1,1,0,1,1,0,1,0,1,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00193.jpg,0,1,0,1,1,0,1,0,2,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00257.jpg,0,1,0,1,1,0,1,0,2,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00321.jpg,1,1,0,1,1,0,1,0,1,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00385.jpg,1,1,0,1,1,0,1,0,1,1,0
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00449.jpg,1,1,1,0,0,1,1,1,0,0,1
+seed_test_butbi_kepgiay_bangkeo__butbi_kepgiay_bangkeo_00458.jpg,1,1,1,0,0,1,1,1,0,0,1

@@ -1,0 +1,10 @@
+thật 177 mạo danh 1218 cùng loại 69
+inliers trung vị: thật 187.0 | mạo danh 16.0 | cùng loại 23.0
+dino trung vị: thật 0.873 | mạo danh 0.443 | cùng loại 0.637
+FAR<=0.01: TAR 0.859 FAR 0.008 cùng loại 0.072 | dino>=0.74 inliers>=25
+FAR<=0.02: TAR 0.898 FAR 0.020 cùng loại 0.174 | dino>=0.72 inliers>=10
+FAR<=0.05: TAR 0.915 FAR 0.046 cùng loại 0.290 | dino>=0.66 inliers>=20
+cùng loại<=0.05: TAR 0.859 FAR 0.008 cùng loại 0.029 | dino>=0.76 inliers>=20
+cùng loại<=0.1: TAR 0.876 FAR 0.011 cùng loại 0.087 | dino>=0.74 inliers>=15
+cùng loại<=0.15: TAR 0.898 FAR 0.018 cùng loại 0.145 | dino>=0.72 inliers>=15
+lọt: [(('12_but_la',), 6), (('but_trang', 'but_xanh_trong', 'but_xanh_nhat', 'but_trong'), 4), (('but_trong', 'but_xanh', 'but_pastel', 'but_trang', 'but_xanh_trong'), 4), (('bk_xanh_la',), 2), (('but_xanh_trong', 'but_trong', 'but_trang'), 1), (('bk_xop_trang', 'bk_dien_den'), 1), (('so_kuka_nho',), 1), (('hop_but_tl095',), 1)]

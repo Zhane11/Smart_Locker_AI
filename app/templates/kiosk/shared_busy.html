@@ -1,0 +1,71 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{# Ngăn chung theo luật lần lượt: phiên trước chưa xong hẳn thì người sau chờ.
+   Trang tự hỏi /kiosk/api/shared-status và quay lại trang ngăn chung khi rảnh. #}
+
+{% block title %}Ngăn dùng chung đang có người dùng{% endblock %}
+{% block card_size %} kiosk-card--result{% endblock %}
+
+{% block content %}
+
+<div class="status-icon is-wait">{{ icon("users", 42) }}</div>
+
+<div class="kiosk-eyebrow is-warm">Ngăn dùng chung · Ngăn 1</div>
+<h2 class="kiosk-title">Ngăn dùng chung đang có người dùng</h2>
+
+<p id="busyText" class="kiosk-subtitle">
+    <strong>{{ info.user_name or "Người dùng trước" }}</strong> {{ info.stage_text }}.
+    Vui lòng chờ.
+</p>
+
+{# .kiosk-actions đảo thứ tự: nút viết sau hiện ở trên (nút chính) #}
+<div class="kiosk-actions">
+    <a href="{{ url_for('kiosk.open_locker') }}" class="btn-kiosk btn-kiosk-secondary">
+        {{ icon("arrow-left", 20) }} Chọn ngăn khác
+    </a>
+    {% if info.stage == "declare" and info.session_id %}
+    <a id="declareBtn" href="{{ url_for('kiosk.declare_verify', session_id=info.session_id) }}"
+       class="btn-kiosk btn-kiosk-warm">
+        {{ icon("check", 20) }} Tôi là {{ info.user_name }}, khai báo ngay
+    </a>
+    {% elif info.stage == "door" %}
+    <a href="{{ url_for('kiosk.shared', mine=1) }}" class="btn-kiosk btn-kiosk-secondary">
+        {{ icon("rotate-ccw", 20) }} Tôi là {{ info.user_name }}, mở lại
+    </a>
+    {% endif %}
+</div>
+
+<p id="busyNote" class="kiosk-note kiosk-note--center">
+    {% if info.declare_left is not none %}Tự kết thúc lượt chờ khai báo sau {{ info.declare_left }} giây.{% endif %}
+</p>
+
+<script>
+(function () {
+    const STATUS_URL = "{{ url_for('kiosk.api_shared_status') }}";
+    const FREE_URL = "{{ url_for('kiosk.shared') }}";
+    const STAGE = "{{ info.stage }}";
+    const note = document.getElementById("busyNote");
+
+    async function poll() {
+        try {
+            const res = await fetch(STATUS_URL, { cache: "no-store" });
+            const st = await res.json();
+            if (!st.busy) {
+                note.textContent = "Ngăn dùng chung đã rảnh.";
+                location.href = FREE_URL;
+                return;
+            }
+            // Phiên đổi bước (vd. vừa đóng cửa): tải lại để hiện đúng nút
+            if (st.stage !== STAGE) { location.reload(); return; }
+            if (st.declare_left != null) {
+                note.textContent = "Tự kết thúc lượt chờ khai báo sau "
+                    + st.declare_left + " giây.";
+            }
+        } catch (e) { /* lần sau thử lại */ }
+    }
+    setInterval(poll, 1500);
+})();
+</script>
+
+{% endblock %}

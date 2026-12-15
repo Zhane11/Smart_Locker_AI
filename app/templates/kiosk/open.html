@@ -1,0 +1,36 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Mở ngăn tủ{% endblock %}
+{% block card_size %} kiosk-card--wide{% endblock %}
+
+{% block content %}
+
+<div class="kiosk-eyebrow">Mở ngăn tủ</div>
+<h2 class="kiosk-title">Bạn muốn mở ngăn nào?</h2>
+
+<div class="tile-row">
+
+    <a href="{{ url_for('kiosk.shared') }}" class="big-tile is-warm">
+        <span class="big-tile-icon">{{ icon("users", 36) }}</span>
+        <span class="big-tile-text">
+            <span class="big-tile-title">Ngăn dùng chung</span>
+            <span class="big-tile-desc">{% if shared_turn %}Đang có người dùng ({{ shared_turn.user_name }}), mở lần lượt{% else %}Ngăn 1, cho người được cấp quyền{% endif %}</span>
+        </span>
+        <span class="big-tile-go">{{ icon("chevron-right", 28) }}</span>
+    </a>
+
+    <a href="{{ url_for('kiosk.personal') }}" class="big-tile">
+        <span class="big-tile-icon">{{ icon("user", 36) }}</span>
+        <span class="big-tile-text">
+            <span class="big-tile-title">Ngăn cá nhân</span>
+            <span class="big-tile-desc">Ngăn riêng bạn đã đăng ký</span>
+        </span>
+        <span class="big-tile-go">{{ icon("chevron-right", 28) }}</span>
+    </a>
+
+</div>
+
+<a href="{{ url_for('kiosk.home') }}" class="kiosk-link-back">{{ icon("arrow-left", 18) }} Màn hình chính</a>
+
+{% endblock %}

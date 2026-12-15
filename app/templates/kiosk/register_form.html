@@ -1,0 +1,82 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+{% from "kiosk/_steps.html" import reg_steps %}
+
+{% block title %}Đăng ký: thông tin tài khoản{% endblock %}
+{% block card_size %} kiosk-card--wide kiosk-card--form{% endblock %}
+{% block idle %}60{% endblock %}
+
+{% block before_flash %}
+<div class="kiosk-head">
+    <div>
+        <div class="kiosk-eyebrow">Đăng ký người dùng</div>
+        <h2 class="kiosk-title kiosk-title--sm">Thông tin tài khoản</h2>
+    </div>
+    {{ reg_steps(1) }}
+</div>
+{% endblock %}
+
+{% block content %}
+
+{% set f = form or {} %}
+
+<form method="POST" action="{{ url_for('kiosk.create_registration') }}" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="kiosk-form-grid">
+
+        <div class="kiosk-field">
+            <label>Họ và tên <span class="req">*</span></label>
+            <input type="text" name="full_name"
+                   value="{{ f.get('full_name', '') }}" data-osk="vi" required>
+        </div>
+
+        <div class="kiosk-field">
+            <label>Tên đăng nhập <span class="req">*</span></label>
+            <input type="text" name="username"
+                   value="{{ f.get('username', '') }}"
+                   data-osk="plain" autocapitalize="off" required>
+        </div>
+
+        <div class="kiosk-field">
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ f.get('email', '') }}"
+                   data-osk="plain" autocapitalize="off">
+        </div>
+
+        <div class="kiosk-field">
+            <label>Số điện thoại</label>
+            <input type="tel" name="phone"
+                   value="{{ f.get('phone', '') }}" data-osk="numeric">
+        </div>
+
+        {# Mật khẩu chỉ gồm chữ số: màn mở tủ chỉ có bàn phím số. #}
+        <div class="kiosk-field">
+            <label>Mật khẩu <span class="req">*</span> <small>ít nhất 6 chữ số</small></label>
+            <input type="password" name="password"
+                   data-osk="numeric" pattern="[0-9]{6,}" inputmode="numeric"
+                   title="Mật khẩu gồm ít nhất 6 chữ số" required>
+        </div>
+
+        <div class="kiosk-field">
+            <label>Nhập lại mật khẩu <span class="req">*</span></label>
+            <input type="password" name="confirm_password"
+                   data-osk="numeric" pattern="[0-9]{6,}" inputmode="numeric"
+                   title="Nhập lại đúng mật khẩu ở trên" required>
+        </div>
+
+    </div>
+
+    <div class="kiosk-actions">
+        <a href="{{ url_for('kiosk.home') }}" class="btn-kiosk btn-kiosk-ghost">
+            {{ icon("x", 20) }} Huỷ
+        </a>
+        <button type="submit" class="btn-kiosk btn-kiosk-primary">
+            Tiếp tục: quét khuôn mặt {{ icon("chevron-right", 22) }}
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

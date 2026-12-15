@@ -1,0 +1,107 @@
+[
+  {"id": "A01", "group": "A", "title": "Ngăn trống",
+   "desc": "Không có gì trong khay. Phiên test: chụp ảnh A01 ĐẦU TIÊN của phiên (đóng cửa, đèn khay bật) làm ảnh nền cho phép so vật lạ, một ảnh giữa phiên và một ảnh cuối phiên để đo độ trôi. Đổi đèn phòng bật/tắt giữa các lần chụp.",
+   "counts": {}, "target": {"train": 6, "val": 3, "test": 3},
+   "tags": "vitri=giua", "variations": ["đèn phòng bật", "đèn phòng tắt", "rèm/cửa sổ mở"]},
+
+  {"id": "A02", "group": "A", "title": "Đủ 5 món tách rời",
+   "desc": "5 món mẫu nằm riêng, không chạm nhau. Mỗi lần đổi vị trí và hướng xoay của từng món.",
+   "counts": {"but_bi": 1, "so_tay": 1, "bang_keo": 1, "kep_giay": 1, "hop_ghim": 1},
+   "target": {"train": 15, "val": 5, "test": 6},
+   "tags": "huong=<hướng chủ đạo>;vitri=giua", "variations": ["rải đều 5 ô", "dồn về nửa trên", "dồn về nửa dưới", "mỗi món một hướng khác nhau"]},
+
+  {"id": "A03", "group": "A", "title": "Một món, giữa và sát mép/góc",
+   "desc": "Mỗi lần 1 món mẫu, lần lượt ở giữa khay, sát 4 mép và 4 góc. Sửa số lượng cho đúng món đang đặt.",
+   "counts": {}, "target": {"train": 15, "val": 5, "test": 6},
+   "tags": "mon=<món>;vitri=giua|mep|goc;huong=<hướng>", "variations": ["giữa", "sát mép trên", "sát mép dưới", "sát mép trái", "sát mép phải", "4 góc"]},
+
+  {"id": "H01", "group": "H", "title": "Ngang, dọc, chéo 45°",
+   "desc": "1-3 món mẫu, mỗi món đặt ngang, dọc hoặc chéo 45° (cả hai chiều chéo). Không chạm nhau. Ưu tiên bút bi (lớp yếu nhất) và sổ.",
+   "counts": {}, "target": {"train": 40, "val": 8, "test": 10},
+   "tags": "huong=ngang|doc|cheo;mon=<món chính>;vitri=<vị trí>", "variations": ["bút ngang", "bút dọc", "bút chéo /", "bút chéo \\", "sổ chéo", "hộp kẹp chéo", "hộp ghim dọc", "3 món 3 hướng khác nhau"]},
+
+  {"id": "H02", "group": "H", "title": "Lật mặt, úp, mặt cạnh",
+   "desc": "Món mẫu lật mặt sau, úp xuống, hoặc nằm nghiêng thấy mặt cạnh (hộp kẹp, hộp ghim, sổ mặt sau).",
+   "counts": {}, "target": {"train": 20, "val": 4, "test": 5},
+   "tags": "huong=up;mon=<món>", "variations": ["sổ mặt sau", "hộp kẹp úp (mặt đáy xanh navy)", "hộp kẹp nằm nghiêng", "hộp ghim úp", "hộp ghim nằm nghiêng", "bút xoay mặt kẹp xuống"]},
+
+  {"id": "H03", "group": "H", "title": "Dựng đứng, nghiêng",
+   "desc": "Món dựng đứng hoặc nghiêng dựa vào thành khay/món khác: cuộn băng keo dựng thấy cạnh cuộn, hộp kẹp/hộp ghim dựng đứng, sổ dựng nghiêng.",
+   "counts": {}, "target": {"train": 25, "val": 5, "test": 6},
+   "tags": "huong=dung;mon=<món>;vitri=<vị trí>", "variations": ["băng keo dựng giữa", "băng keo dựng sát mép", "băng keo nghiêng tựa hộp", "hộp kẹp dựng", "hộp ghim dựng", "sổ dựng nghiêng tựa thành khay"]},
+
+  {"id": "C01", "group": "C", "title": "Bị che khoảng 1/3",
+   "desc": "Một món mẫu che khoảng 1/3 một món mẫu khác. Đổi cặp món, phía bị che (đầu, cạnh, góc) và hướng. Vẫn đếm cả hai.",
+   "counts": {}, "target": {"train": 40, "val": 7, "test": 8},
+   "tags": "che=1/3;huong=<hướng món bị che>", "variations": ["hộp kẹp che đầu bút", "sổ che góc hộp ghim", "băng keo che góc hộp kẹp", "hộp ghim che đầu bút", "hộp kẹp che cạnh sổ", "bút đè 1/3 cuộn băng keo"]},
+
+  {"id": "C02", "group": "C", "title": "Bị che khoảng 1/2",
+   "desc": "Một món mẫu che khoảng một nửa món mẫu khác. Món bị che vẫn đếm. Không che quá 3/4 (khi đó coi như che hoàn toàn, không đếm, ghi vào note).",
+   "counts": {}, "target": {"train": 40, "val": 7, "test": 8},
+   "tags": "che=1/2;huong=<hướng món bị che>", "variations": ["hộp kẹp che nửa hộp ghim", "sổ che nửa bút", "hộp kẹp che nửa cuộn băng keo", "sổ che nửa hộp kẹp", "hộp ghim che nửa bút chéo", "2 cặp che nhau cùng lúc"]},
+
+  {"id": "C03", "group": "C", "title": "Đồ chồng trên sổ",
+   "desc": "1-4 món mẫu đặt TRÊN sổ tay, có món tràn ra ngoài mép sổ. Model hay thêm hộp sổ thứ hai hoặc mất sổ.",
+   "counts": {"so_tay": 1}, "target": {"train": 30, "val": 5, "test": 6},
+   "tags": "che=1/3|1/2;mon=so_tay", "variations": ["băng keo giữa sổ", "hộp ghim + bút trên sổ", "hộp kẹp tràn mép sổ", "4 món trên sổ", "sổ chéo, đồ chồng"]},
+
+  {"id": "C04", "group": "C", "title": "Vật mảnh đè ngang qua món",
+   "desc": "Bút mẫu hoặc vật lạ mảnh (kéo, thước, bút khác) đè ngang qua giữa hộp kẹp/hộp ghim/sổ. Món bị đè vẫn là MỘT món. Model hay tách thành 2.",
+   "counts": {}, "target": {"train": 25, "val": 4, "test": 5},
+   "tags": "che=1/3;vatla=<nếu có>", "variations": ["bút mẫu ngang qua hộp ghim", "bút mẫu chéo qua hộp kẹp", "kéo qua hộp kẹp", "thước qua sổ", "bút khác qua hộp ghim"]},
+
+  {"id": "N01", "group": "N", "title": "Hai món chạm nhau",
+   "desc": "Hai món mẫu đặt sát, chạm cạnh nhau (song song, vuông góc, đầu chạm đầu). Phải ra hai món.",
+   "counts": {}, "target": {"train": 35, "val": 6, "test": 7},
+   "tags": "sat=co;huong=<hướng>", "variations": ["hộp kẹp sát hộp ghim song song", "bút sát cạnh sổ", "bút sát mép hộp kẹp", "băng keo chạm hộp ghim", "hộp kẹp và hộp ghim vuông góc", "bút sát mép khay"]},
+
+  {"id": "N02", "group": "N", "title": "Hàng 3-5 món xếp sát",
+   "desc": "3-5 món mẫu xếp thành hàng hoặc cụm, mỗi món chạm món bên cạnh.",
+   "counts": {}, "target": {"train": 25, "val": 5, "test": 6},
+   "tags": "sat=co", "variations": ["hàng ngang 3 món", "hàng dọc 4 món", "cụm 5 món giữa khay", "cụm dồn vào góc"]},
+
+  {"id": "N03", "group": "N", "title": "Bút mẫu giữa nhiều bút khác",
+   "desc": "Bút mẫu + 2 đến 7 bút KHÁC loại, có lúc xếp sát nhau. Chỉ đếm bút mẫu (1).",
+   "counts": {"but_bi": 1}, "target": {"train": 25, "val": 4, "test": 5},
+   "tags": "sat=co;mon=but_bi;vatla=but_khac", "variations": ["bút mẫu + 2 bút rời", "bút mẫu giữa 4 bút song song", "bút mẫu + 6 bút rải", "bó 7 bút sát nhau", "bút mẫu đè lên bút khác"]},
+
+  {"id": "L01", "group": "L", "title": "Chỉ có vật lạ",
+   "desc": "1-4 vật lạ, KHÔNG có món mẫu nào (số lượng 0). Ưu tiên vật giống món mẫu: hộp giấy trắng, hộp bút TL-095, sổ/sách khác, bút khác, băng keo điện đen.",
+   "counts": {}, "target": {"train": 40, "val": 7, "test": 15},
+   "tags": "vatla=<tên1+tên2>", "variations": ["hộp giấy trắng", "hộp bút TL-095", "sổ/sách khác", "3 bút khác", "băng keo điện đen", "kéo + USB", "hộp trắng + sách + bút khác"]},
+
+  {"id": "L02", "group": "L", "title": "Vật lạ lẫn món mẫu",
+   "desc": "1-5 món mẫu cùng 1-3 vật lạ, tách rời. Chỉ đếm món mẫu.",
+   "counts": {}, "target": {"train": 35, "val": 6, "test": 15},
+   "tags": "vatla=<tên>", "variations": ["hộp kẹp mẫu + hộp trắng", "sổ mẫu + sách khác", "băng keo mẫu + băng keo đen", "đủ 5 món + 2 vật lạ", "hộp ghim mẫu + hộp nhỏ xanh"]},
+
+  {"id": "L03", "group": "L", "title": "Vật lạ giống hình đặt sát món mẫu",
+   "desc": "Vật lạ giống hình chạm sát hoặc che một phần món mẫu cùng loại (hộp trắng sát hộp kẹp, sách đè góc sổ, bút khác sát bút mẫu).",
+   "counts": {}, "target": {"train": 30, "val": 5, "test": 15},
+   "tags": "sat=co;vatla=<tên>", "variations": ["hộp trắng sát hộp kẹp mẫu", "sách đè 1/3 sổ mẫu", "băng keo đen chạm băng keo mẫu", "bút khác song song sát bút mẫu", "hộp bút TL-095 sát hộp ghim"]},
+
+  {"id": "L04", "group": "L", "title": "Cùng loại khác mẫu, đứng riêng",
+   "desc": "1-3 món CÙNG LOẠI nhưng khác mẫu (bút khác, sổ khác, băng keo khác, hộp kẹp/hộp ghim khác hãng), có thể kèm món mẫu nhưng không chạm nhau. Chỉ đếm món mẫu. Tên vật phải có trong vat_la.json với loai=cung_loai.",
+   "counts": {}, "target": {"train": 20, "val": 6, "test": 15},
+   "tags": "vatla=<tên>;mon=<món mẫu cùng loại nếu có>", "variations": ["1 bút khác đứng riêng", "sổ khác + sổ mẫu", "băng keo khác + băng keo mẫu", "hộp kẹp khác hãng", "hộp ghim khác hãng", "3 món cùng loại khác mẫu, không món mẫu"]},
+
+  {"id": "D01", "group": "D", "title": "Ca thật: đóng cửa",
+   "desc": "Đóng cửa ngăn 1, bố cục ngẫu nhiên như người dùng bỏ đồ vào (có thể lẫn vật lạ, che, sát). Đổi bố cục bằng khay.py unlock.",
+   "counts": {}, "target": {"train": 15, "val": 8, "test": 10},
+   "tags": "<ghi theo bố cục thật>", "variations": ["2-3 món ném vào tự nhiên", "đủ 5 món lộn xộn", "món + vật lạ", "1 món sát mép"]},
+
+  {"id": "E01", "group": "E", "title": "Chụp liền 5 ảnh cùng bố cục",
+   "desc": "Đặt một bố cục có che 1/3 hoặc hai món sát nhau, không chạm vào khay, chụp liền 5 ảnh (--burst 5). Đo độ ổn định: model phải ra cùng số ở cả 5 ảnh.",
+   "counts": {}, "target": {"train": 0, "val": 0, "test": 20}, "burst": 5,
+   "tags": "che=1/3|sat=co", "variations": ["che 1/3 + 2 món rời", "2 món sát + vật lạ", "đủ 5 món có che", "bút giữa nhiều bút"]},
+  {"id": "R01", "group": "R", "title": "Độ bền: camera xê dịch nhẹ",
+   "desc": "QUAY CUỐI PHIÊN, sau mọi tình huống khác. Đủ 5 món tách rời, camera bị đẩy lệch nhẹ (vài mm hoặc vài độ) so với lúc chụp ảnh nền. Dùng để kiểm hệ thống tự báo ảnh nền không khớp; không tính vào số chính.",
+   "counts": {"but_bi": 1, "so_tay": 1, "bang_keo": 1, "kep_giay": 1, "hop_ghim": 1},
+   "target": {"train": 0, "val": 0, "test": 10},
+   "tags": "dolech=nhe|vua", "variations": ["lệch ngang vài mm", "xoay nhẹ", "nghiêng nhẹ", "lệch rồi đặt lại gần đúng chỗ"]},
+
+  {"id": "R02", "group": "R", "title": "Độ bền: ánh sáng ngoài lọt vào",
+   "desc": "QUAY CUỐI PHIÊN. Bố cục 2-5 món, có lúc kèm 1 vật lạ, cửa ngăn 1 hé hoặc mở để đèn phòng/đèn pin chiếu vào khay. Không tính vào số chính.",
+   "counts": {}, "target": {"train": 0, "val": 0, "test": 10},
+   "tags": "anhsang=he_cua|mo_cua|den_pin;vatla=<nếu có>", "variations": ["cửa hé, đèn phòng bật", "cửa mở hẳn", "đèn pin chiếu xiên", "đèn khay tắt"]}
+]

@@ -1,0 +1,88 @@
+{% extends "kiosk/kiosk_base.html" %}
+{% from "kiosk/_icons.html" import icon %}
+
+{% block title %}Đăng ký khuôn mặt{% endblock %}
+{% block card_size %} kiosk-card--split{% endblock %}
+{# Không tự về màn chờ: phiên tự hết hạn ở server sau 5 phút không ai thao tác. #}
+{% block idle %}0{% endblock %}
+
+{% block before_flash %}
+<div class="kiosk-head">
+    <div>
+        <div class="kiosk-eyebrow">Đăng ký khuôn mặt · do quản trị viên mở</div>
+        <h2 class="kiosk-title kiosk-title--sm">{{ state.user_name }}</h2>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div id="remoteFace" data-id="{{ state.id }}" data-side="kiosk"
+     data-status="{{ url_for('kiosk.remote_face_status') }}"
+     data-action="{{ url_for('kiosk.remote_face_action', action='__ACTION__') }}"
+     data-home="{{ url_for('kiosk.home') }}"></div>
+
+<div class="kiosk-split">
+
+    <div class="kiosk-media">
+        <div id="camera-wrapper">
+            <img id="camera-img" src="{{ url_for('kiosk.camera_stream') }}" alt=""
+                 style="width:100%; display:block;">
+            <div id="oval"></div>
+            <div id="direction-arrow" style="display:none;"></div>
+            <div id="step-badge">1/5</div>
+            <div id="countdown-overlay"></div>
+        </div>
+    </div>
+
+    <div class="kiosk-side">
+
+        <div id="status" class="alert alert-secondary">Đang kết nối...</div>
+
+        <div id="control-section">
+            <div class="step-instruction-card">
+                <div id="step-number" class="step-number">Bước 1 / 5</div>
+                <div id="step-text" class="step-text">Nhìn thẳng vào camera</div>
+            </div>
+
+            <div class="progress-dots">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div><div class="dot"></div>
+            </div>
+
+            <button id="capture-btn" class="btn-kiosk btn-kiosk-primary" disabled>
+                {{ icon("camera", 22) }} <span class="btn-label">Chụp</span>
+            </button>
+            <button id="skip-btn" class="btn-kiosk btn-kiosk-ghost btn-kiosk-sm" style="display:none;">
+                Bỏ qua góc này
+            </button>
+        </div>
+
+        <div id="complete-section" style="display:none;">
+            <div class="complete-card">
+                <span class="complete-icon">{{ icon("check", 30) }}</span>
+                <p>Đã lưu khuôn mặt. Chạm "Xong" hoặc chờ quản trị viên.</p>
+                <button class="btn-kiosk btn-kiosk-primary" data-remote-action="finish">
+                    {{ icon("check", 22) }} <span class="btn-label">Xong</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="ended-section" style="display:none;">
+            <p class="kiosk-note">Đang về màn hình chính…</p>
+        </div>
+
+        <div class="kiosk-side-foot">
+            <span class="kiosk-note">Đã lưu <strong id="face-count">{{ state.face_count }}</strong> ảnh</span>
+            <button class="btn-kiosk btn-kiosk-ghost btn-kiosk-sm" data-remote-action="finish">
+                {{ icon("x", 18) }} <span>Huỷ</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/face_register.css') }}">
+<script src="{{ url_for('static', filename='js/face_remote.js') }}"></script>
+
+{% endblock %}
